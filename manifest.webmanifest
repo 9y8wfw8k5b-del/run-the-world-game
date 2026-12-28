@@ -1,7 +1,7 @@
 {
-  "name": "RUN THE WORLD",
+  "name": "RUN THE WORLD — GOLD",
   "short_name": "RUN THE WORLD",
-  "description": "A mobile-ready global endless runner with country routes, Kong chase and multilingual gameplay.",
+  "description": "RUN THE WORLD Gold: multilingual endless runner with rare synchronized Kong chase, fixed mobile route grid and responsive controls.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
