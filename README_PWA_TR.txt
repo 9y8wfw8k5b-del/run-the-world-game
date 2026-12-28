@@ -1,33 +1,33 @@
-RUN THE WORLD — PWA PACKAGE v27.07
+RUN THE WORLD — GOLD PWA PACKAGE v27.08
 
 PAKET İÇERİĞİ
-- index.html: Güncellenmiş oyun
-- manifest.webmanifest: PWA ayarları ve goril ikonu
-- sw.js: Çevrimdışı önbellek / service worker
-- gorilla-icon.svg: Uygulama ikonu
+- index.html: Gold oyun sürümü
+- manifest.webmanifest: PWA adı, ekran modu ve uygulama ikonu
+- sw.js: Sürüm kontrollü çevrimdışı önbellek
+- gorilla-icon.svg: Uygulama ve ana ekran ikonu
+- README_PWA_TR.txt: Bu kurulum ve değişiklik notu
 
-v27.07 DEĞİŞİKLİKLER
-- Coin üretimi sabit yol yüksekliğine kilitlendi; rampaların üstündeki coin satırları kaldırıldı.
-- Coinler bariyer/tren çarpışma koridorunda doğmuyor. Tren doğarken aynı şeritteki engel, coin ve güçlendiriciler temizleniyor; tren şeridi tren geçene kadar yeni engellere kapatılıyor.
-- Kaçan NPC büyütüldü, yüz detayları eklendi; bariyer yaklaşımında zıplama veya eğilme animasyonu yapıyor.
-- Kaçan NPC'nin arkasından goril kovalaması daha sık tetikleniyor; goril kopyasının görünürlüğü oyuncunun şeridine bağlı değil ve kol/bacak animasyonu eklendi.
-- Kong'a yanak ve omuz kürk detayları eklendi.
-- iPhone FP bıçağı ekranın merkezine yaklaştırıldı. Otomatik dokunma ile slash kaldırıldı; slash için buton veya F tuşu kullanılır.
-- Free Mode'da oyuncu gövdesi FP kameranın içinden gizlendi; hareket ve kamera kontrolleri korunuyor.
-- Fever göstergesi üst HUD çakışmasından uzaklaştırıldı; 3P/FP, kaykay ve menü butonları mobil ekranda daha kompakt.
-- Tüm ülke kartları sabit ölçüye alındı; iPhone'da 4/5 sütun düzeni kullanılır.
-- Oyun içi bildirimler, Near Miss, Fever, güçlendirici adları, görev/başarım durumları, Free Mode, game-over etiketleri ve Kong'un oyun sonu replikleri 20 dile bağlandı.
-- Görev hedefleri daha zorlu seviyelerde tutuldu; son açılan ülkeden devam etme korunuyor.
+v27.08 GOLD — ÖNEMLİ DÜZELTMELER
+- Kaçan NPC ile Kong kovalamacası birbirinden bağımsız hareket ediyor. Kong NPC'ye yetişip onu geçmiyor; ikisi aynı tempoya yakın koşuyor. NPC önce uzaklaşıp görünümden çıkıyor, Kong arkasından daha uzağa doğru koşmaya devam edip sonra kayboluyor.
+- NPC karşılaşması seyrekleştirildi. Her NPC'nin arkasından Kong gelmiyor; yaklaşık %42 olasılıkla takip başlıyor ve karşılaşmalar arasında bekleme süresi var.
+- Tren güzergâhı temizlenirken coinler artık silinmiyor. Coin üretimi tren şeritlerini yasaklamıyor; tren geçerken coinler sahnede kalıyor.
+- Aynı şeritteki bariyerler, özellikle uzun rampalar, yeni bariyer doğmadan önce mesafeye göre kontrol ediliyor. Yeterli tepki mesafesi yoksa yeni bariyer atlanıyor.
+- Mobil ülke seçimi 5 sütunluk sabit ölçülü grid'e alındı. Her ülke aynı genişlik ve yükseklikte, satırlar aşağı doğru devam ediyor.
+- Sağ üst hızlı restart butonu kaldırıldı. Restart, Ayarlar penceresine taşındı ve seçili dile göre etiketleniyor.
+- FP bıçak pivotu artık bileğe bağlı. Inspect animasyonu omuz/kolu büyük ölçüde sabit tutup bilek ve parmak hareketiyle bıçağı gösteriyor. Dirsek eklemine daha belirgin bir manşet detayı eklendi.
+- Eksik iPhone touch-icon dosya yolu kaldırıldı; mevcut goril SVG ikonu kullanılıyor.
+- Önceki 20 dil oyun içi bildirim ve Kong oyun sonu metinleri korunuyor.
 
-YÜKLEME
+KURULUM
 1. ZIP dosyasını açın.
-2. İçindeki TÜM dosyaları aynı web klasörüne yükleyin.
+2. İçindeki beş dosyanın tamamını aynı web klasörüne yükleyin.
 3. Siteyi HTTPS üzerinden açın.
 4. iPhone: Safari > Paylaş > Ana Ekrana Ekle.
 5. Android/Chrome: Menü > Uygulamayı yükle / Ana ekrana ekle.
 
 ÖNEMLİ
-- PWA service worker HTTPS veya localhost gerektirir.
+- Service worker HTTPS veya localhost gerektirir.
 - index.html, manifest.webmanifest, sw.js ve gorilla-icon.svg aynı klasörde kalmalıdır.
-- Eski sürüm önbellekte kalırsa siteyi bir kez yenileyin veya ana ekran uygulamasını kapatıp yeniden açın.
-- Altı gömülü JavaScript bloğu sözdizimi kontrolünden geçirilmiştir. Gerçek cihazda tam oynanış testi yapılmış değildir.
+- Eski sürüm önbellekte kalırsa siteyi yenileyin; ana ekran uygulamasını tamamen kapatıp yeniden açın.
+- Altı JavaScript bloğunun sözdizimi kontrolünden geçirildiği, HTML ID'lerinde tekrar bulunmadığı doğrulandı.
+- Gerçek iPhone/Android cihazında oynanış testi yapılamadı; bu nedenle Gold paketi kod ve statik kontrollerden geçti, fiziksel cihaz onayı henüz yok.
