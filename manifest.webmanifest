@@ -1,11 +1,11 @@
 {
   "name": "RUN THE WORLD",
   "short_name": "RUN THE WORLD",
-  "description": "A global endless runner with Kong chase, missions and country routes.",
+  "description": "A mobile-ready global endless runner with country routes, Kong chase and multilingual gameplay.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "landscape",
+  "orientation": "any",
   "background_color": "#070b14",
   "theme_color": "#07111f",
   "icons": [
