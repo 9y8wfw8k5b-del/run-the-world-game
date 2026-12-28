@@ -1161,7 +1161,8 @@ window.addEventListener('error', function(e) {
     try {
       const localeMap={pt:'pt-BR',no:'nb',fil:'fil',rm:'rm'};
       const locale=localeMap[save.lang]||save.lang;
-      if (c && c.id === 'turkey') return 'Türkiye';\n      if (iso && typeof Intl!=='undefined' && Intl.DisplayNames) {
+      if (c && c.id === 'turkey') return 'Türkiye';
+      if (iso && typeof Intl!=='undefined' && Intl.DisplayNames) {
         const label=new Intl.DisplayNames([locale],{type:'region'}).of(iso);
         if (label) return label;
       }
@@ -1248,7 +1249,8 @@ window.addEventListener('error', function(e) {
     const dict = I18N[save.lang] || I18N.en;
     document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (dict[k]) el.textContent = dict[k]; });
     document.getElementById('btn-lang').textContent = save.lang.toUpperCase();
-    const routeCodes=['BR','TR','VN','PH','ES','FR','US','JP','EG','IS','KR','KE','RU','GR','MX','PE','IN','NO','MA','AU','TH','GB','AE','CH','IT'];\n    document.querySelectorAll('#rtw-country-grid .route-country-btn').forEach(el=>{const i=Number(el.dataset.route);const name=el.querySelector('.route-country-name');if(name)name.textContent=routeCodes[i]||'--';el.setAttribute('aria-label',((COUNTRIES[i]&&COUNTRIES[i].name&&COUNTRIES[i].name.en)||routeCodes[i]||'Country'));});
+    const routeCodes=['BR','TR','VN','PH','ES','FR','US','JP','EG','IS','KR','KE','RU','GR','MX','PE','IN','NO','MA','AU','TH','GB','AE','CH','IT'];
+    document.querySelectorAll('#rtw-country-grid .route-country-btn').forEach(el=>{const i=Number(el.dataset.route);const name=el.querySelector('.route-country-name');if(name)name.textContent=routeCodes[i]||'--';el.setAttribute('aria-label',((COUNTRIES[i]&&COUNTRIES[i].name&&COUNTRIES[i].name.en)||routeCodes[i]||'Country'));});
     if (typeof COUNTRIES !== 'undefined' && COUNTRIES[countryIdx]) {
       const c = COUNTRIES[countryIdx];
       const lbl = rtwCountryName(c, countryIdx);
@@ -5629,7 +5631,16 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       else if (c.theme === 'cappadocia') prop = makeFairyChimney(1.6 + (i % 3) * 0.45);
       else if (c.theme === 'arctic' || c.theme === 'norway') prop = makeGlacierSpire(1.4 + (i % 3) * 0.45);
       else if (c.theme === 'philippines') { prop = makeSculptedIsland(i%2===0?0x0ea5e9:0x0d9488, 12 + (i%3)*4, 18 + (i%2)*5, 'philippines'); prop.scale.setScalar(1.35); }
-      else if (c.theme === 'vietnam') {\n        const oldQuarter=new THREE.Group();\n        const ochre=new THREE.MeshStandardMaterial({color:0xc47a3a,roughness:.86}), cream=new THREE.MeshStandardMaterial({color:0xe8c99b,roughness:.9}), roof=new THREE.MeshStandardMaterial({color:0x8f2f22,roughness:.88}), darkWood=new THREE.MeshStandardMaterial({color:0x49352b,roughness:.9}), leaf=new THREE.MeshStandardMaterial({color:0x176b42,roughness:.9});\n        for(let side of [-1,1]){for(let row=0;row<2;row++){const shop=new THREE.Mesh(new THREE.BoxGeometry(7.5,8+row*1.2,6),row?cream:ochre);shop.position.set(side*(5.2+row*.6),4+row*8.5,0);oldQuarter.add(shop);const awning=new THREE.Mesh(new THREE.BoxGeometry(8,.45,3.2),roof);awning.position.set(side*(5.2+row*.6),7.1+row*8.5,3.7);oldQuarter.add(awning);for(let w=-1;w<=1;w++){const win=new THREE.Mesh(new THREE.BoxGeometry(1.1,2.1,.16),darkWood);win.position.set(side*(5.2+row*.6)+w*2.1,3.5+row*8.5,3.08);oldQuarter.add(win);}}}\n        const arch=new THREE.Mesh(new THREE.TorusGeometry(8,.48,10,32,Math.PI),new THREE.MeshStandardMaterial({color:0xd6a64f,metalness:.35,roughness:.55}));arch.rotation.z=Math.PI;arch.position.set(0,7,-5);oldQuarter.add(arch);\n        for(let x=-1;x<=1;x++){const lamp=new THREE.Mesh(new THREE.SphereGeometry(.52,10,8),new THREE.MeshBasicMaterial({color:0xff9b32}));lamp.position.set(x*4.2,8,4.5);oldQuarter.add(lamp);const cord=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,3,6),darkWood);cord.position.set(x*4.2,9.5,4.5);oldQuarter.add(cord);}\n        for(let t=0;t<3;t++){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.35,4,7),darkWood);trunk.position.set((t-1)*15,2,-8);oldQuarter.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(3.2,10,8),leaf);crown.position.set((t-1)*15,5.2,-8);oldQuarter.add(crown);}\n        const riverBridge=new THREE.Mesh(new THREE.BoxGeometry(25,.8,5),new THREE.MeshStandardMaterial({color:0xb77b42,roughness:.8}));riverBridge.position.set(0,1,-15);oldQuarter.add(riverBridge);\n        const river=new THREE.Mesh(new THREE.BoxGeometry(52,.12,12),new THREE.MeshStandardMaterial({color:0x147b91,metalness:.35,roughness:.22,transparent:true,opacity:.88}));river.position.set(0,.15,-22);oldQuarter.add(river);prop=oldQuarter;\n      }
+      else if (c.theme === 'vietnam') {
+        const oldQuarter=new THREE.Group();
+        const ochre=new THREE.MeshStandardMaterial({color:0xc47a3a,roughness:.86}), cream=new THREE.MeshStandardMaterial({color:0xe8c99b,roughness:.9}), roof=new THREE.MeshStandardMaterial({color:0x8f2f22,roughness:.88}), darkWood=new THREE.MeshStandardMaterial({color:0x49352b,roughness:.9}), leaf=new THREE.MeshStandardMaterial({color:0x176b42,roughness:.9});
+        for(let side of [-1,1]){for(let row=0;row<2;row++){const shop=new THREE.Mesh(new THREE.BoxGeometry(7.5,8+row*1.2,6),row?cream:ochre);shop.position.set(side*(5.2+row*.6),4+row*8.5,0);oldQuarter.add(shop);const awning=new THREE.Mesh(new THREE.BoxGeometry(8,.45,3.2),roof);awning.position.set(side*(5.2+row*.6),7.1+row*8.5,3.7);oldQuarter.add(awning);for(let w=-1;w<=1;w++){const win=new THREE.Mesh(new THREE.BoxGeometry(1.1,2.1,.16),darkWood);win.position.set(side*(5.2+row*.6)+w*2.1,3.5+row*8.5,3.08);oldQuarter.add(win);}}}
+        const arch=new THREE.Mesh(new THREE.TorusGeometry(8,.48,10,32,Math.PI),new THREE.MeshStandardMaterial({color:0xd6a64f,metalness:.35,roughness:.55}));arch.rotation.z=Math.PI;arch.position.set(0,7,-5);oldQuarter.add(arch);
+        for(let x=-1;x<=1;x++){const lamp=new THREE.Mesh(new THREE.SphereGeometry(.52,10,8),new THREE.MeshBasicMaterial({color:0xff9b32}));lamp.position.set(x*4.2,8,4.5);oldQuarter.add(lamp);const cord=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,3,6),darkWood);cord.position.set(x*4.2,9.5,4.5);oldQuarter.add(cord);}
+        for(let t=0;t<3;t++){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.35,4,7),darkWood);trunk.position.set((t-1)*15,2,-8);oldQuarter.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(3.2,10,8),leaf);crown.position.set((t-1)*15,5.2,-8);oldQuarter.add(crown);}
+        const riverBridge=new THREE.Mesh(new THREE.BoxGeometry(25,.8,5),new THREE.MeshStandardMaterial({color:0xb77b42,roughness:.8}));riverBridge.position.set(0,1,-15);oldQuarter.add(riverBridge);
+        const river=new THREE.Mesh(new THREE.BoxGeometry(52,.12,12),new THREE.MeshStandardMaterial({color:0x147b91,metalness:.35,roughness:.22,transparent:true,opacity:.88}));river.position.set(0,.15,-22);oldQuarter.add(river);prop=oldQuarter;
+      }
       else if (c.theme === 'savanna') prop = makeAcaciaTree(1.5);
       else if (c.theme === 'coast') prop = makeBrazilMountainForest(1.55);
       else if (c.theme === 'cappadocia') prop = makeFairyChimney(2.0);
