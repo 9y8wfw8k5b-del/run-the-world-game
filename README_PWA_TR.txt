@@ -1,21 +1,23 @@
-RUN THE WORLD — PWA PACKAGE v27.06
+RUN THE WORLD — PWA PACKAGE v27.07
 
 PAKET İÇERİĞİ
 - index.html: Güncellenmiş oyun
-- manifest.webmanifest: PWA adı, ekran modu ve goril uygulama ikonu
+- manifest.webmanifest: PWA ayarları ve goril ikonu
 - sw.js: Çevrimdışı önbellek / service worker
-- gorilla-icon.svg: RUN THE WORLD goril ikonu
+- gorilla-icon.svg: Uygulama ikonu
 
-v27.06 DEĞİŞİKLİKLER
-- Coin üretimi ve mıknatıs çekişi sabit yol yüksekliğine kilitlendi.
-- Kaçan NPC'ler büyütüldü, yüz detayları eklendi ve Kong ile aynı ileri yönde koşacak şekilde düzeltildi.
-- iPhone/Android FP Inspect/Slash tuşları küçültülüp konumları değiştirildi; bıçak merkeze yaklaştırıldı.
-- Ayarlara dil seçimi ve dokunmatik kontrol konumu düzenleme eklendi.
-- 20 dil seçeneği: English, Türkçe, Português, Tiếng Việt, Filipino, Español, Français, 日本語, العربية, Íslenska, 한국어, Kiswahili, Русский, Ελληνικά, हिन्दी, Norsk, Deutsch, Italiano, ไทย, Rumantsch.
-- 25 ülke rotası için ülke adları yerel dile göre gösterilir. İsviçre dilleri ayrıca listelenmiştir.
-- Menü, ayarlar, görevler, başarımlar, temel oyun ekranı, hikâye kartları ve Free Mode kontrolleri dil seçimine bağlandı.
-- Görevler ve başarımlar daha zor hedeflere çıkarıldı.
-- Normal Oyna/Auto, son ulaşılan ve açılan ülkeden devam eder.
+v27.07 DEĞİŞİKLİKLER
+- Coin üretimi sabit yol yüksekliğine kilitlendi; rampaların üstündeki coin satırları kaldırıldı.
+- Coinler bariyer/tren çarpışma koridorunda doğmuyor. Tren doğarken aynı şeritteki engel, coin ve güçlendiriciler temizleniyor; tren şeridi tren geçene kadar yeni engellere kapatılıyor.
+- Kaçan NPC büyütüldü, yüz detayları eklendi; bariyer yaklaşımında zıplama veya eğilme animasyonu yapıyor.
+- Kaçan NPC'nin arkasından goril kovalaması daha sık tetikleniyor; goril kopyasının görünürlüğü oyuncunun şeridine bağlı değil ve kol/bacak animasyonu eklendi.
+- Kong'a yanak ve omuz kürk detayları eklendi.
+- iPhone FP bıçağı ekranın merkezine yaklaştırıldı. Otomatik dokunma ile slash kaldırıldı; slash için buton veya F tuşu kullanılır.
+- Free Mode'da oyuncu gövdesi FP kameranın içinden gizlendi; hareket ve kamera kontrolleri korunuyor.
+- Fever göstergesi üst HUD çakışmasından uzaklaştırıldı; 3P/FP, kaykay ve menü butonları mobil ekranda daha kompakt.
+- Tüm ülke kartları sabit ölçüye alındı; iPhone'da 4/5 sütun düzeni kullanılır.
+- Oyun içi bildirimler, Near Miss, Fever, güçlendirici adları, görev/başarım durumları, Free Mode ve game-over etiketlerinin önemli bölümleri 20 dile bağlandı.
+- Görev hedefleri daha zorlu seviyelerde tutuldu; son açılan ülkeden devam etme korunuyor.
 
 YÜKLEME
 1. ZIP dosyasını açın.
@@ -26,6 +28,6 @@ YÜKLEME
 
 ÖNEMLİ
 - PWA service worker HTTPS veya localhost gerektirir.
-- manifest.webmanifest, sw.js ve gorilla-icon.svg dosyaları index.html ile aynı klasörde kalmalıdır.
-- Güncelleme sonrası eski önbellek bir kez yenilenebilir; uygulamayı kapatıp yeniden açın.
-- Altı gömülü JavaScript bloğu sözdizimi kontrolünden geçti. Gerçek iPhone/Android cihazında oynanış testi yapılmış değildir.
+- index.html, manifest.webmanifest, sw.js ve gorilla-icon.svg aynı klasörde kalmalıdır.
+- Eski sürüm önbellekte kalırsa siteyi bir kez yenileyin veya ana ekran uygulamasını kapatıp yeniden açın.
+- Altı gömülü JavaScript bloğu sözdizimi kontrolünden geçirilmiştir. Gerçek cihazda tam oynanış testi yapılmış değildir.
