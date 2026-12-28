@@ -5644,7 +5644,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       else if (c.theme === 'cappadocia') prop = makeFairyChimney(2.0);
       else prop = makeLitSkyscraper(11, 28 + (i % 4) * 12, 11, c.body || 0x1e3a8a, c.win);
       if (c.theme === 'mountains') prop.scale.setScalar(0.55);
-      if(['terracotta','paris','italy','london','sydney','swiss','bangkok'].includes(c.theme))prop.scale.setScalar(i===0?.88:.22);
+      if(['terracotta','paris','italy','london','sydney','swiss','bangkok'].includes(c.theme))prop.scale.setScalar(i === 0 ? 0.88 : 0.22);
       prop.position.set(bx, c.theme === 'mountains' ? -18 : (c.theme === 'philippines' ? 14 : 0), bz);
       freeBiomeGroup.add(prop);
     }
