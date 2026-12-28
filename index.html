@@ -4282,7 +4282,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     const isCargo = kind === 'cargo', len = isCargo ? 58 : 44, h = isCargo ? 4.3 : 3.6;
     const candidateLanes=[0,1,2].filter(testLane=>!laneHasLiveTrain(testLane)&&!obstacles.some(o=>o.mesh&&sameLaneX(o.mesh.position.x,testLane)&&o.mesh.position.z>=-150-len/2-5&&o.mesh.position.z<=35+len/2+5));
     if(!candidateLanes.length)return;
-    candidateLanes.sort((a,b)=>(a===player.lane?.35:0)-(b===player.lane?.35:0));lane=candidateLanes[0];
+    candidateLanes.sort((a,b)=>(a===player.lane ? 0.35 : 0)-(b===player.lane ? 0.35 : 0));lane=candidateLanes[0];
     // No visible barriers/pickups are deleted to make a train corridor.
     const tex = getTrainTex(isCargo ? 0x7c2d12 : c.body, c.stripe, c.win);
     const bodyMat = new THREE.MeshStandardMaterial({ map:tex, roughness:.34, metalness:.42 });
