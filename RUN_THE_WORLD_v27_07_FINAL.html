@@ -3738,6 +3738,22 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   const gPecL = new THREE.Mesh(new THREE.SphereGeometry(.74,16,12), furM); gPecL.scale.set(1.05,.84,.50); gPecL.position.set(-.68,2.55,-1.08);
   const gPecR = gPecL.clone(); gPecR.position.x = .68;
   gorilla.group.add(gBody, gBack, gBelly, gChest, gReactor, gSpine1, gSpine2, gNeck, gShL, gShR, gHead, gFace, gCrest, gBrow, gJaw, gFangL, gFangR, gLA, gRA, gLegL, gLegR, e1, e2, gBicepL, gBicepR, gForearmL, gForearmR, gElbowL, gElbowR, gThighL, gThighR, gPecL, gPecR);
+  // Add layered cheek and shoulder tufts to enrich Kong's silhouette without a heavy imported mesh.
+  const kongTuftMat = new THREE.MeshStandardMaterial({color:0x090d12,roughness:0.96});
+  const kongTuftGeo = new THREE.ConeGeometry(0.19,0.52,7);
+  for(const side of [-1,1]){
+    for(let k=0;k<3;k++){
+      const tuft=new THREE.Mesh(kongTuftGeo,kongTuftMat);
+      tuft.position.set(side*(1.02+k*0.13),3.27-k*0.20,-0.84+k*0.06);
+      tuft.rotation.set(0.56,0,side*(-0.48-k*0.08));
+      gorilla.group.add(tuft);
+    }
+    const shoulderTuft=new THREE.Mesh(new THREE.ConeGeometry(0.26,0.62,8),kongTuftMat);
+    shoulderTuft.position.set(side*2.05,3.02,0.12);
+    shoulderTuft.rotation.z=side*-0.72;
+    shoulderTuft.rotation.x=0.45;
+    gorilla.group.add(shoulderTuft);
+  }
   gorilla.group.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   gorilla.group.scale.setScalar(1.12);
 
