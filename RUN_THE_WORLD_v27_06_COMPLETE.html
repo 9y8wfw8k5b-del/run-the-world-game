@@ -7515,7 +7515,8 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
   const rtwLangButton=document.getElementById('btn-lang');if(rtwLangButton)rtwLangButton.onclick=()=>{const codes=RTW_LANGUAGES.map(x=>x[0]);const i=Math.max(0,codes.indexOf(save.lang));save.lang=codes[(i+1)%codes.length];persist();applyLang();rtwApplyExtraLanguageUI();};
   const rtwOriginalApplyLang=applyLang;applyLang=function(){rtwOriginalApplyLang();rtwApplyExtraLanguageUI();};
   applyLang();rtwApplyExtraLanguageUI();
-  const rtwSettingsObserver=new MutationObserver(rtwApplyExtraLanguageUI);const rtwSettingsNode=document.getElementById('modal-settings');if(rtwSettingsNode)rtwSettingsObserver.observe(rtwSettingsNode,{childList:true,subtree:true});
+  window.addEventListener('load',()=>setTimeout(rtwApplyExtraLanguageUI,80));
+  document.getElementById('btn-settings')?.addEventListener('click',()=>setTimeout(rtwApplyExtraLanguageUI,80));
 
 })();
 </script>
@@ -8179,7 +8180,7 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
       el.style.touchAction=on?'none':'';
     });
     var b=document.getElementById('rtw-touch-edit-toggle');
-    if(b){b.dataset.editing=on?'1':'';b.textContent=on?'DONE — SAVE POSITIONS':'MOVE TOUCH CONTROLS';}
+    if(b){b.dataset.editing=on?'1':'';b.textContent=window.rtwTranslate?(on?window.rtwTranslate('done')+' — '+window.rtwTranslate('resetControls'):window.rtwTranslate('moveControls')):(on?'DONE — SAVE POSITIONS':'MOVE TOUCH CONTROLS');}
   }
   function installDrag(el){
     if(el.dataset.rtwDragReady) return; el.dataset.rtwDragReady='1';
@@ -8205,9 +8206,9 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
     if(!modal||document.getElementById('rtw-touch-edit-panel')) return;
     var host=modal.querySelector('.comic-card')||modal;
     var panel=document.createElement('div'); panel.id='rtw-touch-edit-panel';
-    var toggle=document.createElement('button'); toggle.id='rtw-touch-edit-toggle'; toggle.type='button'; toggle.textContent='MOVE TOUCH CONTROLS';
+    var toggle=document.createElement('button'); toggle.id='rtw-touch-edit-toggle'; toggle.type='button'; toggle.textContent=window.rtwTranslate?window.rtwTranslate('moveControls'):'MOVE TOUCH CONTROLS';
     toggle.addEventListener('click',function(){setEditing(!active);if(!active)save();});
-    var reset=document.createElement('button'); reset.type='button'; reset.textContent='RESET CONTROL POSITIONS';
+    var reset=document.createElement('button'); reset.type='button'; reset.textContent=window.rtwTranslate?window.rtwTranslate('resetControls'):'RESET CONTROL POSITIONS';
     reset.addEventListener('click',function(){
       try{localStorage.removeItem(savedKey);}catch(e){}
       nodes().forEach(function(el){el.style.transform='';});
