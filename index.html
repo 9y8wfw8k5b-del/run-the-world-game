@@ -6266,7 +6266,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
           fpHandGroup.userData.fpWrist.rotation.x = env * Math.cos(p * Math.PI * 2) * 0.25;
         }
         if (fpBladePivot) fpBladePivot.rotation.z = env * Math.sin(p * Math.PI * 2) * 0.22;
-        fpWeaponRig.position.set(0.22, -0.17 + env * 0.09, -0.48);
+        fpWeaponRig.position.set(-0.08, -0.17 + env * 0.09, -0.48);
         fpWeaponRig.rotation.set(0.14 + env * 0.24, -0.24 + env * Math.sin(p * Math.PI * 2) * -0.5, 0.1 + env * 0.65);
       }
     }
@@ -6980,7 +6980,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       }
       const inspLift = fpInspectT > 0 ? Math.sin((1 - fpInspectT / (fpInspectDur || 2.05)) * Math.PI) * 0.08 : 0;
       const inspBack = fpInspectT > 0 ? Math.sin((1 - fpInspectT / (fpInspectDur || 2.05)) * Math.PI) * -0.14 : 0;
-      fpWeaponRig.position.set(0.18 + bobX * 0.45, -0.28 - bobY * 0.45 + inspLift * 0.55, -0.68 + inspBack * 0.55);
+      fpWeaponRig.position.set(-0.08 + bobX * 0.45, -0.28 - bobY * 0.45 + inspLift * 0.55, -0.68 + inspBack * 0.55);
       fpWeaponRig.rotation.set(0.14 + swP, -0.24 + swY, 0.1 + swR);
       const sb = document.getElementById('fp-slash-btn'); if (sb) sb.classList.remove('hidden');
       const ib = document.getElementById('fp-inspect-btn'); if (ib) ib.classList.remove('hidden');
