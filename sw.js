@@ -1,10 +1,13 @@
-const CACHE_NAME = 'run-the-world-gold-v27-08';
+const CACHE_NAME = 'run-the-world-gold-v27-09';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './sw.js',
-  './gorilla-icon.svg'
+  './gorilla-icon.svg',
+  './gorilla-icon-180.png',
+  './gorilla-icon-192.png',
+  './gorilla-icon-512.png'
 ];
 
 self.addEventListener('install', event => {
