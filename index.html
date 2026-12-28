@@ -4204,14 +4204,14 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
           runner.chaserActive = true;
           runner.chaserT = 0;
           // Kong begins behind the runner and uses almost exactly the same pace.
-          runner.chaserZ = runner.root.position.z + 14.0;
+          runner.chaserZ = runner.root.position.z + 20.0;
           runnerKongChaseState.active = true;
           runnerKongChaseState.x = runner.root.position.x;
           runnerKongChaseState.z = runner.chaserZ;
           runnerKongChaseState.side = runner.side;
-          runnerKongChaseState.speed = runner.runSpeed + 2.35;
+          runnerKongChaseState.speed = runner.runSpeed + 2.8;
           runnerKongChaseState.age = 0;
-          runnerKongChaser.scale.setScalar(0.78);
+          runnerKongChaser.scale.setScalar(0.24);
         }
       }
 
@@ -4227,11 +4227,13 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       runnerKongChaseState.age += dt;
       runnerKongChaseState.z -= runnerKongChaseState.speed * dt;
       const state = runnerKongChaseState;
-      if (state.z < -120 || state.age > 8.0) {
+      if (state.z < -160 || state.age > 8.0) {
         state.active = false;
         runnerKongChaser.visible = false;
       } else {
         const gait = Math.sin(now * 0.035 + state.age * 1.2);
+        const approach = THREE.MathUtils.smoothstep(state.age, 0, 1.6);
+        runnerKongChaser.scale.setScalar(0.24 + approach * 0.54);
         runnerKongChaser.visible = true;
         runnerKongChaser.position.set(state.x, 0.03 + Math.abs(gait) * 0.12, state.z);
         runnerKongChaser.rotation.set(0.035 * gait, 0, state.side * 0.025);
