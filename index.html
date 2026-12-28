@@ -5644,7 +5644,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       else if (c.theme === 'cappadocia') prop = makeFairyChimney(2.0);
       else prop = makeLitSkyscraper(11, 28 + (i % 4) * 12, 11, c.body || 0x1e3a8a, c.win);
       if (c.theme === 'mountains') prop.scale.setScalar(0.55);
-      if(c.theme==='terracotta')prop.scale.setScalar(.82+(i%3)*.08);else if(['paris','italy','london'].includes(c.theme))prop.scale.setScalar(.88+(i%2)*.08);
+      if(['terracotta','paris','italy','london','sydney','swiss','bangkok'].includes(c.theme))prop.scale.setScalar(i===0?.88:.22);
       prop.position.set(bx, c.theme === 'mountains' ? -18 : (c.theme === 'philippines' ? 14 : 0), bz);
       freeBiomeGroup.add(prop);
     }
@@ -8388,8 +8388,8 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
 #route-grid.rtw-route-layout{display:flex!important;flex-direction:column!important;gap:8px!important;width:100%!important;min-width:0!important}
 #rtw-country-grid{display:grid!important;grid-template-rows:repeat(6,50px)!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;grid-auto-rows:50px!important;align-items:stretch!important;justify-items:stretch!important;gap:5px!important;width:100%!important}
 #rtw-country-grid .route-country-btn{appearance:none!important;-webkit-appearance:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;max-width:100%!important;height:50px!important;min-height:50px!important;max-height:50px!important;margin:0!important;padding:2px!important;box-sizing:border-box!important;gap:1px!important;border-radius:9px!important;overflow:hidden!important;transform:none!important;line-height:1!important}
-#rtw-country-grid .route-flag{display:block!important;height:19px!important;flex:0 0 19px!important;width:100%!important;font-size:16px!important;line-height:19px!important;text-align:center!important}
-#rtw-country-grid .route-country-name{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:19px!important;max-height:21px!important;flex:1 1 auto!important;padding:0 1px!important;font-size:clamp(6px,1.85vw,8.5px)!important;line-height:1.02!important;white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;text-align:center!important;letter-spacing:0!important;font-weight:950!important}
+#route-grid #rtw-country-grid .route-country-btn > .route-flag{display:block!important;height:19px!important;flex:0 0 19px!important;width:100%!important;font-size:16px!important;line-height:19px!important;text-align:center!important}
+#route-grid #rtw-country-grid .route-country-btn > .route-country-name{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:19px!important;max-height:21px!important;flex:1 1 auto!important;padding:0 1px!important;font-size:clamp(6px,1.85vw,8.5px)!important;line-height:1.02!important;white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;text-align:center!important;letter-spacing:0!important;font-weight:950!important}
 #rtw-country-grid .route-country-btn.active{outline:2px solid #ffd426!important;outline-offset:-2px!important}
 #rtw-country-grid .route-country-spacer{width:100%;height:50px;pointer-events:none}
 #rtw-mode-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:42px!important;align-items:stretch!important;gap:5px!important;width:100%!important}
@@ -8410,8 +8410,8 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
 #menu-main .comic-card{width:100%!important;max-width:100%!important;max-height:calc(100dvh - 14px)!important;padding:9px 8px!important;gap:6px!important}
 #rtw-country-grid{grid-template-rows:repeat(6,46px)!important;grid-auto-rows:46px!important;gap:4px!important}
 #rtw-country-grid .route-country-btn,#rtw-country-grid .route-country-spacer{height:46px!important;min-height:46px!important;max-height:46px!important}
-#rtw-country-grid .route-flag{height:17px!important;flex-basis:17px!important;line-height:17px!important;font-size:14px!important}
-#rtw-country-grid .route-country-name{font-size:clamp(5.7px,1.75vw,7.7px)!important;min-height:18px!important}
+#route-grid #rtw-country-grid .route-country-btn > .route-flag{height:17px!important;flex-basis:17px!important;line-height:17px!important;font-size:14px!important}
+#route-grid #rtw-country-grid .route-country-btn > .route-country-name{font-size:clamp(5.7px,1.75vw,7.7px)!important;min-height:18px!important}
 #rtw-country-grid .route-country-spacer{height:46px!important}
 #rtw-mode-grid{grid-auto-rows:38px!important;gap:4px!important}
 #rtw-mode-grid .route-btn{height:38px!important;min-height:38px!important;max-height:38px!important;font-size:8px!important}
