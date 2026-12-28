@@ -1,11 +1,19 @@
 {
   "name": "RUN THE WORLD",
   "short_name": "RUN THE WORLD",
-  "start_url": "./RUN_THE_WORLD_v27_05_FIXED.html",
+  "description": "A global endless runner with Kong chase, missions and country routes.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#080d18",
-  "theme_color": "#080d18",
   "orientation": "landscape",
-  "description": "RUN THE WORLD endless runner"
+  "background_color": "#070b14",
+  "theme_color": "#07111f",
+  "icons": [
+    {
+      "src": "./gorilla-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
