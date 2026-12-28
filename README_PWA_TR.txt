@@ -1,19 +1,21 @@
 RUN THE WORLD — PWA PACKAGE v27.06
 
 PAKET İÇERİĞİ
-- index.html: Güncellenmiş oyun dosyası
+- index.html: Güncellenmiş oyun
 - manifest.webmanifest: PWA adı, ekran modu ve goril uygulama ikonu
 - sw.js: Çevrimdışı önbellek / service worker
 - gorilla-icon.svg: RUN THE WORLD goril ikonu
 
-v27.06 NOTLARI
+v27.06 DEĞİŞİKLİKLER
 - Coin üretimi ve mıknatıs çekişi sabit yol yüksekliğine kilitlendi.
 - Kaçan NPC'ler büyütüldü, yüz detayları eklendi ve Kong ile aynı ileri yönde koşacak şekilde düzeltildi.
-- iPhone/Android için FP Inspect/Slash tuşları küçültüldü ve kenara taşındı; bıçak daha merkeze alındı.
-- Ayarlara 20 dilli dil seçimi ve dokunmatik kontrol konumu düzenleme eklendi.
-- 25 ülkenin ana dil/rotaları desteklenir; İsviçre için Almanca, Fransızca, İtalyanca ve Romanşça seçenekleri de bulunur.
+- iPhone/Android FP Inspect/Slash tuşları küçültülüp konumları değiştirildi; bıçak merkeze yaklaştırıldı.
+- Ayarlara dil seçimi ve dokunmatik kontrol konumu düzenleme eklendi.
+- 20 dil seçeneği: English, Türkçe, Português, Tiếng Việt, Filipino, Español, Français, 日本語, العربية, Íslenska, 한국어, Kiswahili, Русский, Ελληνικά, हिन्दी, Norsk, Deutsch, Italiano, ไทย, Rumantsch.
+- 25 ülke rotası için ülke adları yerel dile göre gösterilir. İsviçre dilleri ayrıca listelenmiştir.
+- Menü, ayarlar, görevler, başarımlar, temel oyun ekranı, hikâye kartları ve Free Mode kontrolleri dil seçimine bağlandı.
 - Görevler ve başarımlar daha zor hedeflere çıkarıldı.
-- Oyna/Auto, son ulaşılan ve açılan ülkeden devam eder.
+- Normal Oyna/Auto, son ulaşılan ve açılan ülkeden devam eder.
 
 YÜKLEME
 1. ZIP dosyasını açın.
@@ -25,5 +27,5 @@ YÜKLEME
 ÖNEMLİ
 - PWA service worker HTTPS veya localhost gerektirir.
 - manifest.webmanifest, sw.js ve gorilla-icon.svg dosyaları index.html ile aynı klasörde kalmalıdır.
-- Güncelleme sonrasında eski önbellek bir kez yenilenebilir; uygulamayı kapatıp yeniden açın.
-- Bu paket JavaScript sözdizimi kontrolünden geçti. Gerçek iPhone/Android cihazında oynanış testi yapılmış değildir.
+- Güncelleme sonrası eski önbellek bir kez yenilenebilir; uygulamayı kapatıp yeniden açın.
+- Altı gömülü JavaScript bloğu sözdizimi kontrolünden geçti. Gerçek iPhone/Android cihazında oynanış testi yapılmış değildir.
