@@ -16,7 +16,7 @@ v27.07 DEĞİŞİKLİKLER
 - Free Mode'da oyuncu gövdesi FP kameranın içinden gizlendi; hareket ve kamera kontrolleri korunuyor.
 - Fever göstergesi üst HUD çakışmasından uzaklaştırıldı; 3P/FP, kaykay ve menü butonları mobil ekranda daha kompakt.
 - Tüm ülke kartları sabit ölçüye alındı; iPhone'da 4/5 sütun düzeni kullanılır.
-- Oyun içi bildirimler, Near Miss, Fever, güçlendirici adları, görev/başarım durumları, Free Mode ve game-over etiketlerinin önemli bölümleri 20 dile bağlandı.
+- Oyun içi bildirimler, Near Miss, Fever, güçlendirici adları, görev/başarım durumları, Free Mode, game-over etiketleri ve Kong'un oyun sonu replikleri 20 dile bağlandı.
 - Görev hedefleri daha zorlu seviyelerde tutuldu; son açılan ülkeden devam etme korunuyor.
 
 YÜKLEME
