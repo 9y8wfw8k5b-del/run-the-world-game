@@ -687,7 +687,7 @@ button, input, .route-btn { -webkit-tap-highlight-color:transparent; }
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Run The World">
 <meta name="theme-color" content="#07101d">
-</head>
+<link rel="icon" type="image/svg+xml" href="./gorilla-icon.svg"><link rel="apple-touch-icon" href="./gorilla-icon.svg"></head>
 <body>
 <script>
 window.addEventListener('error', function(e) {
@@ -918,7 +918,7 @@ window.addEventListener('error', function(e) {
     </div>
   </div>
   <div style="display:flex;justify-content:center;gap:8px;align-items:center;pointer-events:auto">
-    <button id="btn-achievements" class="btn-comic" style="background:#4f46e5;padding:6px 12px;font-size:11px">🏆 Achievements</button>
+    <button id="btn-achievements" class="btn-comic" style="background:#4f46e5;padding:6px 12px;font-size:11px">🏆 <span data-i18n="achievements">Achievements</span></button>
     <button id="btn-share" class="btn-comic" style="background:#0ea5e9;padding:6px 12px;font-size:11px">📤 Share</button>
     <div style="text-align:center;font-size:11px;font-weight:800;color:rgba(255,255,255,.78)" data-i18n="ctrl">
       ←/→ Lane • ↑/Space Jump • ↓ Slide • B/Double-Tap Hoverboard
@@ -976,7 +976,7 @@ window.addEventListener('error', function(e) {
 <div id="modal-achievements" class="hidden" style="position:fixed;inset:0;z-index:55;background:rgba(2,6,23,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:12px">
   <div class="comic-card" style="width:100%;max-width:440px;max-height:88vh;padding:18px;display:flex;flex-direction:column;gap:10px">
     <div style="display:flex;justify-content:space-between;align-items:center">
-      <div class="display" style="font-size:22px;color:#ffd426">ACHIEVEMENTS</div>
+      <div class="display" style="font-size:22px;color:#ffd426" data-i18n="achievements">ACHIEVEMENTS</div>
       <button data-close="modal-achievements" class="btn-comic" style="background:#ef4444;width:34px;height:34px;font-size:14px">✕</button>
     </div>
     <div id="achievements-list" class="scroll-y" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -1050,7 +1050,7 @@ window.addEventListener('error', function(e) {
       <button data-close="modal-daily" class="btn-comic" style="background:#ef4444;width:34px;height:34px;font-size:14px">✕</button>
     </div>
     <div id="daily-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>
-    <button id="btn-claim-daily" class="btn-play display" style="width:100%;padding:12px;font-size:18px">CLAIM</button>
+    <button id="btn-claim-daily" class="btn-play display" style="width:100%;padding:12px;font-size:18px" data-i18n="claim">CLAIM</button>
   </div>
 </div>
 
@@ -1083,31 +1083,32 @@ window.addEventListener('error', function(e) {
 <div id="modal-settings" class="hidden" style="position:fixed;inset:0;z-index:55;background:rgba(2,6,23,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:12px">
   <div class="comic-card" style="width:100%;max-width:390px;max-height:calc(100dvh - 30px);overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px">
     <div style="display:flex;justify-content:space-between;align-items:center">
-      <div class="display" style="font-size:20px;color:#ffd426">SETTINGS</div>
+      <div class="display" style="font-size:20px;color:#ffd426" data-i18n="settings">SETTINGS</div>
       <button data-close="modal-settings" class="btn-comic" style="background:#ef4444;width:34px;height:34px;font-size:14px">✕</button>
     </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;gap:12px"><span>SFX Volume</span><input id="rng-sfx" type="range" min="0" max="100" value="42" style="width:190px;max-width:58%"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;gap:12px"><span>Music Volume</span><input id="rng-mus" type="range" min="0" max="100" value="26" style="width:190px;max-width:58%"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800"><span>Zigzag Mode</span><input id="chk-zigzag" type="checkbox" style="width:22px;height:22px;cursor:pointer;accent-color:#ffd426"></div>
+    <div id="rtw-language-row" class="rtw-setting-row"><label for="rtw-language-select" data-i18n="language">Language</label><select id="rtw-language-select" aria-label="Language"></select></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;gap:12px"><span data-i18n="sfx">SFX Volume</span><input id="rng-sfx" type="range" min="0" max="100" value="42" style="width:190px;max-width:58%"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;gap:12px"><span data-i18n="music">Music Volume</span><input id="rng-mus" type="range" min="0" max="100" value="26" style="width:190px;max-width:58%"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800"><span data-i18n="zigzag">Zigzag Mode</span><input id="chk-zigzag" type="checkbox" style="width:22px;height:22px;cursor:pointer;accent-color:#ffd426"></div>
     <div style="border-top:1px solid rgba(255,255,255,.16);padding-top:10px;display:flex;flex-direction:column;gap:8px">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;gap:8px"><span>Soldier Character Model</span><span id="soldier-model-status" style="font-size:10px;color:#94a3b8;font-weight:700;text-align:right">Auto-loading…</span></div>
       <div style="display:flex;gap:7px;align-items:center">
-        <label for="soldier-file-input" class="btn-comic" style="background:#0e7490;padding:8px 10px;font-size:11px;flex:1;text-align:center;cursor:pointer">LOAD SOLDIER.GLB</label>
-        <button id="btn-reload-soldier" class="btn-comic" style="background:#334155;padding:8px 10px;font-size:11px">RELOAD</button>
+        <label for="soldier-file-input" class="btn-comic" style="background:#0e7490;padding:8px 10px;font-size:11px;flex:1;text-align:center;cursor:pointer" data-i18n="loadModel">LOAD SOLDIER.GLB</label>
+        <button id="btn-reload-soldier" class="btn-comic" style="background:#334155;padding:8px 10px;font-size:11px" data-i18n="reload">RELOAD</button>
         <input id="soldier-file-input" type="file" accept=".glb,model/gltf-binary" style="display:none">
       </div>
     </div>
-    <button id="btn-reset-save" class="btn-comic" style="background:#7f1d1d;padding:10px;font-size:12px">RESET SAVE</button>
-    <div style="font-size:10px;color:#94a3b8;line-height:1.45">Settings are saved automatically on this device.</div>
+    <button id="btn-reset-save" class="btn-comic" style="background:#7f1d1d;padding:10px;font-size:12px" data-i18n="resetSave">RESET SAVE</button>
+    <div style="font-size:10px;color:#94a3b8;line-height:1.45" data-i18n="saved">Settings are saved automatically on this device.</div>
   </div>
 </div>
 
 <div id="menu-pause" class="hidden" style="position:fixed;inset:0;z-index:50;background:rgba(2,6,23,.65);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px">
   <div class="comic-card" style="width:100%;max-width:320px;padding:22px;text-align:center;display:flex;flex-direction:column;gap:10px">
-    <div class="display" style="font-size:30px;color:#ffd426">PAUSED</div>
-    <button id="btn-resume" class="btn-play display" style="padding:12px;font-size:20px">RESUME</button>
-    <button id="btn-restart-p" class="btn-comic" style="background:#2563eb;padding:11px;font-size:14px">RESTART</button>
-    <button id="btn-home-p" class="btn-comic" style="background:#334155;padding:11px;font-size:14px">MENU</button>
+    <div class="display" style="font-size:30px;color:#ffd426" data-i18n="paused">PAUSED</div>
+    <button id="btn-resume" class="btn-play display" style="padding:12px;font-size:20px" data-i18n="resume">RESUME</button>
+    <button id="btn-restart-p" class="btn-comic" style="background:#2563eb;padding:11px;font-size:14px" data-i18n="restart">RESTART</button>
+    <button id="btn-home-p" class="btn-comic" style="background:#334155;padding:11px;font-size:14px" data-i18n="menu">MENU</button>
   </div>
 </div>
 
@@ -1149,11 +1150,24 @@ window.addEventListener('error', function(e) {
     tr: { score:'SKOR', best:'REKOR', route:'ROTA', play:'OYNA ▶', crew:'Ekip', shop:'Market', missions:'Görevler', daily:'Günlük', info:'Bilgi', ctrl:'←/→ Şerit • ↑/Boşluk Zıpla • ↓ Kay • B/Çift-Dokun Kaykay' }
   };
 
+  function rtwCountryName(c, idx) {
+    const iso=['BR','TR','VN','PH','ES','FR','US','JP','EG','IS','KR','KE','RU','GR','MX','PE','IN','NO','MA','AU','TH','GB','AE','CH','IT'][idx];
+    try {
+      const localeMap={pt:'pt-BR',no:'nb',fil:'fil',rm:'rm'};
+      const locale=localeMap[save.lang]||save.lang;
+      if (iso && typeof Intl!=='undefined' && Intl.DisplayNames) {
+        const label=new Intl.DisplayNames([locale],{type:'region'}).of(iso);
+        if (label) return label;
+      }
+    } catch (_) {}
+    return (c.name && (c.name[save.lang] || c.name.en)) || c.id;
+  }
+
   const SAVE_KEY = 'rtw_v26_65_save';
   const SAVE_BACKUP_KEY = SAVE_KEY + '_backup';
   const COUNTRY_ORDER_VERSION = 3;
   const DEF = {
-    lang:'en', coins:0, highScore:0, xp:0, level:1,
+    lang:'en', lastCountryIdx:0, coins:0, highScore:0, xp:0, level:1,
     ownedChars:['kai'], selectedChar:'kai', altSkins:{},
     ownedBoards:['neon_sky'], selectedBoard:'neon_sky',
     ownedGear:['none'], selectedGear:'none',
@@ -1230,7 +1244,7 @@ window.addEventListener('error', function(e) {
     document.getElementById('btn-lang').textContent = save.lang.toUpperCase();
     if (typeof COUNTRIES !== 'undefined' && COUNTRIES[countryIdx]) {
       const c = COUNTRIES[countryIdx];
-      const lbl = (c.name && (c.name[save.lang] || c.name.en)) || c.id;
+      const lbl = rtwCountryName(c, countryIdx);
       const hc = document.getElementById('hud-country');
       if (hc) hc.textContent = lbl.toUpperCase();
     }
@@ -1307,12 +1321,12 @@ window.addEventListener('error', function(e) {
     { id:'p3', coins:1200, name:'World Express Chest' }
   ];
   const ACHIEVEMENTS = [
-    { id:'a_first_run', label:'First Steps (100m)', field:'dist', target:100, reward:150 },
-    { id:'a_coin_100', label:'Coin Collector (100)', field:'coins', target:100, reward:250 },
-    { id:'a_dodge_10', label:'Near-Miss Master (10)', field:'dodges', target:10, reward:300 },
-    { id:'a_jump_25', label:'Sky Jumper (25 jumps)', field:'jumps', target:25, reward:200 },
-    { id:'a_slide_20', label:'Low Rider (20 slides)', field:'slides', target:20, reward:200 },
-    { id:'a_world_3', label:'Globetrotter (3 lands)', field:'countries', target:3, reward:450 }
+    { id:'a_first_run', label:'Long Haul (2,500m)', field:'dist', target:2500, reward:750 },
+    { id:'a_coin_100', label:'Coin Tycoon (1,500)', field:'coins', target:1500, reward:1200 },
+    { id:'a_dodge_10', label:'Near-Miss Expert (75)', field:'dodges', target:75, reward:1000 },
+    { id:'a_jump_25', label:'Jump Master (150 jumps)', field:'jumps', target:150, reward:900 },
+    { id:'a_slide_20', label:'Slide Master (150 slides)', field:'slides', target:150, reward:900 },
+    { id:'a_world_3', label:'World Explorer (15 lands)', field:'countries', target:15, reward:2200 }
   ];
   function renderAchievements(){
     const box=document.getElementById('achievements-list'); if(!box) return; box.innerHTML='';
@@ -1321,19 +1335,19 @@ window.addEventListener('error', function(e) {
       const done=v>=a.target, cl=(save.achievementsDone||[]).includes(a.id);
       const r=document.createElement('div');
       r.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(15,23,42,.82);border:2px solid '+(cl?'#4ade80':done?'#ffd426':'rgba(255,255,255,.2)');
-      r.innerHTML=`<div><div style="font-weight:900;font-size:13px">${a.label}</div><div style="font-size:11px;color:#ffd426">${Math.min(v,a.target)}/${a.target} • +${a.reward} 🪙</div></div>`;
+      r.innerHTML=`<div><div style="font-weight:900;font-size:13px">${(window.rtwChallengeLabel&&window.rtwChallengeLabel(a.id,"achievement"))||a.label}</div><div style="font-size:11px;color:#ffd426">${Math.min(v,a.target)}/${a.target} • +${a.reward} 🪙</div></div>`;
       const btn=document.createElement('button'); btn.className='btn-comic';
       btn.style.cssText=`padding:6px 12px;font-size:11px;background:${cl?'#334155':done?'#22c55e':'#1e293b'}`;
-      btn.textContent=cl?'DONE':done?'CLAIM':'LOCK';
+      btn.textContent=cl?(window.rtwTranslate?window.rtwTranslate('done'):'DONE'):done?(window.rtwTranslate?window.rtwTranslate('claim'):'CLAIM'):(window.rtwTranslate?window.rtwTranslate('locked'):'LOCK');
       btn.onclick=()=>{if(cl||!done)return;save.achievementsDone=save.achievementsDone||[];save.achievementsDone.push(a.id);save.coins+=a.reward;sfx.buy();persist();syncUI();renderAchievements();toast('Achievement +'+a.reward+' 🪙');};
       r.appendChild(btn); box.appendChild(r);
     });
   }
   const MISSIONS = [
-    { id:'d1', label:'Run 600m total', field:'dist', target:600, reward:250 },
-    { id:'c1', label:'Collect 60 coins', field:'coins', target:60, reward:300 },
-    { id:'p1', label:'Grab 5 power-ups', field:'powerups', target:5, reward:350 },
-    { id:'t1', label:'Visit 4 countries', field:'countries', target:4, reward:600 }
+    { id:'d1', label:'Run 3,000m total', field:'dist', target:3000, reward:750 },
+    { id:'c1', label:'Collect 750 coins', field:'coins', target:750, reward:950 },
+    { id:'p1', label:'Grab 30 power-ups', field:'powerups', target:30, reward:1100 },
+    { id:'t1', label:'Visit 15 countries', field:'countries', target:15, reward:2000 }
   ];
   const STORY = [
     { av:'🧑‍🚀', sp:'KAI', ch:'CH 1 — SOLDIER.GLB', tx:'Soldier.glb is back on the rails with crisp PBR lighting and reflections.' },
@@ -2912,14 +2926,15 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     }
     if (!save.stats.countries.includes(countryIdx)){save.stats.countries.push(countryIdx);}
     if (routeMode !== 'random' && !save.unlockedCountries.includes(countryIdx)){save.unlockedCountries.push(countryIdx);toast('🌍 Unlocked: ' + (c.name.en || c.id));}
+    if (routeMode !== 'random') save.lastCountryIdx = countryIdx;
     persist(); syncRouteButtons();
     document.getElementById('hud-flag').textContent = c.flag;
-    document.getElementById('hud-country').textContent = ((c.name && (c.name[save.lang] || c.name.en)) || c.id).toUpperCase();
+    document.getElementById('hud-country').textContent = rtwCountryName(c, countryIdx).toUpperCase();
     if (mode==='playing') sfx.startMusic();
     if (banner) {
       const fl=document.getElementById('flash'); fl.classList.remove('flash-out'); void fl.offsetWidth; fl.classList.add('flash-out');
       const bn=document.getElementById('country-banner');
-      document.getElementById('banner-title').textContent = `${c.flag} ${((c.name && (c.name[save.lang] || c.name.en)) || c.id).toUpperCase()}`;
+      document.getElementById('banner-title').textContent = `${c.flag} ${rtwCountryName(c, countryIdx).toUpperCase()}`;
       bn.classList.remove('hidden','banner-slam'); void bn.offsetWidth; bn.classList.add('banner-slam');
     }
   }
@@ -3179,7 +3194,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     fpSlashCombo = (fpSlashCombo + 1) % 3;
     fpInspectT = 0;
     shake = Math.max(shake, isKatana ? 0.25 : 0.16);
-    sfx.tone(isKatana ? 980 : 1320, isKatana ? 230 : 440, isKatana ? 0.17 : 0.12, 'sawtooth', 0.18);
+    sfx.tone(isKatana ? 145 : 190, isKatana ? 48 : 72, isKatana ? 0.32 : 0.25, 'sawtooth', 0.32);
+    sfx.noiseBurst(isKatana ? 0.22 : 0.17, isKatana ? 420 : 620, isKatana ? 0.24 : 0.18);
     const arcEl = document.getElementById('fp-slash-arc');
     if (arcEl) { arcEl.classList.add('active'); setTimeout(() => arcEl.classList.remove('active'), 140); }
 
@@ -3739,7 +3755,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   gRA.name = 'kong-right-arm';
   gorilla.group.position.set(0, 0, gorilla.z); scene.add(gorilla.group); gorilla.group.visible = false;
   const runnerKongChaser = gorilla.group.clone(true);
-  runnerKongChaser.scale.setScalar(1.38);
+  runnerKongChaser.scale.setScalar(1.42);
   runnerKongChaser.visible = false;
   scene.add(runnerKongChaser);
   const runnerKongLeftArm = runnerKongChaser.getObjectByName('kong-left-arm');
@@ -3989,6 +4005,14 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     const hair = new THREE.Mesh(npcGeo.cap, npcMaterials.dark);
     hair.position.set(0, 0.07, -0.015);
     headGroup.add(head, hair);
+    const npcFace = new THREE.Group();
+    const npcEyeMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
+    const npcEyeGeo = new THREE.SphereGeometry(0.026, 10, 8);
+    const npcEyeL = new THREE.Mesh(npcEyeGeo, npcEyeMat); npcEyeL.position.set(-0.065, 0.018, -0.169);
+    const npcEyeR = npcEyeL.clone(); npcEyeR.position.x = 0.065;
+    const npcNose = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), npcMaterials.skin[(index + 1) % npcMaterials.skin.length]);
+    npcNose.scale.set(1.0, 0.7, 0.65); npcNose.position.set(0, -0.045, -0.175);
+    npcFace.add(npcEyeL, npcEyeR, npcNose); headGroup.add(npcFace);
     if (index === 2) {
       const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.185, 12, 9), npcMaterials.helmet);
       helmet.scale.set(1.08, 0.68, 1.0);
@@ -4053,7 +4077,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       runner.chaserActive = false;
       runner.chaserT = 0;
       runner.chaserZ = 0;
-      runner.life = 3.8 + Math.random() * 0.5;
+      runner.life = 2.9 + Math.random() * 0.35;
 
       // Always use the adjacent lane. The runner never shares the player's collision lane.
       const lane = Math.max(0, Math.min(2, player.lane));
@@ -4063,11 +4087,11 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       else passLane = Math.random() < 0.5 ? 0 : 2;
       runner.side = passLane > lane ? 1 : -1;
       runner.passX = LANES[passLane];
-      runner.runSpeed = Math.max(15.5, worldSpeed * 0.18 + 11.0);
+      runner.runSpeed = Math.max(20, worldSpeed * 0.22 + 13.5);
       runner.phase = Math.random() * 6.28;
       runner.root.position.set(runner.passX, 0, 4.8 + Math.random() * 1.1);
-      runner.root.rotation.set(-0.035, Math.PI, 0);
-      runner.root.scale.setScalar(1.02);
+      runner.root.rotation.set(-0.035, 0, 0);
+      runner.root.scale.setScalar(1.22);
       runner.root.visible = true;
 
       // Rare, widely-spaced appearances. Collision handling does not force an immediate spawn.
@@ -4084,10 +4108,10 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       runner.root.position.z -= runner.runSpeed * dt * speedPulse;
       runner.root.position.x += (runner.passX - runner.root.position.x) * Math.min(1, dt * 12);
       runner.root.position.y = 0;
-      runner.root.rotation.y = Math.PI; // face down-track, running forward away from the player
+      runner.root.rotation.y = 0; // local -Z is forward: flee away from the player
       runner.root.rotation.x = -0.045 - Math.max(0, Math.sin(runner.phase)) * 0.025;
       const distanceFade = THREE.MathUtils.clamp((progress - 0.72) / 0.28, 0, 1);
-      runner.root.scale.setScalar(1.02 * (1 - distanceFade * 0.55));
+      runner.root.scale.setScalar(1.22 * (1 - distanceFade * 0.55));
 
       runner.phase += dt * 27.0;
       const stride = Math.sin(runner.phase);
@@ -4129,7 +4153,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       if (runnerKongChaser.visible) {
         const gait = Math.sin(now * 0.035);
         runnerKongChaser.position.set(chaseX, 0.025 + Math.abs(gait) * 0.055, activeChase.chaserZ);
-        runnerKongChaser.rotation.set(0.035 * gait, Math.PI, activeChase.side * 0.035);
+        runnerKongChaser.rotation.set(0.035 * gait, 0, activeChase.side * 0.035);
         if (runnerKongLeftArm) runnerKongLeftArm.rotation.x = -1.10 + gait * 0.60;
         if (runnerKongRightArm) runnerKongRightArm.rotation.x = 1.10 - gait * 0.60;
       } else {
@@ -4146,7 +4170,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
 
   const coinGeo=new THREE.CylinderGeometry(.48,.48,.16,14); coinGeo.rotateZ(Math.PI/2); coinGeo.userData.shared=true;
   const coinMat=new THREE.MeshStandardMaterial({color:0xffd426,emissive:0xd97706,emissiveIntensity:.5,metalness:.92,roughness:.18});
-  function spawnCoin(lane,y,z){const m=new THREE.Mesh(coinGeo,coinMat);m.position.set(LANES[lane],y,z);scene.add(m);coins.push(m);}
+  function spawnCoin(lane,y,z){const m=new THREE.Mesh(coinGeo,coinMat);m.position.set(LANES[lane],1.0,z);scene.add(m);coins.push(m);}
 
   function spawnOncomingTrain(lane,kind='express') {
     const c = COUNTRIES[countryIdx], g = new THREE.Group();
@@ -4234,7 +4258,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
           trim.position.set(0, deckH + 0.06, 0);
           g.add(deck, trim);
           for (let cz = -deckLen * 0.38; cz <= deckLen * 0.38; cz += 4.2) {
-            spawnCoin(l, deckH + 0.95, zz + cz);
+            spawnCoin(l, deckH + 0.78, zz + cz);
           }
           box = {w:2.12, d:deckLen + rampLen, yMin:0, yMax:deckH, isRamp:true, deckHalf:deckLen * 0.5, rampStartZ:deckLen * 0.5, rampLen, deckH};
         } else {
@@ -4321,10 +4345,10 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   let fever = 0, feverActive = 0, coinRainT = 0, newRecordCelebrated = false, feverHits = 0, feverChromaBoost = 0, firstPersonMode = false;
   const mysteryBoxes = [];
   const MINI_QUESTS = [
-    { id:'mq_coin',  type:'coin',  target:25, reward:150, txt: n => `Collect ${n}/25 coins` },
-    { id:'mq_dodge', type:'dodge', target:4,  reward:220, txt: n => `Near Miss ${n}/4` },
-    { id:'mq_jump',  type:'jump',  target:6,  reward:180, txt: n => `Jump ${n}/6 times` },
-    { id:'mq_slide', type:'slide', target:5,  reward:180, txt: n => `Slide ${n}/5 times` }
+    { id:'mq_coin',  type:'coin',  target:50, reward:260, txt: n => `Collect ${n}/50 coins` },
+    { id:'mq_dodge', type:'dodge', target:8,  reward:360, txt: n => `Near Miss ${n}/8` },
+    { id:'mq_jump',  type:'jump',  target:12, reward:320, txt: n => `Jump ${n}/12 times` },
+    { id:'mq_slide', type:'slide', target:10, reward:320, txt: n => `Slide ${n}/10 times` }
   ];
   let mqIdx = 0, mqProg = 0;
 
@@ -4606,7 +4630,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       spawnBladeGate();
       callout('⚔️ BLADE RUSH • F/SLASH GATES!');
     }
-    worldTourActive=(routeMode==='world_tour'); worldTourTrophies=0; worldTourBottles=0; worldPortalCD=12.0; worldTourSpawnCD=3.8; wtTrophies.forEach(x=>scene.remove(x.mesh)); wtTrophies.length=0; wtBottles.forEach(x=>scene.remove(x.mesh)); wtBottles.length=0; WT_WORLD_GROUP.visible=worldTourActive; if(worldTourActive)buildWorldMapBase(); const startIdx=(routeMode==='auto'||routeMode==='fever'||routeMode==='mirror'||routeMode==='zigzag'||routeMode==='world_tour')?0:routeMode==='random'?Math.floor(Math.random()*COUNTRIES.length):Number(routeMode);
+    worldTourActive=(routeMode==='world_tour'); worldTourTrophies=0; worldTourBottles=0; worldPortalCD=12.0; worldTourSpawnCD=3.8; wtTrophies.forEach(x=>scene.remove(x.mesh)); wtTrophies.length=0; wtBottles.forEach(x=>scene.remove(x.mesh)); wtBottles.length=0; WT_WORLD_GROUP.visible=worldTourActive; if(worldTourActive)buildWorldMapBase(); const startIdx=routeMode==='auto'?Math.max(0,Math.min(COUNTRIES.length-1,Number(save.lastCountryIdx)||0)):(routeMode==='fever'||routeMode==='mirror'||routeMode==='zigzag'||routeMode==='world_tour')?0:routeMode==='random'?Math.floor(Math.random()*COUNTRIES.length):Number(routeMode);
     if(feverModeSelected){feverActive=999999;fever=100;const _fv=document.getElementById('fever-vignette');if(_fv)_fv.classList.add('on');}
     buildCountry(startIdx,true);
     mode='playing';
@@ -5034,7 +5058,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   const _ba=document.getElementById('btn-achievements'); if(_ba) _ba.onclick=()=>{document.getElementById('modal-achievements').classList.remove('hidden');renderAchievements();};
   document.getElementById('btn-missions').onclick=()=>{
     document.getElementById('modal-missions').classList.remove('hidden');const box=document.getElementById('missions-list');box.innerHTML='';
-    MISSIONS.forEach(m=>{const v=m.field==='countries'?save.stats.countries.length:save.stats[m.field]||0,done=v>=m.target,cl=save.missionsDone.includes(m.id);const r=document.createElement('div');r.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(15,23,42,.82);border:2px solid rgba(255,255,255,.2)';r.innerHTML=`<div><div style="font-weight:900;font-size:13px">${m.label}</div><div style="font-size:11px;color:#ffd426">${Math.min(v,m.target)}/${m.target} • +${m.reward} 🪙</div></div>`;const btn=document.createElement('button');btn.className='btn-comic';btn.style.cssText=`padding:6px 12px;font-size:11px;background:${cl?'#334155':done?'#22c55e':'#1e293b'}`;btn.textContent=cl?'DONE':done?'CLAIM':'LOCK';btn.onclick=()=>{if(cl||!done)return;save.missionsDone.push(m.id);save.coins+=m.reward;sfx.buy();persist();syncUI();toast('Mission +' + m.reward + ' 🪙');document.getElementById('btn-missions').click();};r.appendChild(btn);box.appendChild(r);});
+    MISSIONS.forEach(m=>{const v=m.field==='countries'?save.stats.countries.length:save.stats[m.field]||0,done=v>=m.target,cl=save.missionsDone.includes(m.id);const r=document.createElement('div');r.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(15,23,42,.82);border:2px solid rgba(255,255,255,.2)';r.innerHTML=`<div><div style="font-weight:900;font-size:13px">${(window.rtwChallengeLabel&&window.rtwChallengeLabel(m.id,"mission"))||m.label}</div><div style="font-size:11px;color:#ffd426">${Math.min(v,m.target)}/${m.target} • +${m.reward} 🪙</div></div>`;const btn=document.createElement('button');btn.className='btn-comic';btn.style.cssText=`padding:6px 12px;font-size:11px;background:${cl?'#334155':done?'#22c55e':'#1e293b'}`;btn.textContent=cl?(window.rtwTranslate?window.rtwTranslate('done'):'DONE'):done?(window.rtwTranslate?window.rtwTranslate('claim'):'CLAIM'):(window.rtwTranslate?window.rtwTranslate('locked'):'LOCK');btn.onclick=()=>{if(cl||!done)return;save.missionsDone.push(m.id);save.coins+=m.reward;sfx.buy();persist();syncUI();toast('Mission +' + m.reward + ' 🪙');document.getElementById('btn-missions').click();};r.appendChild(btn);box.appendChild(r);});
   };
   document.getElementById('btn-daily').onclick=()=>{document.getElementById('modal-daily').classList.remove('hidden');const g=document.getElementById('daily-grid');g.innerHTML='';const rs=[150,250,350,500,700,1000,1500],today=new Date().toISOString().slice(0,10),ok=save.lastDaily!==today;rs.forEach((amt,i)=>{const d=document.createElement('div');d.style.cssText=`padding:8px;border-radius:14px;text-align:center;border:2px solid ${i===save.dailyStreak&&ok?'#ffd426':'rgba(255,255,255,.2)'};background:rgba(15,23,42,.85)`;d.innerHTML=`<div style="font-size:10px;font-weight:900">DAY ${i+1}</div><div style="font-size:12px;color:#ffd426;font-weight:900">🪙 ${amt}</div>`;g.appendChild(d);});const btn=document.getElementById('btn-claim-daily');btn.disabled=!ok;btn.textContent=ok?'CLAIM':'CLAIMED';};
   document.getElementById('btn-claim-daily').onclick=()=>{const today=new Date().toISOString().slice(0,10);if(save.lastDaily===today)return;const yday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(save.lastDaily&&save.lastDaily!==yday){save.dailyStreak=0;}const rs=[60,95,140,200,280,380,550],amt=rs[save.dailyStreak%7];save.coins+=amt;save.dailyStreak=(save.dailyStreak+1)%7;save.lastDaily=today;sfx.buy();persist();syncUI();document.getElementById('btn-daily').click();toast(`+${amt} 🪙`);};
@@ -5823,10 +5847,10 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
           fp.cool = 3.0;
           const c = COUNTRIES[fp.countryIdx];
           applyFreeBiomeWorld(fp.countryIdx);
-          document.getElementById('free-land-badge').textContent = c.flag + ' ' + ((c.name && (c.name[save.lang] || c.name.en)) || c.id).toUpperCase();
+          document.getElementById('free-land-badge').textContent = c.flag + ' ' + rtwCountryName(c, fp.countryIdx).toUpperCase();
           spawnBurst(fp.x, 2.5, fp.z, c.glow || 0xffd426, 18, 1.35);
           sfx.power();
-          toast('🌍 ' + c.flag + ' ' + ((c.name && (c.name[save.lang] || c.name.en)) || c.id));
+          toast('🌍 ' + c.flag + ' ' + rtwCountryName(c, fp.countryIdx));
         }
       });
       if (freeRoarT > 0) {
@@ -5935,7 +5959,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         }
         const inspBack = inspEnv * -0.08;
         const breath = Math.sin(now * 0.004) * 0.007;
-        fpWeaponRig.position.set(0.30 + bobX, -0.27 - bobY + inspLift * 0.72 + breath, -0.60 + inspBack);
+        fpWeaponRig.position.set(0.08 + bobX, -0.16 - bobY + inspLift * 0.72 + breath, -0.48 + inspBack);
         fpWeaponRig.rotation.set(0.14 + swP + inspPitch, -0.24 + swY + inspYaw, 0.1 + swR + inspRoll);
         camera.position.set(freePos.x, player.y + 2.32, freePos.z);
         camera.rotation.order = 'YXZ';
@@ -6229,7 +6253,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       const nextIdx=(countryIdx+1)%COUNTRIES.length;
       const nc=COUNTRIES[nextIdx];
       triggerRandomCountryTransition(nextIdx);
-      callout('✦ ' + ((nc.name&&(nc.name[save.lang]||nc.name.en))||nc.id).toUpperCase());
+      callout('✦ ' + rtwCountryName(nc,nextIdx).toUpperCase());
     }
     const isItalyFinal = (COUNTRIES[countryIdx] && COUNTRIES[countryIdx].id === 'italy');
     if (isItalyFinal && !window._italySurgeActive) {
@@ -6728,7 +6752,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     const pTop=player.y+(player.slide?1.05:2.25);
     for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];o.mesh.position.z+=speed*dt;const oz=o.mesh.position.z,ox=o.mesh.position.x;const nearGap=Math.abs(player.x-ox)-o.box.w/2;const clearedLow=o.box.yMax<=1.35&&player.y>o.box.yMax+.12;const clearedHigh=player.slide&&o.box.yMin>=1.2;const verticalNear=(clearedLow||clearedHigh)&&Math.abs(player.x-ox)<o.box.w/2+.82;if(!o.near&&player.boardActive<=0&&pwr.jetpack<=0&&oz>o.box.d/2+.18&&oz<o.box.d/2+1.35&&((nearGap>.10&&nearGap<.88)||verticalNear)){o.near=true;save.stats.dodges=(save.stats.dodges||0)+1;score+=50*mult;bumpCombo(1);spawnBurst(player.x,1.5,-0.5,0x4ade80,8,0.9);floatText('NEAR MISS +'+(50*mult),'#4ade80');sfx.near();addFever(3.2);advanceMiniQuest('dodge');callout('NEAR MISS +50');}const obstacleDepthHit=Math.abs(oz)<o.box.d/2+.35, obstacleLaneHit=Math.abs(player.x-ox)<o.box.w/2+.3;const overheadSlidePass=!!o.box.isOverhead&&player.slide&&player.y<=.45;const overheadHit=!!o.box.isOverhead&&obstacleDepthHit&&obstacleLaneHit&&!overheadSlidePass;const regularHit=!o.box.isRamp&&!o.box.isOverhead&&obstacleDepthHit&&obstacleLaneHit&&pTop>o.box.yMin+.08&&player.y<o.box.yMax-.55;if(overheadHit||regularHit){scene.remove(o.mesh);obstacles.splice(i,1);crashOrStumble();if(capture)return;continue;}const cullZ = o.box.isRamp ? (24 + (o.box.deckHalf||0)*2) : 20; if(oz>cullZ){scene.remove(o.mesh);obstacles.splice(i,1);}}
     for(let i=oncomingTrains.length-1;i>=0;i--){const tr=oncomingTrains[i];tr.mesh.position.z+=(speed+tr.speed)*dt;const tz=tr.mesh.position.z,tx=tr.mesh.position.x;const trainGap=Math.abs(player.x-tx)-1.45;if(!tr.near&&player.boardActive<=0&&pwr.jetpack<=0&&tz>tr.halfLen+.22&&tz<tr.halfLen+3.4&&trainGap>.10&&trainGap<.86){tr.near=true;save.stats.dodges=(save.stats.dodges||0)+1;score+=100*mult;bumpCombo(2);spawnBurst(player.x,1.6,-1,0x38bdf8,10,1.0);floatText('TRAIN NEAR MISS +'+(100*mult),'#38bdf8');sfx.near();addFever(3.8);advanceMiniQuest('dodge');callout('🚄 TRAIN NEAR MISS +100');}if(Math.abs(tz)<tr.halfLen+.4&&Math.abs(player.x-tx)<1.45&&player.y<tr.height-.6){scene.remove(tr.mesh);oncomingTrains.splice(i,1);crashOrStumble();if(capture)return;continue;}if(tz>35){scene.remove(tr.mesh);oncomingTrains.splice(i,1);}}
-    for(let i=coins.length-1;i>=0;i--){const c=coins[i];c.position.z+=speed*dt;c.rotation.y+=dt*4.5;if(pwr.magnet>0){const dx=player.x-c.position.x,dy=player.y+1.2-c.position.y,dz=-c.position.z;if(Math.hypot(dx,dy,dz)<9.5){const cap=Math.min(1,dt*10);c.position.x+=dx*cap;c.position.y+=dy*cap;c.position.z+=dz*cap;}}if(Math.abs(c.position.z)<1.2&&Math.abs(c.position.x-player.x)<1.15&&Math.abs(c.position.y-(player.y+1.1))<1.35 && (player.y < 1.8 || c.position.y > 1.5 || pwr.magnet > 0)){runCoins++;streak++;streakT=1.6;bumpCombo(1);score+=Math.min(18,(6+Math.min(8,streak))*Math.min(2.5,mult));spawnBurst(c.position.x,c.position.y,c.position.z,0xffd426,5,0.65);if(streak>0&&streak%10===0)floatText('🔥 x'+comboMult+' COMBO!','#ff2e88');addFever(0.42);advanceMiniQuest('coin');sfx.coin(streak);scene.remove(c);coins.splice(i,1);continue;}if(c.position.z>18){scene.remove(c);coins.splice(i,1);}}
+    for(let i=coins.length-1;i>=0;i--){const c=coins[i];c.position.y=1.0;c.position.z+=speed*dt;c.rotation.y+=dt*4.5;if(pwr.magnet>0){const dx=player.x-c.position.x,dz=-c.position.z;if(Math.hypot(dx,dz)<9.5){const cap=Math.min(1,dt*10);c.position.x+=dx*cap;c.position.z+=dz*cap;}}if(Math.abs(c.position.z)<1.2&&Math.abs(c.position.x-player.x)<1.15&&Math.abs(c.position.y-(player.y+1.1))<1.35 && (player.y < 1.8 || c.position.y > 1.5 || pwr.magnet > 0)){runCoins++;streak++;streakT=1.6;bumpCombo(1);score+=Math.min(18,(6+Math.min(8,streak))*Math.min(2.5,mult));spawnBurst(c.position.x,c.position.y,c.position.z,0xffd426,5,0.65);if(streak>0&&streak%10===0)floatText('🔥 x'+comboMult+' COMBO!','#ff2e88');addFever(0.42);advanceMiniQuest('coin');sfx.coin(streak);scene.remove(c);coins.splice(i,1);continue;}if(c.position.z>18){scene.remove(c);coins.splice(i,1);}}
     for(let i=pickups.length-1;i>=0;i--){const p=pickups[i];p.mesh.position.z+=speed*dt;p.mesh.position.y=1.45+Math.sin(now*0.006+i)*0.22;if(p.core)p.core.rotation.y+=dt*3.4;if(p.halo){p.halo.rotation.x+=dt*2.2;p.halo.rotation.y-=dt*2.6;}if(Math.abs(p.mesh.position.z)<1.35&&Math.abs(p.mesh.position.x-player.x)<1.25){const dur=8+((save.upgrades[p.type]||1)-1)*2;pwr[p.type]=dur;save.stats.powerups++;spawnBurst(p.mesh.position.x,p.mesh.position.y,p.mesh.position.z,0x18d2ff,12,1.1);floatText(p.type.toUpperCase()+'!','#18d2ff');sfx.power();callout(p.type.toUpperCase()+'!');scene.remove(p.mesh);pickups.splice(i,1);continue;}if(p.mesh.position.z>18){scene.remove(p.mesh);pickups.splice(i,1);}}
 
     if(streakT>0){streakT-=dt;if(streakT<=0)streak=0;} if(comboTimer>0){comboTimer=Math.max(0,comboTimer-dt);if(comboTimer===0)comboMult=1;}
@@ -6833,7 +6857,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       }
       const inspLift = fpInspectT > 0 ? Math.sin((1 - fpInspectT / (fpInspectDur || 2.05)) * Math.PI) * 0.08 : 0;
       const inspBack = fpInspectT > 0 ? Math.sin((1 - fpInspectT / (fpInspectDur || 2.05)) * Math.PI) * -0.14 : 0;
-      fpWeaponRig.position.set(0.22 + bobX, -0.19 - bobY + inspLift, -0.46 + inspBack);
+      fpWeaponRig.position.set(0.08 + bobX, -0.11 - bobY + inspLift, -0.42 + inspBack);
       fpWeaponRig.rotation.set(0.14 + swP, -0.24 + swY, 0.1 + swR);
       const sb = document.getElementById('fp-slash-btn'); if (sb) sb.classList.remove('hidden');
       const ib = document.getElementById('fp-inspect-btn'); if (ib) ib.classList.remove('hidden');
@@ -7466,6 +7490,71 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
   installRushButton();
   installQuickRestart();
 
+  // v27.06 multilingual UI (languages used by the 25 world routes).
+  const RTW_LANG_KEYS=["score","best","route","play","crew","shop","missions","daily","info","ctrl","settings","language","sfx","music","zigzag","loadModel","reload","resetSave","paused","resume","restart","menu","achievements","claim","all","moveControls","resetControls","inspect","slash","done","locked","unlocked"], RTW_LANG_ROWS={"en":["SCORE","BEST","ROUTE","RUN","CREW","SHOP","MISSIONS","DAILY","INFO","CONTROLS","SETTINGS","LANGUAGE","SOUND FX","MUSIC","ZIGZAG MODE","LOAD SOLDIER GLB","RELOAD","RESET SAVE","PAUSED","RESUME","RESTART","MENU","ACHIEVEMENTS","CLAIM","ALL","MOVE TOUCH CONTROLS","RESET CONTROL POSITIONS","INSPECT","SLASH","DONE","LOCKED","UNLOCKED"],"tr":["SKOR","REKOR","ROTA","KOŞ","EKİP","MAĞAZA","GÖREVLER","GÜNLÜK","BİLGİ","KONTROLLER","AYARLAR","DİL","SES EFEKTLERİ","MÜZİK","ZİGZAG MODU","SOLDIER GLB YÜKLE","YENİLE","KAYDI SIFIRLA","DURAKLATILDI","DEVAM ET","YENİDEN BAŞLAT","MENÜ","BAŞARIMLAR","AL","TÜMÜ","DOKUNMATİK TUŞLARI TAŞI","TUŞ KONUMUNU SIFIRLA","İNCELE","KES","TAMAMLANDI","KİLİTLİ","AÇILDI"],"pt":["PONTOS","RECORDE","ROTA","CORRER","EQUIPE","LOJA","MISSÕES","DIÁRIO","INFO","CONTROLES","CONFIGURAÇÕES","IDIOMA","EFEITOS SONOROS","MÚSICA","MODO ZIGUE-ZAGUE","CARREGAR SOLDIER GLB","RECARREGAR","ZERAR SALVAMENTO","PAUSADO","CONTINUAR","REINICIAR","MENU","CONQUISTAS","RESGATAR","TODOS","MOVER CONTROLES","REDEFINIR POSIÇÕES","INSPECIONAR","GOLPE","CONCLUÍDO","BLOQUEADO","DESBLOQUEADO"],"vi":["ĐIỂM","KỶ LỤC","TUYẾN","CHẠY","ĐỘI","CỬA HÀNG","NHIỆM VỤ","HẰNG NGÀY","THÔNG TIN","ĐIỀU KHIỂN","CÀI ĐẶT","NGÔN NGỮ","ÂM THANH","NHẠC","CHẾ ĐỘ ZIGZAG","TẢI SOLDIER GLB","TẢI LẠI","ĐẶT LẠI LƯU","TẠM DỪNG","TIẾP TỤC","CHƠI LẠI","MENU","THÀNH TỰU","NHẬN","TẤT CẢ","DI CHUYỂN NÚT","ĐẶT LẠI VỊ TRÍ","KIỂM TRA","CHÉM","XONG","ĐÃ KHÓA","ĐÃ MỞ"],"fil":["ISKOR","PINAKAMATAAS","RUTA","TAKBO","KASAMA","TINDahan","MGA MISYON","ARAW-ARAW","IMPORMASYON","MGA KONTROL","MGA SETTING","WIKA","EPEKTO NG TUNOG","MUSIKA","ZIGZAG MODE","I-LOAD ANG SOLDIER GLB","I-RELOAD","I-RESET ANG SAVE","NAKA-PAUSE","IPAGPATULOY","ULITIN","MENU","MGA ACHIEVEMENT","KUNIN","LAHAT","ILIPAT ANG TOUCH CONTROLS","I-RESET ANG POSISYON","SURIIN","SAGASA","TAPOS","NAKA-LOCK","NA-UNLOCK"],"es":["PUNTOS","RÉCORD","RUTA","CORRER","EQUIPO","TIENDA","MISIONES","DIARIO","INFO","CONTROLES","AJUSTES","IDIOMA","EFECTOS DE SONIDO","MÚSICA","MODO ZIGZAG","CARGAR SOLDIER GLB","RECARGAR","REINICIAR GUARDADO","PAUSADO","REANUDAR","REINICIAR","MENÚ","LOGROS","RECLAMAR","TODOS","MOVER CONTROLES","RESTABLECER POSICIONES","INSPECCIONAR","GOLPEAR","HECHO","BLOQUEADO","DESBLOQUEADO"],"fr":["SCORE","RECORD","PARCOURS","COURIR","ÉQUIPE","BOUTIQUE","MISSIONS","QUOTIDIEN","INFOS","COMMANDES","PARAMÈTRES","LANGUE","EFFETS SONORES","MUSIQUE","MODE ZIGZAG","CHARGER SOLDIER GLB","RECHARGER","RÉINITIALISER LA SAUVEGARDE","EN PAUSE","REPRENDRE","RECOMMENCER","MENU","SUCCÈS","RÉCLAMER","TOUS","DÉPLACER LES COMMANDES","RÉINITIALISER LES POSITIONS","INSPECTER","FRAPPER","TERMINÉ","VERROUILLÉ","DÉBLOQUÉ"],"ja":["スコア","ベスト","ルート","走る","クルー","ショップ","ミッション","デイリー","情報","操作","設定","言語","効果音","音楽","ジグザグモード","SOLDIER GLBを読み込む","再読み込み","セーブをリセット","一時停止","再開","リスタート","メニュー","実績","受け取る","すべて","タッチ操作を移動","位置をリセット","調べる","斬る","完了","ロック中","解除"],"ar":["النقاط","الأفضل","المسار","ابدأ","الفريق","المتجر","المهام","يومي","معلومات","التحكم","الإعدادات","اللغة","المؤثرات","الموسيقى","وضع التعرج","تحميل SOLDIER GLB","إعادة تحميل","إعادة ضبط الحفظ","متوقف مؤقتًا","متابعة","إعادة","القائمة","الإنجازات","استلام","الكل","تحريك أزرار اللمس","إعادة ضبط المواقع","تفقد","ضرب","تم","مقفل","مفتوح"],"is":["STIG","MET","LEIÐ","HLAUPA","HÓPUR","VERSLUN","VERKEFNI","DAGLEGT","UPPLÝSINGAR","STJÓRNUN","STILLINGAR","TUNGUMÁL","HLJÓÐ","TÓNLIST","SIKK-SAKK","HLAÐA SOLDIER GLB","ENDURHLAÐA","ENDURSTILLA VISTUN","Í BIÐ","HALDA ÁFRAM","BYRJA AFTUR","VALMYND","AFREK","SÆKJA","ÖLL","FÆRA SNERTIHNIT","ENDURSTILLA STAÐSETNINGU","SKOÐA","HÖGG","LOKIÐ","LÆST","OPIÐ"],"ko":["점수","최고 기록","경로","달리기","크루","상점","미션","일일","정보","조작","설정","언어","효과음","음악","지그재그 모드","SOLDIER GLB 불러오기","새로고침","저장 초기화","일시정지","계속","다시 시작","메뉴","업적","받기","전체","터치 버튼 이동","위치 초기화","살펴보기","베기","완료","잠김","해제됨"],"sw":["ALAMA","BORA","NJIA","KIMBIA","TIMU","DUKA","MAJUKUMU","KILA SIKU","TAARIFA","VIDHIBITI","MIPANGILIO","LUGHA","ATHARI ZA SAUTI","MUZIKI","HALI YA ZIGZAG","PAKIA SOLDIER GLB","PAKIA TENA","WEKA UPYA HIFADHI","IMESITISHWA","ENDELEA","ANZA UPYA","MENYU","MAFANIKIO","DAI","ZOTE","HAMISHA VIFAA VYA KUGUSA","WEKA UPYA NAFASI","KAGUA","KATA","IMEKAMILIKA","IMEFUNGWA","IMEFUNGULIWA"],"ru":["СЧЁТ","РЕКОРД","МАРШРУТ","БЕГ","КОМАНДА","МАГАЗИН","МИССИИ","ЕЖЕДНЕВНО","ИНФО","УПРАВЛЕНИЕ","НАСТРОЙКИ","ЯЗЫК","ЗВУКИ","МУЗЫКА","ЗИГЗАГ","ЗАГРУЗИТЬ SOLDIER GLB","ОБНОВИТЬ","СБРОСИТЬ СОХРАНЕНИЕ","ПАУЗА","ПРОДОЛЖИТЬ","ЗАНОВО","МЕНЮ","ДОСТИЖЕНИЯ","ЗАБРАТЬ","ВСЕ","ПЕРЕМЕСТИТЬ КНОПКИ","СБРОСИТЬ ПОЗИЦИИ","ОСМОТР","УДАР","ГОТОВО","ЗАКРЫТО","ОТКРЫТО"],"el":["ΣΚΟΡ","ΡΕΚΟΡ","ΔΙΑΔΡΟΜΗ","ΤΡΕΞΕ","ΟΜΑΔΑ","ΚΑΤΑΣΤΗΜΑ","ΑΠΟΣΤΟΛΕΣ","ΚΑΘΗΜΕΡΙΝΑ","ΠΛΗΡΟΦΟΡΙΕΣ","ΧΕΙΡΙΣΜΟΣ","ΡΥΘΜΙΣΕΙΣ","ΓΛΩΣΣΑ","ΗΧΗΤΙΚΑ","ΜΟΥΣΙΚΗ","ΖΙΓΚ-ΖΑΓΚ","ΦΟΡΤΩΣΗ SOLDIER GLB","ΕΠΑΝΑΦΟΡΤΩΣΗ","ΕΠΑΝΑΦΟΡΑ ΑΠΟΘΗΚΕΥΣΗΣ","ΠΑΥΣΗ","ΣΥΝΕΧΕΙΑ","ΕΠΑΝΕΚΚΙΝΗΣΗ","ΜΕΝΟΥ","ΕΠΙΤΕΥΓΜΑΤΑ","ΛΗΨΗ","ΟΛΑ","ΜΕΤΑΚΙΝΗΣΗ ΧΕΙΡΙΣΤΗΡΙΩΝ","ΕΠΑΝΑΦΟΡΑ ΘΕΣΕΩΝ","ΕΠΙΘΕΩΡΗΣΗ","ΧΤΥΠΗΜΑ","ΕΓΙΝΕ","ΚΛΕΙΔΩΜΕΝΟ","ΞΕΚΛΕΙΔΩΜΕΝΟ"],"hi":["स्कोर","सर्वश्रेष्ठ","रूट","दौड़ें","टीम","दुकान","मिशन","दैनिक","जानकारी","नियंत्रण","सेटिंग्स","भाषा","ध्वनि प्रभाव","संगीत","ज़िगज़ैग मोड","SOLDIER GLB लोड करें","रीलोड","सेव रीसेट करें","रोका गया","जारी रखें","फिर शुरू करें","मेनू","उपलब्धियाँ","प्राप्त करें","सभी","टच कंट्रोल हटाएँ","स्थिति रीसेट करें","जाँचें","वार करें","पूरा","लॉक","अनलॉक"],"no":["POENG","REKORD","RUTE","LØP","LAG","BUTIKK","OPPDRAG","DAGLIG","INFO","KONTROLLER","INNSTILLINGER","SPRÅK","LYDEFFEKTER","MUSIKK","SIKKSAKKMODUS","LAST SOLDIER GLB","LAST PÅ NYTT","NULLSTILL LAGRING","PAUSE","FORTSETT","START PÅ NYTT","MENY","PRESTASJONER","HENT","ALLE","FLYTT BERØRINGSKNAPPER","NULLSTILL POSISJONER","UNDERSØK","SLÅ","FERDIG","LÅST","LÅST OPP"],"de":["PUNKTE","BESTLEISTUNG","ROUTE","LAUFEN","TEAM","SHOP","MISSIONEN","TÄGLICH","INFO","STEUERUNG","EINSTELLUNGEN","SPRACHE","SOUND-EFFEKTE","MUSIK","ZICKZACK-MODUS","SOLDIER GLB LADEN","NEU LADEN","SPIELSTAND ZURÜCKSETZEN","PAUSE","FORTSETZEN","NEUSTART","MENÜ","ERFOLGE","ABHOLEN","ALLE","TOUCH-STEUERUNG VERSCHIEBEN","POSITIONEN ZURÜCKSETZEN","UNTERSUCHEN","SCHLAGEN","FERTIG","GESPERRT","FREIGESCHALTET"],"it":["PUNTEGGIO","RECORD","PERCORSO","CORRI","SQUADRA","NEGOZIO","MISSIONI","GIORNALIERO","INFO","COMANDI","IMPOSTAZIONI","LINGUA","EFFETTI SONORI","MUSICA","MODALITÀ ZIGZAG","CARICA SOLDIER GLB","RICARICA","RESET SALVATAGGIO","IN PAUSA","RIPRENDI","RICOMINCIA","MENU","OBIETTIVI","RISCATTA","TUTTI","SPOSTA I COMANDI TOUCH","REIMPOSTA POSIZIONI","ISPEZIONA","FENDI","FATTO","BLOCCATO","SBLOCCATO"],"th":["คะแนน","สถิติสูงสุด","เส้นทาง","เริ่มวิ่ง","ทีม","ร้านค้า","ภารกิจ","รายวัน","ข้อมูล","การควบคุม","ตั้งค่า","ภาษา","เอฟเฟกต์เสียง","เพลง","โหมดซิกแซก","โหลด SOLDIER GLB","โหลดใหม่","รีเซ็ตบันทึก","หยุดชั่วคราว","เล่นต่อ","เริ่มใหม่","เมนู","ความสำเร็จ","รับ","ทั้งหมด","ย้ายปุ่มสัมผัส","รีเซ็ตตำแหน่งปุ่ม","ตรวจดู","ฟัน","เสร็จแล้ว","ล็อกอยู่","ปลดล็อกแล้ว"],"rm":["PUNCTS","RECORD","ROTA","CURRER","TEAM","BUTIA","MISSIUNS","QUOTIDIANA","INFO","CONTROLAS","PARAMETERS","LINGUA","EFFECTS SONORS","MUSICA","MODUS ZIGZAG","CARICAR SOLDIER GLB","RECARICAR","REINIZIALISAR","PAUSA","CUNTINUAR","REINIZIAR","MENU","CONQUISTAS","RETSCHAIVER","TUTS","SPOSTAR CONTROLS","REINIZIALISAR POSIZIUNS","EXAMINAR","TAGLIAR","FATG","BLOCCÀ","SBLOCCÀ"]}, RTW_CHALLENGES={"en":["Run 3,000 m total","Collect 750 coins","Grab 30 power-ups","Visit 15 countries","Long Haul (2,500 m)","Coin Tycoon (1,500)","Near-Miss Expert (75)","Jump Master (150)","Slide Master (150)","World Explorer (15)"],"tr":["Toplam 3.000 m koş","750 coin topla","30 güçlendirici al","15 ülke ziyaret et","Uzun Yol (2.500 m)","Coin Zengini (1.500)","Sıyırma Ustası (75)","Zıplama Ustası (150)","Kayma Ustası (150)","Dünya Kaşifi (15)"],"pt":["Corra 3.000 m no total","Colete 750 moedas","Pegue 30 poderes","Visite 15 países","Longa Distância (2.500 m)","Magnata das Moedas (1.500)","Mestre de Desvios (75)","Mestre dos Saltos (150)","Mestre dos Deslizes (150)","Explorador Global (15)"],"vi":["Chạy tổng cộng 3.000 m","Thu thập 750 xu","Nhặt 30 vật phẩm tăng sức mạnh","Thăm 15 quốc gia","Đường dài (2.500 m)","Ông trùm xu (1.500)","Né sát nút (75)","Bậc thầy nhảy (150)","Bậc thầy trượt (150)","Khám phá thế giới (15)"],"fil":["Tumakbo nang 3,000 m","Mangolekta ng 750 barya","Kumuha ng 30 power-up","Bumisita sa 15 bansa","Mahabang Takbo (2,500 m)","Mayaman sa Barya (1,500)","Eksperto sa Near-Miss (75)","Jump Master (150)","Slide Master (150)","World Explorer (15)"],"es":["Corre 3.000 m en total","Recoge 750 monedas","Consigue 30 potenciadores","Visita 15 países","Larga distancia (2.500 m)","Magnate de monedas (1.500)","Experto en esquives (75)","Maestro del salto (150)","Maestro del deslizamiento (150)","Explorador mundial (15)"],"fr":["Parcours 3 000 m au total","Collecte 750 pièces","Prends 30 bonus","Visite 15 pays","Longue distance (2 500 m)","Roi des pièces (1 500)","Maître de l'esquive (75)","Maître du saut (150)","Maître de la glissade (150)","Explorateur mondial (15)"],"ja":["合計3,000 m走る","コインを750枚集める","パワーアップを30個取る","15か国を訪れる","長距離ランナー (2,500 m)","コイン王 (1,500)","ニアミスの達人 (75)","ジャンプの達人 (150)","スライドの達人 (150)","世界探検家 (15)"],"ar":["اركض 3,000 متر إجمالًا","اجمع 750 قطعة نقدية","احصل على 30 تعزيزًا","زُر 15 دولة","مسافة طويلة (2,500 م)","ثري العملات (1,500)","خبير المراوغة (75)","خبير القفز (150)","خبير الانزلاق (150)","مستكشف العالم (15)"],"is":["Hlaupa samtals 3.000 m","Safna 750 myntum","Ná í 30 styrkingar","Heimsækja 15 lönd","Langhlaup (2.500 m)","Myntakóngur (1.500)","Sérfræðingur í framhjáhlaupum (75)","Stökkmeistari (150)","Sleðameistari (150)","Heimsfar (15)"],"ko":["총 3,000m 달리기","코인 750개 모으기","파워업 30개 획득","15개 국가 방문","장거리 주자 (2,500m)","코인 부자 (1,500)","아슬아슬 회피 전문가 (75)","점프 마스터 (150)","슬라이드 마스터 (150)","세계 탐험가 (15)"],"sw":["Kimbia jumla ya mita 3,000","Kusanya sarafu 750","Pata nyongeza 30","Tembelea nchi 15","Mbio Ndefu (mita 2,500)","Matajiri wa Sarafu (1,500)","Mtaalamu wa Kukwepa (75)","Bingwa wa Kuruka (150)","Bingwa wa Kuteleza (150)","Mvumbuzi wa Dunia (15)"],"ru":["Пробеги всего 3 000 м","Собери 750 монет","Получи 30 усилений","Посети 15 стран","Длинная дистанция (2 500 м)","Магнат монет (1 500)","Мастер уклонений (75)","Мастер прыжков (150)","Мастер скольжения (150)","Исследователь мира (15)"],"el":["Τρέξε συνολικά 3.000 μ.","Συγκέντρωσε 750 νομίσματα","Πάρε 30 ενισχύσεις","Επισκέψου 15 χώρες","Μεγάλη διαδρομή (2.500 μ.)","Συλλέκτης νομισμάτων (1.500)","Ειδικός αποφυγών (75)","Μάστερ άλματος (150)","Μάστερ ολίσθησης (150)","Εξερευνητής κόσμου (15)"],"hi":["कुल 3,000 मीटर दौड़ें","750 सिक्के जुटाएँ","30 पावर-अप लें","15 देशों में जाएँ","लंबी दौड़ (2,500 मीटर)","सिक्का सम्राट (1,500)","बचाव विशेषज्ञ (75)","जंप मास्टर (150)","स्लाइड मास्टर (150)","विश्व खोजकर्ता (15)"],"no":["Løp totalt 3 000 m","Samle 750 mynter","Ta 30 power-ups","Besøk 15 land","Lang distanse (2 500 m)","Myntmagnat (1 500)","Ekspert på nestenulykker (75)","Hoppmester (150)","Glidemester (150)","Verdensutforsker (15)"],"de":["Laufe insgesamt 3.000 m","Sammle 750 Münzen","Sammle 30 Power-ups","Besuche 15 Länder","Langstrecke (2.500 m)","Münz-Mogul (1.500)","Ausweichprofi (75)","Sprungmeister (150)","Rutschmeister (150)","Weltenbummler (15)"],"it":["Corri 3.000 m in totale","Raccogli 750 monete","Ottieni 30 potenziamenti","Visita 15 paesi","Lunga distanza (2.500 m)","Magnate delle monete (1.500)","Maestro delle schivate (75)","Maestro dei salti (150)","Maestro delle scivolate (150)","Esploratore del mondo (15)"],"th":["วิ่งรวม 3,000 เมตร","เก็บเหรียญ 750 เหรียญ","เก็บพลังเสริม 30 ชิ้น","เยี่ยมชม 15 ประเทศ","วิ่งระยะไกล (2,500 ม.)","เจ้าพ่อเหรียญ (1,500)","ผู้เชี่ยวชาญการหลบ (75)","เจ้าแห่งการกระโดด (150)","เจ้าแห่งการสไลด์ (150)","นักสำรวจโลก (15)"],"rm":["Currer 3'000 m en tut","Ramassar 750 munaidas","Retschaiver 30 power-ups","Visitar 15 pajais","Lunga distanza (2'500 m)","Magnat da munaidas (1'500)","Expert da guntgidas (75)","Mastrel da sigls (150)","Mastrel da glischnar (150)","Exploratur mundial (15)"]};
+  const RTW_LANGUAGES=[["en","English"],["tr","Türkçe"],["pt","Português (Brasil)"],["vi","Tiếng Việt"],["fil","Filipino"],["es","Español"],["fr","Français"],["ja","日本語"],["ar","العربية"],["is","Íslenska"],["ko","한국어"],["sw","Kiswahili"],["ru","Русский"],["el","Ελληνικά"],["hi","हिन्दी"],["no","Norsk"],["de","Deutsch"],["it","Italiano"],["th","ไทย"],["rm","Rumantsch"]];
+  const rtwT=key=>{const row=RTW_LANG_ROWS[save.lang]||RTW_LANG_ROWS.en;return row[RTW_LANG_KEYS.indexOf(key)]||RTW_LANG_ROWS.en[RTW_LANG_KEYS.indexOf(key)]||key;};
+  RTW_LANGUAGES.forEach(([code])=>{const d={};RTW_LANG_KEYS.forEach((k,i)=>d[k]=(RTW_LANG_ROWS[code]||RTW_LANG_ROWS.en)[i]);I18N[code]=Object.assign({},I18N.en,d);});
+  window.rtwTranslate=rtwT;
+  window.rtwChallengeLabel=(id,kind)=>{const row=RTW_CHALLENGES[save.lang]||RTW_CHALLENGES.en;const mi={d1:0,c1:1,p1:2,t1:3},ai={a_first_run:4,a_coin_100:5,a_dodge_10:6,a_jump_25:7,a_slide_20:8,a_world_3:9};const idx=kind==='mission'?mi[id]:ai[id];return idx===undefined?null:row[idx];};
+  function rtwApplyExtraLanguageUI(){
+    if(typeof STORY!=='undefined')STORY.forEach((item,i)=>{const row=RTW_STORY_ROWS[save.lang]||RTW_STORY_ROWS.en;if(row[i])item.tx=row[i];});
+    const infoTitle=document.querySelector('#modal-info .display');if(infoTitle)infoTitle.textContent=rtwT('info');
+    const sel=document.getElementById('rtw-language-select');if(sel&&sel.value!==save.lang)sel.value=save.lang;
+    const all=document.querySelector('#route-grid .route-btn[data-route="auto"] span:last-child');if(all)all.textContent=rtwT('all');
+    const settings=document.querySelector('#modal-settings .display');if(settings)settings.textContent=rtwT('settings');
+    const savedNote=document.querySelector('#modal-settings [data-i18n="saved"]');if(savedNote)savedNote.textContent=rtwExtra('saved');
+    const share=document.getElementById('btn-share');if(share)share.textContent='📤 '+rtwExtra('share');
+    const tabLabels={boards:'boards',blades:'blades',gear:'gear',upgrades:'upgrades'};Object.entries(tabLabels).forEach(([id,key])=>{const el=document.querySelector('.shop-tab[data-tab="'+id+'"]');if(el)el.textContent=rtwExtra(key);});
+    const storySkip=document.querySelector('#modal-story button[data-close="modal-story"]');if(storySkip)storySkip.textContent=rtwExtra('skip');
+    const storyNext=document.getElementById('btn-st-next');if(storyNext)storyNext.textContent=rtwExtra('next');
+    const freeHint=document.getElementById('free-hint');if(freeHint)freeHint.textContent=rtwExtra('freeHint');
+    const freeFp=document.getElementById('btn-free-fp');if(freeFp)freeFp.textContent=rtwExtra('fpOnly');
+    const freeWave=document.getElementById('fm-wave');if(freeWave)freeWave.textContent=rtwExtra('wave');
+    const freeKong=document.getElementById('fm-roar');if(freeKong)freeKong.textContent=rtwExtra('kong');
+    const freeJump=document.getElementById('fm-jump');if(freeJump)freeJump.textContent=rtwExtra('jump');
+    const sfxLabel=document.querySelector('#rng-sfx')?.previousElementSibling;if(sfxLabel)sfxLabel.textContent=rtwT('sfx');
+    const musicLabel=document.querySelector('#rng-mus')?.previousElementSibling;if(musicLabel)musicLabel.textContent=rtwT('music');
+    const zigLabel=document.querySelector('#chk-zigzag')?.previousElementSibling;if(zigLabel)zigLabel.textContent=rtwT('zigzag');
+    const achBtn=document.getElementById('btn-achievements');if(achBtn)achBtn.innerHTML='🏆 '+rtwT('achievements');
+    const editBtn=document.getElementById('rtw-touch-edit-toggle');if(editBtn)editBtn.textContent=editBtn.dataset.editing==='1'?(rtwT('done')+' — '+rtwT('resetControls')):rtwT('moveControls');
+    const resetBtn=document.querySelector('#rtw-touch-edit-panel button:nth-child(2)');if(resetBtn)resetBtn.textContent=rtwT('resetControls');
+    const playBtn=document.getElementById('btn-play');if(playBtn)playBtn.textContent=rtwT('play')+' ▶';
+    const achTitle=document.querySelector('#modal-achievements .display');if(achTitle)achTitle.textContent=rtwT('achievements');
+  }
+  const RTW_EXTRA_KEYS=['saved','share','boards','blades','gear','upgrades','skip','next','freeHint','fpOnly','wave','kong','jump'];
+  const RTW_EXTRA_ROWS={
+    en:['Settings are saved on this device.','Share','Boards','Blades','Gear','Upgrades','SKIP','NEXT ▶','W/S: Walk • A/D or Drag: Look • Locked FP • Walk into portals!','🔒 FP ONLY','👋 WAVE','🦍 KONG','⬆ JUMP'],
+    tr:['Ayarlar bu cihazda kaydedilir.','Paylaş','Kaykaylar','Bıçaklar','Ekipman','Geliştirmeler','ATLA','SONRAKİ ▶','W/S: Yürü • A/D veya sürükle: Bak • FP kilitli • Portallara yürü!','🔒 SADECE FP','👋 EL SALLA','🦍 KONG','⬆ ZIPLA'],
+    pt:['As configurações são salvas neste dispositivo.','Compartilhar','Pranchas','Lâminas','Equipamento','Melhorias','PULAR','PRÓXIMO ▶','W/S: Andar • A/D ou arrastar: olhar • FP bloqueado • Entre nos portais!','🔒 SOMENTE FP','👋 ACENAR','🦍 KONG','⬆ PULAR'],
+    vi:['Cài đặt được lưu trên thiết bị này.','Chia sẻ','Ván trượt','Lưỡi dao','Trang bị','Nâng cấp','BỎ QUA','TIẾP ▶','W/S: Đi • A/D hoặc kéo: Nhìn • FP khóa • Đi vào cổng!','🔒 CHỈ FP','👋 VẪY TAY','🦍 KONG','⬆ NHẢY'],
+    fil:['Nai-save ang settings sa device na ito.','Ibahagi','Mga Board','Mga Blade','Gamit','Mga Upgrade','LUMAKTAW','SUSUNOD ▶','W/S: Lakad • A/D o Drag: Tumingin • Locked ang FP • Pumasok sa portal!','🔒 FP LANG','👋 KUMAWAY','🦍 KONG','⬆ TALON'],
+    es:['Los ajustes se guardan en este dispositivo.','Compartir','Tablas','Hojas','Equipo','Mejoras','SALTAR','SIGUIENTE ▶','W/S: Caminar • A/D o arrastrar: mirar • FP bloqueado • ¡Entra en los portales!','🔒 SOLO FP','👋 SALUDAR','🦍 KONG','⬆ SALTAR'],
+    fr:['Les réglages sont enregistrés sur cet appareil.','Partager','Planches','Lames','Équipement','Améliorations','PASSER','SUIVANT ▶','W/S : marcher • A/D ou glisser : regarder • FP verrouillée • Entrez dans les portails !','🔒 FP SEULEMENT','👋 SALUER','🦍 KONG','⬆ SAUTER'],
+    ja:['設定はこの端末に保存されます。','共有','ボード','ブレード','装備','アップグレード','スキップ','次へ ▶','W/S: 移動 • A/Dまたはドラッグ: 視点 • FPロック • ポータルへ！','🔒 FPのみ','👋 手を振る','🦍 KONG','⬆ ジャンプ'],
+    ar:['تُحفظ الإعدادات على هذا الجهاز.','مشاركة','ألواح','شفرات','معدات','ترقيات','تخطي','التالي ▶','W/S للمشي • A/D أو السحب للنظر • منظور FP مقفل • ادخل البوابات!','🔒 منظور FP فقط','👋 لوّح','🦍 كونغ','⬆ اقفز'],
+    is:['Stillingar vistast á þessu tæki.','Deila','Brett','Hnífar','Búnaður','Uppfærslur','SLEPPA','NÆSTA ▶','W/S: Ganga • A/D eða draga: horfa • FP læst • Gakktu í gáttir!','🔒 AÐEINS FP','👋 VEIFA','🦍 KONG','⬆ HOPPA'],
+    ko:['설정은 이 기기에 저장됩니다.','공유','보드','블레이드','장비','업그레이드','건너뛰기','다음 ▶','W/S 이동 • A/D 또는 드래그 시점 • FP 잠김 • 포털로 이동!','🔒 FP 전용','👋 손 흔들기','🦍 KONG','⬆ 점프'],
+    sw:['Mipangilio huhifadhiwa kwenye kifaa hiki.','Shiriki','Bodi','Visu','Vifaa','Maboresho','RUKA','INAYOFUATA ▶','W/S: Tembea • A/D au buruta: Tazama • FP imefungwa • Ingia kwenye lango!','🔒 FP PEKEE','👋 SALIMIA','🦍 KONG','⬆ RUKA'],
+    ru:['Настройки сохраняются на этом устройстве.','Поделиться','Доски','Клинки','Снаряжение','Улучшения','ПРОПУСТИТЬ','ДАЛЕЕ ▶','W/S: идти • A/D или перетаскивание: обзор • FP заблокирован • Идите в порталы!','🔒 ТОЛЬКО FP','👋 ПОМАХАТЬ','🦍 КОНГ','⬆ ПРЫЖОК'],
+    el:['Οι ρυθμίσεις αποθηκεύονται σε αυτή τη συσκευή.','Κοινοποίηση','Σανίδες','Λεπίδες','Εξοπλισμός','Αναβαθμίσεις','ΠΑΡΑΛΕΙΨΗ','ΕΠΟΜΕΝΟ ▶','W/S: Περπάτημα • A/D ή σύρσιμο: Κοίτα • FP κλειδωμένο • Μπες στις πύλες!','🔒 ΜΟΝΟ FP','👋 ΧΑΙΡΕΤΙΣΜΟΣ','🦍 KONG','⬆ ΑΛΜΑ'],
+    hi:['सेटिंग्स इस डिवाइस पर सहेजी जाती हैं।','शेयर','बोर्ड','ब्लेड','गियर','अपग्रेड','छोड़ें','आगे ▶','W/S: चलें • A/D या ड्रैग: देखें • FP लॉक • पोर्टल में जाएँ!','🔒 केवल FP','👋 हाथ हिलाएँ','🦍 KONG','⬆ कूदें'],
+    no:['Innstillingene lagres på denne enheten.','Del','Brett','Blader','Utstyr','Oppgraderinger','HOPP OVER','NESTE ▶','W/S: Gå • A/D eller dra: Se • FP låst • Gå inn i portalene!','🔒 BARE FP','👋 VINK','🦍 KONG','⬆ HOPP'],
+    de:['Einstellungen werden auf diesem Gerät gespeichert.','Teilen','Boards','Klingen','Ausrüstung','Upgrades','ÜBERSPRINGEN','WEITER ▶','W/S: Gehen • A/D oder Ziehen: Schauen • FP gesperrt • Portale betreten!','🔒 NUR FP','👋 WINKEN','🦍 KONG','⬆ SPRINGEN'],
+    it:['Le impostazioni vengono salvate su questo dispositivo.','Condividi','Tavole','Lame','Equipaggiamento','Potenziamenti','SALTA','AVANTI ▶','W/S: Cammina • A/D o trascina: Guarda • FP bloccata • Entra nei portali!','🔒 SOLO FP','👋 SALUTA','🦍 KONG','⬆ SALTA'],
+    th:['การตั้งค่าจะบันทึกในอุปกรณ์นี้','แชร์','บอร์ด','ใบมีด','อุปกรณ์','อัปเกรด','ข้าม','ถัดไป ▶','W/S: เดิน • A/D หรือ ลาก: มอง • FP ถูกล็อก • เดินเข้าประตู!','🔒 FP เท่านั้น','👋 โบกมือ','🦍 KONG','⬆ กระโดด'],
+    rm:['Parameters vegnan memorisads sin quest apparat.','Cundivider','Boards','Lame','Equipament','Megliuraziuns','SALTAR','VINAVANT ▶','W/S: Ir • A/D u trair: Guardar • FP serrà • Va en ils portals!','🔒 MO FP','👋 SALIDAR','🦍 KONG','⬆ SIGLIR']
+  };
+  function rtwExtra(key){const row=RTW_EXTRA_ROWS[save.lang]||RTW_EXTRA_ROWS.en;return row[RTW_EXTRA_KEYS.indexOf(key)]||RTW_EXTRA_ROWS.en[RTW_EXTRA_KEYS.indexOf(key)]||key;}
+  const RTW_STORY_ROWS={"en":["Soldier.glb is back on the rails with crisp PBR lighting and reflections.","Massive jet-black Kong with glowing amber eyes charging down the tracks.","Fairy chimneys, carved rock arches, and sunrise hot-air balloons.","Eiffel Tower on the horizon, dense Vietnam jungle cities, and Philippine archipelagos."],"tr":["Soldier.glb, keskin PBR ışıklandırma ve yansımalarla raylara geri döndü.","Parlayan kehribar gözlü dev simsiyah Kong raylarda hızla yaklaşıyor.","Peri bacaları, kayaya oyulmuş kemerler ve gün doğumunda sıcak hava balonları.","Ufukta Eyfel Kulesi, Vietnam'ın yoğun şehir ormanları ve Filipinler takımadaları."],"pt":["Soldier.glb voltou aos trilhos com iluminação PBR nítida e reflexos.","Um Kong gigantesco, negro como carvão e com olhos âmbar brilhantes, avança pelos trilhos.","Chaminés de fada, arcos esculpidos na rocha e balões ao nascer do sol.","Torre Eiffel no horizonte, cidades-jungla do Vietnã e arquipélagos das Filipinas."],"vi":["Soldier.glb trở lại đường ray với ánh sáng PBR sắc nét và phản chiếu chân thực.","Kong khổng lồ đen tuyền với đôi mắt hổ phách phát sáng đang lao tới trên đường ray.","Tháp đá cổ tích, vòm đá chạm khắc và khinh khí cầu lúc bình minh.","Tháp Eiffel phía chân trời, những đô thị rậm như rừng ở Việt Nam và quần đảo Philippines."],"fil":["Bumalik sa riles ang Soldier.glb na may malinaw na PBR lighting at reflections.","Isang dambuhalang itim na Kong na may kumikislap na amber na mga mata ang humahabol sa riles.","Mga fairy chimney, arko sa batong inukit, at mga hot-air balloon sa pagsikat ng araw.","Nasa abot-tanaw ang Eiffel Tower, masukal na lungsod ng Vietnam, at mga pulo ng Pilipinas."],"es":["Soldier.glb vuelve a las vías con iluminación PBR nítida y reflejos.","Un Kong gigantesco, negro azabache y con ojos ámbar brillantes, carga por las vías.","Chimeneas de hadas, arcos tallados en roca y globos al amanecer.","La Torre Eiffel en el horizonte, ciudades selváticas de Vietnam y archipiélagos filipinos."],"fr":["Soldier.glb revient sur les rails avec un éclairage PBR net et des reflets.","Un Kong gigantesque noir de jais aux yeux ambrés lumineux fonce sur les rails.","Cheminées de fées, arches taillées dans la roche et montgolfières au lever du soleil.","La tour Eiffel à l'horizon, les villes-jungles du Vietnam et les archipels des Philippines."],"ja":["Soldier.glbが鮮明なPBRライティングと反射表現で線路に戻ってきた。","琥珀色に光る目を持つ巨大な漆黒のKongが線路を猛スピードで迫る。","妖精の煙突岩、岩を削ったアーチ、日の出の熱気球。","地平線のエッフェル塔、ベトナムの密集した都市、フィリピンの群島。"],"ar":["عاد Soldier.glb إلى القضبان بإضاءة PBR واضحة وانعكاسات واقعية.","كونغ أسود ضخم بعيون كهرمانية متوهجة يندفع عبر القضبان.","مداخن صخرية خيالية وأقواس منحوتة في الصخور ومناطيد عند الشروق.","برج إيفل في الأفق ومدن فيتنام الكثيفة وأرخبيلات الفلبين."],"is":["Soldier.glb er aftur á teinunum með skýrri PBR-lýsingu og endurspeglunum.","Risastór kolsvartur Kong með glóandi gulbrún augu stefnir eftir teinunum.","Ævintýralegir klettaturnar, bogar höggnir í kletta og loftbelgir í sólarupprás.","Eiffelturninn við sjóndeildarhringinn, þéttir borgarskógar Víetnam og eyjaklasar Filippseyja."],"ko":["선명한 PBR 조명과 반사를 갖춘 Soldier.glb가 다시 선로로 돌아왔다.","빛나는 호박색 눈을 가진 거대한 칠흑의 콩이 선로를 따라 돌진한다.","요정 굴뚝 바위, 바위를 깎아 만든 아치, 일출의 열기구.","지평선의 에펠탑, 베트남의 빽빽한 도시 정글, 필리핀 군도."],"sw":["Soldier.glb imerejea kwenye reli ikiwa na mwanga safi wa PBR na miale ya uakisi.","Kong mkubwa mweusi mwenye macho ya kaharabu yanayong'aa anakimbia kwenye reli.","Miamba ya ajabu, matao yaliyochongwa kwenye miamba na puto za hewa moto alfajiri.","Mnara wa Eiffel kwenye upeo wa macho, miji minene ya Vietnam na visiwa vya Ufilipino."],"ru":["Soldier.glb возвращается на рельсы с чётким PBR-освещением и отражениями.","Огромный угольно-чёрный Конг со светящимися янтарными глазами несётся по путям.","Сказочные скалы, арки, высеченные в камне, и воздушные шары на рассвете.","Эйфелева башня на горизонте, густые города-джунгли Вьетнама и архипелаги Филиппин."],"el":["Το Soldier.glb επιστρέφει στις ράγες με καθαρό φωτισμό PBR και αντανακλάσεις.","Ένας τεράστιος κατάμαυρος Kong με λαμπερά κεχριμπαρένια μάτια ορμά στις ράγες.","Νεραϊδοκαμινάδες, λαξευμένες πέτρινες καμάρες και αερόστατα στην ανατολή.","Ο Πύργος του Άιφελ στον ορίζοντα, πυκνές αστικές ζούγκλες του Βιετνάμ και αρχιπέλαγα των Φιλιππίνων."],"hi":["Soldier.glb साफ PBR लाइटिंग और रिफ्लेक्शन के साथ पटरियों पर लौट आया है।","चमकती एम्बर आँखों वाला विशाल काला Kong पटरियों पर तेजी से दौड़ रहा है।","फेयरी चिमनियाँ, चट्टानों में तराशे गए मेहराब और सूर्योदय के गर्म हवा के गुब्बारे।","क्षितिज पर एफिल टॉवर, वियतनाम के घने शहरी जंगल और फिलीपींस के द्वीपसमूह।"],"no":["Soldier.glb er tilbake på skinnene med skarp PBR-belysning og refleksjoner.","En enorm kullsvart Kong med glødende ravfargede øyne stormer nedover skinnene.","Fe-skorsteiner, buer hugget i stein og luftballonger ved soloppgang.","Eiffeltårnet i horisonten, tette jungelbyer i Vietnam og Filippinenes øygrupper."],"de":["Soldier.glb ist mit klarer PBR-Beleuchtung und Reflexionen zurück auf den Schienen.","Ein riesiger pechschwarzer Kong mit leuchtend bernsteinfarbenen Augen stürmt die Strecke entlang.","Feenkamine, in Fels gehauene Bögen und Heißluftballons bei Sonnenaufgang.","Der Eiffelturm am Horizont, dichte Dschungelstädte Vietnams und die Inselgruppen der Philippinen."],"it":["Soldier.glb torna sui binari con un'illuminazione PBR nitida e riflessi.","Un Kong gigantesco, nero corvino e con occhi color ambra luminosi, corre lungo i binari.","Camini delle fate, archi scolpiti nella roccia e mongolfiere all'alba.","La Torre Eiffel all'orizzonte, le fitte città-giungla del Vietnam e gli arcipelaghi delle Filippine."],"th":["Soldier.glb กลับมาบนรางรถไฟพร้อมแสง PBR ที่คมชัดและเงาสะท้อน","Kong สีดำขนาดมหึมาพร้อมดวงตาสีอำพันเรืองแสงกำลังพุ่งมาตามราง","ปล่องนางฟ้า ซุ้มประตูที่แกะสลักจากหิน และบอลลูนลมร้อนยามพระอาทิตย์ขึ้น","หอไอเฟลบนเส้นขอบฟ้า เมืองป่าทึบของเวียดนาม และหมู่เกาะฟิลิปปินส์"],"rm":["Soldier.glb è turnà sin ils binaris cun glisch PBR precisa e reflexiuns.","In Kong immens, nair sco cotgla e cun egls d'ambra glischants, curria sin ils binaris.","Caminets da dialas, archs tagliads en la crappa e balluns d'aria chauda a l'alva.","La tur Eiffel a l'orizont, citads-giungla dal Vietnam e l'archipel da las Filippinas."]};
+  const rtwLangSelect=document.getElementById('rtw-language-select');
+  if(rtwLangSelect){rtwLangSelect.innerHTML='';RTW_LANGUAGES.forEach(([code,label])=>{const op=document.createElement('option');op.value=code;op.textContent=label;rtwLangSelect.appendChild(op);});rtwLangSelect.value=save.lang;rtwLangSelect.addEventListener('change',()=>{save.lang=rtwLangSelect.value;persist();applyLang();rtwApplyExtraLanguageUI();});}
+  const rtwLangButton=document.getElementById('btn-lang');if(rtwLangButton)rtwLangButton.onclick=()=>{const codes=RTW_LANGUAGES.map(x=>x[0]);const i=Math.max(0,codes.indexOf(save.lang));save.lang=codes[(i+1)%codes.length];persist();applyLang();rtwApplyExtraLanguageUI();};
+  const rtwOriginalApplyLang=applyLang;applyLang=function(){rtwOriginalApplyLang();rtwApplyExtraLanguageUI();};
+  applyLang();rtwApplyExtraLanguageUI();
+  window.addEventListener('load',()=>setTimeout(rtwApplyExtraLanguageUI,80));
+  document.getElementById('btn-settings')?.addEventListener('click',()=>setTimeout(rtwApplyExtraLanguageUI,80));
+
 })();
 </script>
 
@@ -8022,6 +8111,67 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
     opacity: 0 !important;
     visibility: hidden !important;
   }
+
+/* RTW v27.05 responsive + touch-control tuning */
+@media (max-width: 820px) {
+  #fp-slash-btn, #fp-inspect-btn {
+    min-width: 0 !important; min-height: 38px !important;
+    padding: 7px 9px !important; font-size: 10px !important;
+    border-radius: 12px !important; line-height: 1.1 !important;
+    touch-action: none;
+  }
+  #fp-slash-btn { margin-right: 2px; }
+  #fp-inspect-btn { margin-right: 2px; }
+  #pad-jump, #pad-slide {
+    min-width: 48px !important; min-height: 48px !important;
+    padding: 10px 13px !important; font-size: 16px !important;
+    touch-action: none;
+  }
+}
+#route-grid .route-btn {
+  min-width: 0 !important; min-height: 44px !important;
+  height: 100% !important; display:flex !important;
+  align-items:center !important; justify-content:center !important;
+  flex-direction:column !important; gap:2px !important;
+  padding:5px 3px !important; box-sizing:border-box !important;
+}
+#route-grid { align-items:stretch !important; }
+.rtw-control-editing { outline:2px dashed #ffd426 !important; outline-offset:3px; }
+#rtw-touch-edit-panel { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+#rtw-touch-edit-panel button {
+  border:1px solid rgba(255,212,38,.8); border-radius:10px;
+  background:#172033; color:#fff; padding:9px 12px; font-weight:800;
+}
+
+
+/* v27.06 layout hardening */
+#route-grid { display:grid !important; grid-template-columns:repeat(9,minmax(0,1fr)) !important; align-items:stretch !important; gap:7px !important; }
+#route-grid .route-btn { position:relative !important; width:100% !important; min-width:0 !important; min-height:48px !important; height:48px !important; box-sizing:border-box !important; margin:0 !important; padding:4px 2px !important; display:flex !important; align-items:center !important; justify-content:center !important; flex-direction:column !important; gap:2px !important; overflow:hidden !important; transform:none !important; font-size:10px !important; line-height:1.05 !important; }
+#route-grid .route-btn.active { transform:none !important; outline:2px solid #ffd426; outline-offset:-2px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.4) !important; }
+#route-grid .route-btn .lock-badge { position:absolute; top:2px; right:3px; font-size:8px !important; line-height:1 !important; pointer-events:none; }
+#rtw-language-row { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:13px; font-weight:850; }
+#rtw-language-select { width:min(58%,230px); min-width:145px; border:1px solid rgba(255,255,255,.3); border-radius:11px; background:#111c30; color:#fff; padding:9px 10px; font:inherit; font-size:12px; }
+@media (max-width:820px) {
+  #menu-main { padding:max(7px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left)) !important; }
+  #menu-main .comic-card { width:100% !important; max-width:100% !important; max-height:calc(100dvh - 82px) !important; padding:11px 10px !important; gap:7px !important; }
+  #route-grid { grid-template-columns:repeat(5,minmax(0,1fr)) !important; gap:5px !important; }
+  #route-grid .route-btn { height:46px !important; min-height:46px !important; font-size:9px !important; border-radius:10px !important; }
+  #hud-top-actions { max-width:58vw; gap:4px !important; flex-wrap:wrap !important; justify-content:flex-end !important; }
+  #hud-top-actions .hud-icon-btn { width:33px !important; height:33px !important; border-radius:10px !important; font-size:13px !important; }
+  #btn-fp-toggle,#btn-board-trigger { height:33px !important; padding:0 7px !important; font-size:9px !important; }
+  #fp-slash-btn,#fp-inspect-btn { left:calc(10px + var(--sal,0px)) !important; right:auto !important; min-width:0 !important; width:auto !important; min-height:34px !important; height:34px !important; padding:6px 8px !important; font-size:9px !important; line-height:1 !important; border-width:1.5px !important; border-radius:10px !important; box-shadow:0 2px 0 #04060c !important; touch-action:none; z-index:40 !important; }
+  #fp-slash-btn { bottom:calc(86px + var(--sab,0px)) !important; }
+  #fp-inspect-btn { bottom:calc(126px + var(--sab,0px)) !important; }
+  #pad-jump,#pad-slide { min-width:44px !important; min-height:44px !important; padding:8px 11px !important; font-size:15px !important; border-radius:13px !important; }
+  #rtw-language-select { min-width:135px; }
+  #modal-settings .comic-card,#modal-missions .comic-card,#modal-achievements .comic-card { max-height:calc(100dvh - 22px) !important; overflow-y:auto !important; padding:13px !important; }
+}
+@media (max-width:390px) {
+  #route-grid { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
+  #menu-main > div:first-child .comic-pill { padding:5px 7px !important; }
+  #menu-main #btn-info,#menu-main #btn-lang { padding:7px 8px !important; font-size:10px !important; }
+  #fp-slash-btn,#fp-inspect-btn { font-size:8px !important; padding:5px 7px !important; }
+}
 </style>
 
 <script id="rtw-pwa-register">
@@ -8035,5 +8185,81 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
   }
 })();
 </script>
+
+<script id="rtw-touch-layout-editor">
+(function(){
+  'use strict';
+  var ids=['pad-jump','pad-slide','fp-inspect-btn','fp-slash-btn'];
+  var active=false, drag=null, savedKey='rtw_touch_positions_v1';
+  function nodes(){return ids.map(function(id){return document.getElementById(id)}).filter(Boolean);}
+  function restore(){
+    try {
+      var data=JSON.parse(localStorage.getItem(savedKey)||'{}');
+      nodes().forEach(function(el){
+        var p=data[el.id]; if(p && Number.isFinite(p.x) && Number.isFinite(p.y)){
+          el.style.transform='translate('+p.x+'px,'+p.y+'px)';
+        }
+      });
+    } catch(e){ console.warn('[RTW controls] restore failed',e); }
+  }
+  function save(){
+    var data={};
+    nodes().forEach(function(el){
+      var m=(el.style.transform||'').match(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/);
+      if(m) data[el.id]={x:Number(m[1]),y:Number(m[2])};
+    });
+    try{localStorage.setItem(savedKey,JSON.stringify(data));}catch(e){}
+  }
+  function setEditing(on){
+    active=on;
+    nodes().forEach(function(el){
+      el.classList.toggle('rtw-control-editing',on);
+      el.style.touchAction=on?'none':'';
+    });
+    var b=document.getElementById('rtw-touch-edit-toggle');
+    if(b){b.dataset.editing=on?'1':'';b.textContent=window.rtwTranslate?(on?window.rtwTranslate('done')+' — '+window.rtwTranslate('resetControls'):window.rtwTranslate('moveControls')):(on?'DONE — SAVE POSITIONS':'MOVE TOUCH CONTROLS');}
+  }
+  function installDrag(el){
+    if(el.dataset.rtwDragReady) return; el.dataset.rtwDragReady='1';
+    el.addEventListener('pointerdown',function(e){
+      if(!active) return;
+      e.preventDefault(); e.stopPropagation();
+      var m=(el.style.transform||'').match(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/);
+      drag={el:el,id:e.pointerId,startX:e.clientX,startY:e.clientY,x:m?Number(m[1]):0,y:m?Number(m[2]):0};
+      try{el.setPointerCapture(e.pointerId);}catch(_){}
+    },{passive:false});
+    el.addEventListener('pointermove',function(e){
+      if(!drag||drag.el!==el||drag.id!==e.pointerId) return;
+      e.preventDefault();
+      var x=Math.max(-window.innerWidth*.42,Math.min(window.innerWidth*.42,drag.x+e.clientX-drag.startX));
+      var y=Math.max(-window.innerHeight*.36,Math.min(window.innerHeight*.36,drag.y+e.clientY-drag.startY));
+      el.style.transform='translate('+x+'px,'+y+'px)';
+    },{passive:false});
+    function end(e){if(drag&&drag.el===el&&drag.id===e.pointerId){drag=null;save();}}
+    el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+  }
+  function addPanel(){
+    var modal=document.getElementById('modal-settings');
+    if(!modal||document.getElementById('rtw-touch-edit-panel')) return;
+    var host=modal.querySelector('.comic-card')||modal;
+    var panel=document.createElement('div'); panel.id='rtw-touch-edit-panel';
+    var toggle=document.createElement('button'); toggle.id='rtw-touch-edit-toggle'; toggle.type='button'; toggle.textContent=window.rtwTranslate?window.rtwTranslate('moveControls'):'MOVE TOUCH CONTROLS';
+    toggle.addEventListener('click',function(){setEditing(!active);if(!active)save();});
+    var reset=document.createElement('button'); reset.type='button'; reset.textContent=window.rtwTranslate?window.rtwTranslate('resetControls'):'RESET CONTROL POSITIONS';
+    reset.addEventListener('click',function(){
+      try{localStorage.removeItem(savedKey);}catch(e){}
+      nodes().forEach(function(el){el.style.transform='';});
+      setEditing(false);
+    });
+    panel.appendChild(toggle); panel.appendChild(reset); host.appendChild(panel);
+  }
+  function init(){addPanel();nodes().forEach(installDrag);restore();}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+  var observer=new MutationObserver(function(){addPanel();nodes().forEach(installDrag);});
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener('storage',restore);
+})();
+</script>
+
 </body>
 </html>
