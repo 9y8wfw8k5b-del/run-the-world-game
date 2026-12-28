@@ -2943,7 +2943,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   const fpWeaponRig = new THREE.Group();
   const fpHandGroup = new THREE.Group();
   const fpBladePivot = new THREE.Group();
-  fpWeaponRig.add(fpHandGroup, fpBladePivot);
+  fpWeaponRig.add(fpHandGroup);
   camera.add(fpWeaponRig);
   scene.add(camera);
   let fpSlashT = 0, fpSlashDur = 0.28, fpSlashDir = 1, fpSlashCombo = 0, fpInspectCooldown = 0;
@@ -3023,6 +3023,9 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     // Rounded, overlapping elbow pad (no square corner or disconnected floating block).
     fpElbow.add(makePad(new THREE.SphereGeometry(0.091, 18, 16), sleeveMat, [0, 0, 0], [0.98, 1.02, 0.96]));
     fpElbow.add(makePad(new THREE.SphereGeometry(0.064, 16, 14), sleeveDarkMat, [0, -0.006, -0.012], [1.0, 0.94, 0.90]));
+    const elbowCuff = new THREE.Mesh(new THREE.TorusGeometry(0.078, 0.010, 8, 20), gloveEdgeMat);
+    elbowCuff.position.set(0, 0.006, -0.018);
+    fpElbow.add(elbowCuff);
     const elbowRidge = makePad(new THREE.SphereGeometry(0.079, 16, 12), armorMat, [0, 0.012, -0.042], [0.96, 0.88, 0.70]);
     fpElbow.add(elbowRidge);
     const forearm = makeLimb(0.070, 0.078, 0.215, sleeveMat, 20);
@@ -3149,9 +3152,11 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     fpBladePivot.add(fpTrailMesh2);
     fpWeaponMats.push(trailMat2);
 
-    fpBladePivot.scale.setScalar(1.12);
-    fpBladePivot.position.set(0.0, -0.02, -0.10);
-    fpHandGroup.scale.set(0.98, 0.98, 0.98);
+    fpBladePivot.scale.setScalar(1.04);
+    // The grip sits directly in the palm. Re-parenting makes the knife follow wrist and finger poses.
+    fpBladePivot.position.set(0.0, 0.0, -0.035);
+    fpWrist.add(fpBladePivot);
+    fpHandGroup.scale.set(0.97, 0.97, 0.97);
   }
 
   function triggerFpInspect() {
@@ -7185,42 +7190,26 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
         
         if (fpInspectT > 0) {
           tickFpInspect(dt, now);
-          const p = 1 - (fpInspectT / (fpInspectDur || 4.2));
+          const p = 1 - (fpInspectT / (fpInspectDur || 3.0));
           const ip = Math.sin(p * Math.PI);
           const smoothInspect = p * p * (3 - 2 * p);
           const inspectTurn = Math.sin(p * Math.PI * 2);
+          // Keep the upper arm quiet. The wrist-mounted blade does the inspection.
+          swYaw = 0;
+          swPitch = 0;
+          swRoll = 0;
           if (blCur.id === 'karambit_neon') {
-            // CS-style karambit presentation: lift, curved finger roll, then controlled regrip.
-            swYaw = -ip * 1.12 + inspectTurn * 0.24;
-            swPitch = ip * 0.36 + Math.sin(p * Math.PI * 4) * 0.08;
-            swRoll = smoothInspect * Math.PI * 2.35;
-            if (fpBladePivot) fpBladePivot.rotation.set(0.18 * ip, inspectTurn * 0.55, smoothInspect * Math.PI * 1.6);
+            if (fpBladePivot) fpBladePivot.rotation.set(0.08 * ip, inspectTurn * 0.13, smoothInspect * 0.34);
           } else if (blCur.id === 'butterfly_gold') {
-            // Two slower butterfly-style rotations with a short pause at the presentation angle.
-            swYaw = Math.sin(p * Math.PI * 4) * 0.62;
-            swPitch = -ip * 0.42;
-            swRoll = smoothInspect * Math.PI * 3.6;
-            if (fpBladePivot) fpBladePivot.rotation.set(Math.sin(p * Math.PI * 2) * 0.34, 0.22 * ip, smoothInspect * Math.PI * 2.2);
+            if (fpBladePivot) fpBladePivot.rotation.set(Math.sin(p * Math.PI * 4) * 0.12, ip * 0.08, smoothInspect * 0.52);
           } else if (blCur.id === 'bowie_crimson') {
-            swYaw = -ip * 0.62 + inspectTurn * 0.16;
-            swPitch = ip * 0.82;
-            swRoll = ip * 0.72 + smoothInspect * 0.62;
-            if (fpBladePivot) fpBladePivot.rotation.set(ip * 0.22, -ip * 0.42, smoothInspect * 0.9);
+            if (fpBladePivot) fpBladePivot.rotation.set(ip * 0.07, -ip * 0.18, smoothInspect * 0.24);
           } else if (blCur.id === 'katana_oni') {
-            swYaw = -ip * 1.30 + inspectTurn * 0.12;
-            swPitch = -ip * 0.54;
-            swRoll = ip * 1.18 + smoothInspect * 0.38;
-            if (fpBladePivot) fpBladePivot.rotation.set(-ip * 0.18, -ip * 0.62, smoothInspect * 0.42);
+            if (fpBladePivot) fpBladePivot.rotation.set(-ip * 0.06, -ip * 0.20, smoothInspect * 0.18);
           } else if (blCur.id === 'katana_cyber') {
-            swYaw = Math.cos(p * Math.PI * 2) * 0.82;
-            swPitch = ip * 0.46;
-            swRoll = smoothInspect * Math.PI * 1.75;
-            if (fpBladePivot) fpBladePivot.rotation.set(Math.sin(p * Math.PI * 2) * 0.25, inspectTurn * 0.42, smoothInspect * Math.PI * 0.8);
+            if (fpBladePivot) fpBladePivot.rotation.set(Math.sin(p * Math.PI * 2) * 0.10, inspectTurn * 0.10, smoothInspect * 0.28);
           } else {
-            swYaw = Math.sin(p * Math.PI * 2) * 1.18;
-            swPitch = -ip * 0.70;
-            swRoll = smoothInspect * Math.PI * 2.9;
-            if (fpBladePivot) fpBladePivot.rotation.set(ip * 0.22, inspectTurn * 0.38, smoothInspect * Math.PI * 1.4);
+            if (fpBladePivot) fpBladePivot.rotation.set(ip * 0.07, inspectTurn * 0.12, smoothInspect * 0.30);
           }
         }
       }
@@ -7239,9 +7228,9 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
         const inspectProgress = inspectingNow ? (1 - fpInspectT / (fpInspectDur || 2.6)) : 0;
         const inspectEnvelope = inspectingNow ? Math.sin(inspectProgress * Math.PI) : 0;
         const idleBreath = Math.sin(now * 0.0027) * 0.018;
-        if (fpShoulder) fpShoulder.rotation.set(0.08 - slashAmt * 0.30 + inspectEnvelope * 0.055, -0.10 + slashAmt * 0.26 + inspectEnvelope * Math.sin(inspectProgress * Math.PI * 2) * 0.045, 0.02 + idleBreath * 0.42);
-        if (fpElbow) fpElbow.rotation.set(-0.025 + slashAmt * 0.28 - inspectEnvelope * 0.035, -0.025 - slashAmt * 0.14 + inspectEnvelope * 0.035, 0.008);
-        if (fpWrist) fpWrist.rotation.set(slashAmt * 0.30 + inspectEnvelope * 0.10, inspectingNow ? Math.sin(inspectProgress * Math.PI * 2) * 0.13 : idleBreath, slashAmt * 0.36 + inspectEnvelope * Math.sin(inspectProgress * Math.PI * 1.5) * 0.18);
+        if (fpShoulder) fpShoulder.rotation.set(0.08 - slashAmt * 0.30 + inspectEnvelope * 0.018, -0.10 + slashAmt * 0.26 + inspectEnvelope * Math.sin(inspectProgress * Math.PI * 2) * 0.016, 0.02 + idleBreath * 0.30);
+        if (fpElbow) { fpElbow.visible = true; fpElbow.rotation.set(-0.025 + slashAmt * 0.28 - inspectEnvelope * 0.012, -0.025 - slashAmt * 0.14 + inspectEnvelope * 0.010, 0.008); }
+        if (fpWrist) fpWrist.rotation.set(slashAmt * 0.30 + inspectEnvelope * 0.08, inspectingNow ? Math.sin(inspectProgress * Math.PI * 2) * 0.22 : idleBreath, slashAmt * 0.36 + inspectEnvelope * Math.sin(inspectProgress * Math.PI * 1.5) * 0.24);
         const inspectRegrip = inspectingNow ? THREE.MathUtils.clamp((inspectProgress - 0.72) / 0.20, 0, 1) : 0;
         const gripCurl = slashAmt * 0.28 + inspectEnvelope * (0.14 + 0.20 * Math.sin(inspectProgress * Math.PI * 3)) + inspectRegrip * 0.18;
         (fpFingers || []).forEach((finger, idx) => {
@@ -7254,22 +7243,22 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
       if (fpHandGroup) {
         fpHandGroup.visible = true;
         fpHandGroup.position.lerp(
-          new THREE.Vector3(inspectingNow ? 0.070 : 0.035, inspectingNow ? -0.050 : -0.025, inspectingNow ? 0.020 : 0.010),
+          new THREE.Vector3(inspectingNow ? -0.020 : -0.020, inspectingNow ? -0.035 : -0.025, inspectingNow ? 0.018 : 0.010),
           Math.min(1, dt * 14)
         );
-        const targetHandScale = inspectingNow ? 0.94 : 0.98;
+        const targetHandScale = inspectingNow ? 0.95 : 0.97;
         fpHandGroup.scale.lerp(new THREE.Vector3(targetHandScale, targetHandScale, targetHandScale), Math.min(1, dt * 12));
       }
       const slashLift = (fpSlashT > 0) ? -0.08 : 0;
       fpWeaponRig.position.set(
-        (inspectingNow ? 0.15 : (isKat ? 0.17 : 0.13)) + bobX * 0.55,
+        (inspectingNow ? 0.055 : (isKat ? 0.075 : 0.06)) + bobX * 0.55,
         (inspectingNow ? -0.30 : (isKat ? -0.27 : -0.25)) - bobY * 0.55 + jumpLiftFp + slashLift,
         inspectingNow ? -0.86 : -0.68
       );
       fpWeaponRig.rotation.set(
-        (inspectingNow ? 0.02 : 0.12) + swPitch * (inspectingNow ? 0.25 : 0.65),
-        (inspectingNow ? -0.16 : -0.24) + swYaw * (inspectingNow ? 0.45 : 1.0),
-        (inspectingNow ? 0.12 : 0.10) + swRoll * (inspectingNow ? 0.45 : 0.55)
+        (inspectingNow ? 0.01 : 0.12) + swPitch * (inspectingNow ? 0.06 : 0.65),
+        (inspectingNow ? -0.04 : -0.24) + swYaw * (inspectingNow ? 0.06 : 1.0),
+        (inspectingNow ? 0.02 : 0.10) + swRoll * (inspectingNow ? 0.06 : 0.55)
       );
       if (fpTrailMesh && fpTrailMesh.material) {
         fpTrailMesh.material.opacity = trailOp;
@@ -7477,17 +7466,23 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
 
   // --- 3. QUICK RESTART BUTTON IN HUD ---
   function installQuickRestart() {
-    const actions = document.getElementById('hud-top-actions');
-    if (actions && !document.getElementById('rtw-quick-restart')) {
+    const card = document.querySelector('#modal-settings .comic-card');
+    const reset = document.getElementById('btn-reset-save');
+    if (card && reset && !document.getElementById('rtw-settings-restart')) {
       const btn = document.createElement('button');
-      btn.id = 'rtw-quick-restart';
-      btn.title = 'Quick Restart (R)';
-      btn.textContent = '↻';
+      btn.id = 'rtw-settings-restart';
+      btn.className = 'btn-comic';
+      btn.type = 'button';
+      btn.style.cssText = 'width:100%;padding:11px 12px;font-size:13px;background:linear-gradient(180deg,#2563eb,#1d4ed8);border:2px solid rgba(255,255,255,.75);box-shadow:0 3px 0 #04060c';
+      btn.textContent = '↻ RESTART RUN';
       btn.addEventListener('click', (e) => {
+        e.preventDefault();
         e.stopPropagation();
+        const modal = document.getElementById('modal-settings');
+        if (modal) modal.classList.add('hidden');
         if (typeof startRun === 'function') startRun();
       });
-      actions.appendChild(btn);
+      card.insertBefore(btn, reset);
     }
   }
 
@@ -7582,6 +7577,7 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
     const sel=document.getElementById('rtw-language-select');if(sel&&sel.value!==save.lang)sel.value=save.lang;
     const all=document.querySelector('#route-grid .route-btn[data-route="auto"] span:last-child');if(all)all.textContent=rtwT('all');
     const settings=document.querySelector('#modal-settings .display');if(settings)settings.textContent=rtwT('settings');
+    const settingsRestart=document.getElementById('rtw-settings-restart');if(settingsRestart)settingsRestart.textContent='↻ '+rtwT('restart');
     const savedNote=document.querySelector('#modal-settings [data-i18n="saved"]');if(savedNote)savedNote.textContent=rtwExtra('saved');
     const share=document.getElementById('btn-share');if(share)share.textContent='📤 '+rtwExtra('share');
     const tabLabels={boards:'boards',blades:'blades',gear:'gear',upgrades:'upgrades'};Object.entries(tabLabels).forEach(([id,key])=>{const el=document.querySelector('.shop-tab[data-tab="'+id+'"]');if(el)el.textContent=rtwExtra(key);});
@@ -8311,6 +8307,74 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
   #hud-top-actions #btn-fp-toggle { min-width:39px !important; width:39px !important; }
   #hud-top-actions #btn-board-trigger { min-width:47px !important; }
   #fever-wrap { top:calc(91px + var(--sat,0px)) !important; }
+}
+
+/* v27.08 GOLD: deterministic five-column route grid and uncluttered HUD */
+#route-grid {
+  display:grid !important;
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  grid-auto-flow:row !important;
+  grid-auto-rows:52px !important;
+  align-items:stretch !important;
+  justify-items:stretch !important;
+  gap:6px !important;
+  width:100% !important;
+}
+#route-grid .route-btn {
+  position:relative !important;
+  display:flex !important;
+  flex:0 0 auto !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:2px !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  min-height:52px !important;
+  max-height:52px !important;
+  height:52px !important;
+  margin:0 !important;
+  padding:3px 2px !important;
+  box-sizing:border-box !important;
+  transform:none !important;
+  overflow:hidden !important;
+  border-width:1.5px !important;
+  border-radius:10px !important;
+  font-size:9px !important;
+  line-height:1 !important;
+}
+#route-grid .route-btn.active { transform:none !important; outline:2px solid #ffd426 !important; outline-offset:-2px !important; }
+#route-grid .route-btn > span:first-child {
+  display:block !important; width:100% !important; height:19px !important;
+  flex:0 0 19px !important; font-size:16px !important; line-height:19px !important; text-align:center !important;
+}
+#route-grid .route-btn > span:nth-child(2) {
+  display:block !important; width:100% !important; height:12px !important;
+  flex:0 0 12px !important; font-size:8px !important; line-height:12px !important;
+  white-space:nowrap !important; text-align:center !important; letter-spacing:0 !important;
+}
+#route-grid .route-btn .lock-badge { position:absolute !important; top:1px !important; right:2px !important; width:auto !important; height:auto !important; font-size:7px !important; line-height:9px !important; }
+#menu-main .comic-card { overflow-y:auto !important; overscroll-behavior:contain !important; -webkit-overflow-scrolling:touch !important; }
+#rtw-quick-restart { display:none !important; }
+#rtw-settings-restart { display:flex !important; align-items:center !important; justify-content:center !important; gap:8px !important; border-radius:12px !important; }
+@media (max-width:820px) {
+  #menu-main { padding:max(7px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left)) !important; }
+  #menu-main .comic-card { width:100% !important; max-width:100% !important; max-height:calc(100dvh - 14px) !important; padding:10px 9px !important; gap:7px !important; }
+  #route-grid { grid-template-columns:repeat(5,minmax(0,1fr)) !important; grid-auto-rows:50px !important; gap:5px !important; }
+  #route-grid .route-btn { height:50px !important; min-height:50px !important; max-height:50px !important; padding:2px 1px !important; }
+  #route-grid .route-btn > span:first-child { height:18px !important; flex-basis:18px !important; line-height:18px !important; font-size:15px !important; }
+  #route-grid .route-btn > span:nth-child(2) { height:11px !important; flex-basis:11px !important; line-height:11px !important; font-size:7.5px !important; }
+  #hud-top-actions { max-width:none !important; display:flex !important; flex-wrap:nowrap !important; gap:3px !important; }
+  #hud-top-actions .hud-icon-btn { width:31px !important; min-width:31px !important; height:31px !important; min-height:31px !important; padding:0 !important; font-size:12px !important; }
+  #hud-top-actions #btn-fp-toggle { width:40px !important; min-width:40px !important; height:31px !important; padding:0 3px !important; font-size:9px !important; }
+  #hud-top-actions #btn-board-trigger { min-width:48px !important; height:31px !important; padding:0 4px !important; font-size:9px !important; }
+  #modal-settings .comic-card { max-height:calc(100dvh - 20px) !important; overflow-y:auto !important; }
+}
+@media (max-width:370px) {
+  #route-grid { gap:4px !important; }
+  #route-grid .route-btn { border-radius:8px !important; }
+  #route-grid .route-btn > span:nth-child(2) { font-size:7px !important; }
 }
 </style>
 
