@@ -4090,7 +4090,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       runner.runSpeed = Math.max(20, worldSpeed * 0.22 + 13.5);
       runner.phase = Math.random() * 6.28;
       runner.root.position.set(runner.passX, 0, 4.8 + Math.random() * 1.1);
-      runner.root.rotation.set(-0.035, Math.PI, 0);
+      runner.root.rotation.set(-0.035, 0, 0);
       runner.root.scale.setScalar(1.22);
       runner.root.visible = true;
 
@@ -7501,6 +7501,16 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
     const sel=document.getElementById('rtw-language-select');if(sel&&sel.value!==save.lang)sel.value=save.lang;
     const all=document.querySelector('#route-grid .route-btn[data-route="auto"] span:last-child');if(all)all.textContent=rtwT('all');
     const settings=document.querySelector('#modal-settings .display');if(settings)settings.textContent=rtwT('settings');
+    const savedNote=document.querySelector('#modal-settings [data-i18n="saved"]');if(savedNote)savedNote.textContent=rtwExtra('saved');
+    const share=document.getElementById('btn-share');if(share)share.textContent='📤 '+rtwExtra('share');
+    const tabLabels={boards:'boards',blades:'blades',gear:'gear',upgrades:'upgrades'};Object.entries(tabLabels).forEach(([id,key])=>{const el=document.querySelector('.shop-tab[data-tab="'+id+'"]');if(el)el.textContent=rtwExtra(key);});
+    const storySkip=document.querySelector('#modal-story button[data-close="modal-story"]');if(storySkip)storySkip.textContent=rtwExtra('skip');
+    const storyNext=document.getElementById('btn-st-next');if(storyNext)storyNext.textContent=rtwExtra('next');
+    const freeHint=document.getElementById('free-hint');if(freeHint)freeHint.textContent=rtwExtra('freeHint');
+    const freeFp=document.getElementById('btn-free-fp');if(freeFp)freeFp.textContent=rtwExtra('fpOnly');
+    const freeWave=document.getElementById('fm-wave');if(freeWave)freeWave.textContent=rtwExtra('wave');
+    const freeKong=document.getElementById('fm-roar');if(freeKong)freeKong.textContent=rtwExtra('kong');
+    const freeJump=document.getElementById('fm-jump');if(freeJump)freeJump.textContent=rtwExtra('jump');
     const sfxLabel=document.querySelector('#rng-sfx')?.previousElementSibling;if(sfxLabel)sfxLabel.textContent=rtwT('sfx');
     const musicLabel=document.querySelector('#rng-mus')?.previousElementSibling;if(musicLabel)musicLabel.textContent=rtwT('music');
     const zigLabel=document.querySelector('#chk-zigzag')?.previousElementSibling;if(zigLabel)zigLabel.textContent=rtwT('zigzag');
@@ -7510,6 +7520,30 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
     const playBtn=document.getElementById('btn-play');if(playBtn)playBtn.textContent=rtwT('play')+' ▶';
     const achTitle=document.querySelector('#modal-achievements .display');if(achTitle)achTitle.textContent=rtwT('achievements');
   }
+  const RTW_EXTRA_KEYS=['saved','share','boards','blades','gear','upgrades','skip','next','freeHint','fpOnly','wave','kong','jump'];
+  const RTW_EXTRA_ROWS={
+    en:['Settings are saved on this device.','Share','Boards','Blades','Gear','Upgrades','SKIP','NEXT ▶','W/S: Walk • A/D or Drag: Look • Locked FP • Walk into portals!','🔒 FP ONLY','👋 WAVE','🦍 KONG','⬆ JUMP'],
+    tr:['Ayarlar bu cihazda kaydedilir.','Paylaş','Kaykaylar','Bıçaklar','Ekipman','Geliştirmeler','ATLA','SONRAKİ ▶','W/S: Yürü • A/D veya sürükle: Bak • FP kilitli • Portallara yürü!','🔒 SADECE FP','👋 EL SALLA','🦍 KONG','⬆ ZIPLA'],
+    pt:['As configurações são salvas neste dispositivo.','Compartilhar','Pranchas','Lâminas','Equipamento','Melhorias','PULAR','PRÓXIMO ▶','W/S: Andar • A/D ou arrastar: olhar • FP bloqueado • Entre nos portais!','🔒 SOMENTE FP','👋 ACENAR','🦍 KONG','⬆ PULAR'],
+    vi:['Cài đặt được lưu trên thiết bị này.','Chia sẻ','Ván trượt','Lưỡi dao','Trang bị','Nâng cấp','BỎ QUA','TIẾP ▶','W/S: Đi • A/D hoặc kéo: Nhìn • FP khóa • Đi vào cổng!','🔒 CHỈ FP','👋 VẪY TAY','🦍 KONG','⬆ NHẢY'],
+    fil:['Nai-save ang settings sa device na ito.','Ibahagi','Mga Board','Mga Blade','Gamit','Mga Upgrade','LUMAKTAW','SUSUNOD ▶','W/S: Lakad • A/D o Drag: Tumingin • Locked ang FP • Pumasok sa portal!','🔒 FP LANG','👋 KUMAWAY','🦍 KONG','⬆ TALON'],
+    es:['Los ajustes se guardan en este dispositivo.','Compartir','Tablas','Hojas','Equipo','Mejoras','SALTAR','SIGUIENTE ▶','W/S: Caminar • A/D o arrastrar: mirar • FP bloqueado • ¡Entra en los portales!','🔒 SOLO FP','👋 SALUDAR','🦍 KONG','⬆ SALTAR'],
+    fr:['Les réglages sont enregistrés sur cet appareil.','Partager','Planches','Lames','Équipement','Améliorations','PASSER','SUIVANT ▶','W/S : marcher • A/D ou glisser : regarder • FP verrouillée • Entrez dans les portails !','🔒 FP SEULEMENT','👋 SALUER','🦍 KONG','⬆ SAUTER'],
+    ja:['設定はこの端末に保存されます。','共有','ボード','ブレード','装備','アップグレード','スキップ','次へ ▶','W/S: 移動 • A/Dまたはドラッグ: 視点 • FPロック • ポータルへ！','🔒 FPのみ','👋 手を振る','🦍 KONG','⬆ ジャンプ'],
+    ar:['تُحفظ الإعدادات على هذا الجهاز.','مشاركة','ألواح','شفرات','معدات','ترقيات','تخطي','التالي ▶','W/S للمشي • A/D أو السحب للنظر • منظور FP مقفل • ادخل البوابات!','🔒 منظور FP فقط','👋 لوّح','🦍 كونغ','⬆ اقفز'],
+    is:['Stillingar vistast á þessu tæki.','Deila','Brett','Hnífar','Búnaður','Uppfærslur','SLEPPA','NÆSTA ▶','W/S: Ganga • A/D eða draga: horfa • FP læst • Gakktu í gáttir!','🔒 AÐEINS FP','👋 VEIFA','🦍 KONG','⬆ HOPPA'],
+    ko:['설정은 이 기기에 저장됩니다.','공유','보드','블레이드','장비','업그레이드','건너뛰기','다음 ▶','W/S 이동 • A/D 또는 드래그 시점 • FP 잠김 • 포털로 이동!','🔒 FP 전용','👋 손 흔들기','🦍 KONG','⬆ 점프'],
+    sw:['Mipangilio huhifadhiwa kwenye kifaa hiki.','Shiriki','Bodi','Visu','Vifaa','Maboresho','RUKA','INAYOFUATA ▶','W/S: Tembea • A/D au buruta: Tazama • FP imefungwa • Ingia kwenye lango!','🔒 FP PEKEE','👋 SALIMIA','🦍 KONG','⬆ RUKA'],
+    ru:['Настройки сохраняются на этом устройстве.','Поделиться','Доски','Клинки','Снаряжение','Улучшения','ПРОПУСТИТЬ','ДАЛЕЕ ▶','W/S: идти • A/D или перетаскивание: обзор • FP заблокирован • Идите в порталы!','🔒 ТОЛЬКО FP','👋 ПОМАХАТЬ','🦍 КОНГ','⬆ ПРЫЖОК'],
+    el:['Οι ρυθμίσεις αποθηκεύονται σε αυτή τη συσκευή.','Κοινοποίηση','Σανίδες','Λεπίδες','Εξοπλισμός','Αναβαθμίσεις','ΠΑΡΑΛΕΙΨΗ','ΕΠΟΜΕΝΟ ▶','W/S: Περπάτημα • A/D ή σύρσιμο: Κοίτα • FP κλειδωμένο • Μπες στις πύλες!','🔒 ΜΟΝΟ FP','👋 ΧΑΙΡΕΤΙΣΜΟΣ','🦍 KONG','⬆ ΑΛΜΑ'],
+    hi:['सेटिंग्स इस डिवाइस पर सहेजी जाती हैं।','शेयर','बोर्ड','ब्लेड','गियर','अपग्रेड','छोड़ें','आगे ▶','W/S: चलें • A/D या ड्रैग: देखें • FP लॉक • पोर्टल में जाएँ!','🔒 केवल FP','👋 हाथ हिलाएँ','🦍 KONG','⬆ कूदें'],
+    no:['Innstillingene lagres på denne enheten.','Del','Brett','Blader','Utstyr','Oppgraderinger','HOPP OVER','NESTE ▶','W/S: Gå • A/D eller dra: Se • FP låst • Gå inn i portalene!','🔒 BARE FP','👋 VINK','🦍 KONG','⬆ HOPP'],
+    de:['Einstellungen werden auf diesem Gerät gespeichert.','Teilen','Boards','Klingen','Ausrüstung','Upgrades','ÜBERSPRINGEN','WEITER ▶','W/S: Gehen • A/D oder Ziehen: Schauen • FP gesperrt • Portale betreten!','🔒 NUR FP','👋 WINKEN','🦍 KONG','⬆ SPRINGEN'],
+    it:['Le impostazioni vengono salvate su questo dispositivo.','Condividi','Tavole','Lame','Equipaggiamento','Potenziamenti','SALTA','AVANTI ▶','W/S: Cammina • A/D o trascina: Guarda • FP bloccata • Entra nei portali!','🔒 SOLO FP','👋 SALUTA','🦍 KONG','⬆ SALTA'],
+    th:['การตั้งค่าจะบันทึกในอุปกรณ์นี้','แชร์','บอร์ด','ใบมีด','อุปกรณ์','อัปเกรด','ข้าม','ถัดไป ▶','W/S: เดิน • A/D หรือ ลาก: มอง • FP ถูกล็อก • เดินเข้าประตู!','🔒 FP เท่านั้น','👋 โบกมือ','🦍 KONG','⬆ กระโดด'],
+    rm:['Parameters vegnan memorisads sin quest apparat.','Cundivider','Boards','Lame','Equipament','Megliuraziuns','SALTAR','VINAVANT ▶','W/S: Ir • A/D u trair: Guardar • FP serrà • Va en ils portals!','🔒 MO FP','👋 SALIDAR','🦍 KONG','⬆ SIGLIR']
+  };
+  function rtwExtra(key){const row=RTW_EXTRA_ROWS[save.lang]||RTW_EXTRA_ROWS.en;return row[RTW_EXTRA_KEYS.indexOf(key)]||RTW_EXTRA_ROWS.en[RTW_EXTRA_KEYS.indexOf(key)]||key;}
   const rtwLangSelect=document.getElementById('rtw-language-select');
   if(rtwLangSelect){rtwLangSelect.innerHTML='';RTW_LANGUAGES.forEach(([code,label])=>{const op=document.createElement('option');op.value=code;op.textContent=label;rtwLangSelect.appendChild(op);});rtwLangSelect.value=save.lang;rtwLangSelect.addEventListener('change',()=>{save.lang=rtwLangSelect.value;persist();applyLang();rtwApplyExtraLanguageUI();});}
   const rtwLangButton=document.getElementById('btn-lang');if(rtwLangButton)rtwLangButton.onclick=()=>{const codes=RTW_LANGUAGES.map(x=>x[0]);const i=Math.max(0,codes.indexOf(save.lang));save.lang=codes[(i+1)%codes.length];persist();applyLang();rtwApplyExtraLanguageUI();};
