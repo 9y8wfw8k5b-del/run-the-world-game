@@ -1,7 +1,7 @@
 {
   "name": "RUN THE WORLD",
   "short_name": "RUN THE WORLD",
-  "start_url": "./index.html",
+  "start_url": "./RUN_THE_WORLD_v27_05_FIXED.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#080d18",
