@@ -682,12 +682,13 @@ button, input, .route-btn { -webkit-tap-highlight-color:transparent; }
 }
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./gorilla-icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./gorilla-icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./gorilla-icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Run The World">
 <meta name="theme-color" content="#07101d">
-<link rel="icon" type="image/svg+xml" href="./gorilla-icon.svg"><link rel="apple-touch-icon" href="./gorilla-icon.svg"></head>
+<link rel="icon" type="image/svg+xml" href="./gorilla-icon.svg"></head>
 <body>
 <script>
 window.addEventListener('error', function(e) {
@@ -790,8 +791,10 @@ window.addEventListener('error', function(e) {
       <div style="display:flex;gap:8px">
         <button id="fp-inspect-btn" class="hidden">🔍 INSPECT (I)</button>
         <button id="fp-slash-btn" class="hidden">⚔️ SLASH (F)</button>
-        <button id="pad-slide" class="btn-comic" style="background:rgba(15,23,42,0.78);padding:12px 17px;font-size:16px">↓</button>
-        <button id="pad-jump" class="btn-comic" style="background:rgba(15,23,42,0.78);padding:12px 17px;font-size:16px">↑</button>
+        <button id="pad-left" class="btn-comic rtw-direction-btn" aria-label="Move left">←</button>
+        <button id="pad-slide" class="btn-comic rtw-direction-btn" aria-label="Slide">↓</button>
+        <button id="pad-jump" class="btn-comic rtw-direction-btn" aria-label="Jump">↑</button>
+        <button id="pad-right" class="btn-comic rtw-direction-btn" aria-label="Move right">→</button>
       </div>
     </div>
   </div>
@@ -803,7 +806,7 @@ window.addEventListener('error', function(e) {
     <div style="display:flex;flex-direction:column;gap:6px">
       <div class="hud-glass" style="padding:7px 14px;display:flex;align-items:center;gap:8px">
         <span class="display" style="font-size:15px;color:#ffd426">FREE MODE</span>
-        <span id="free-land-badge" style="font-size:11px;font-weight:900;color:#67e8f9">🌍 HUB</span>
+        <span id="free-land-badge" style="font-size:11px;font-weight:900;color:#67e8f9">🌍 HUB</span><span id="free-discovery" class="hud-glass" style="font-size:10px;font-weight:900;color:#ffd426;padding:3px 7px">🧭 0/25</span>
       </div>
       <div id="free-hint" class="hud-glass" style="padding:4px 10px;font-size:10.5px;font-weight:800;color:#e2e8f0">
         W/S: Walk • A/D or Drag: Look • Locked FP • Walk into portals!
@@ -864,39 +867,42 @@ window.addEventListener('error', function(e) {
       </div>
       <div>
         <div style="font-size:10px;font-weight:900;letter-spacing:.18em;color:#94a3b8;margin-bottom:6px" data-i18n="route">ROUTE</div>
-        <div id="route-grid" style="display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px">
-          <button class="route-btn active" data-route="auto"><span>🌍</span><span>ALL</span></button>
-          <button class="route-btn" data-route="0"><span>🇧🇷</span><span>BR</span></button>
-          <button class="route-btn" data-route="1"><span>🇹🇷</span><span>TR</span></button>
-          <button class="route-btn" data-route="2"><span>🇻🇳</span><span>VN</span></button>
-          <button class="route-btn" data-route="3"><span>🇵🇭</span><span>PH</span></button>
-          <button class="route-btn" data-route="4"><span>🇪🇸</span><span>ES</span></button>
-          <button class="route-btn" data-route="5"><span>🇫🇷</span><span>FR</span></button>
-          <button class="route-btn" data-route="6"><span>🇺🇸</span><span>US</span></button>
-          <button class="route-btn" data-route="7"><span>🇯🇵</span><span>JP</span></button>
-          <button class="route-btn" data-route="8"><span>🇪🇬</span><span>EG</span></button>
-          <button class="route-btn" data-route="9"><span>🇮🇸</span><span>IS</span></button>
-          <button class="route-btn" data-route="10"><span>🇰🇷</span><span>KR</span></button>
-          <button class="route-btn" data-route="11"><span>🇰🇪</span><span>KE</span></button>
-          <button class="route-btn" data-route="12"><span>🇷🇺</span><span>RU</span></button>
-          <button class="route-btn" data-route="13"><span>🇬🇷</span><span>GR</span></button>
-          <button class="route-btn" data-route="14"><span>🇲🇽</span><span>MX</span></button>
-          <button class="route-btn" data-route="15"><span>🇵🇪</span><span>PE</span></button>
-          <button class="route-btn" data-route="16"><span>🇮🇳</span><span>IN</span></button>
-          <button class="route-btn" data-route="17"><span>🇳🇴</span><span>NO</span></button>
-          <button class="route-btn" data-route="18"><span>🇲🇦</span><span>MA</span></button>
-          <button class="route-btn" data-route="19"><span>🇦🇺</span><span>AU</span></button>
-          <button class="route-btn" data-route="20"><span>🇹🇭</span><span>TH</span></button>
-          <button class="route-btn" data-route="21"><span>🇬🇧</span><span>UK</span></button>
-          <button class="route-btn" data-route="22"><span>🇦🇪</span><span>UAE</span></button>
-          <button class="route-btn" data-route="23"><span>🇨🇭</span><span>CH</span></button>
-          <button class="route-btn" data-route="24"><span>🇮🇹</span><span>IT ★ FINAL</span></button>
-          <button class="route-btn" data-route="random" style="grid-column:span 2;background:rgba(14,165,233,.22);border-color:#38bdf8"><span>🎲 MIX</span></button>
-          <button class="route-btn" data-route="mirror" style="grid-column:span 2;background:rgba(168,85,247,.22);border-color:#e879f9"><span>🪞 MIRROR</span></button>
-          <button class="route-btn" data-route="fever" style="grid-column:span 2;background:rgba(255,46,136,.24);border-color:#ff2e88"><span>🤪 FEVER</span></button>
-          <button class="route-btn" data-route="zigzag" style="grid-column:span 1;background:rgba(250,204,21,.22);border-color:#ffd426"><span>⚡ ZIGZAG</span></button>
-          <button class="route-btn" data-route="world_tour" id="btn-route-world-tour" style="grid-column:span 9;background:linear-gradient(90deg,rgba(255,212,38,.25),rgba(255,46,136,.28),rgba(56,189,248,.25));border-color:#ffd426"><span>🌐 WORLD TOUR (LOCKED — BEAT ITALY)</span><span id="wt-trophy-badge" style="font-size:9px;color:#ffd426">🏆 0 • 🥤 0</span></button>
-        </div>
+        <div id="route-grid" class="rtw-route-layout"><div id="rtw-country-grid"><button class="route-btn route-country-btn" data-route="0" aria-label="Brazil"><span class="route-flag">🇧🇷</span><span class="route-country-name" data-en="Brazil" data-tr="Brezilya">BRAZIL</span></button>
+          <button class="route-btn route-country-btn" data-route="1" aria-label="Turkey"><span class="route-flag">🇹🇷</span><span class="route-country-name" data-en="Turkey" data-tr="Türkiye">TURKEY</span></button>
+          <button class="route-btn route-country-btn" data-route="2" aria-label="Vietnam"><span class="route-flag">🇻🇳</span><span class="route-country-name" data-en="Vietnam" data-tr="Vietnam">VIETNAM</span></button>
+          <button class="route-btn route-country-btn" data-route="3" aria-label="Philippines"><span class="route-flag">🇵🇭</span><span class="route-country-name" data-en="Philippines" data-tr="Filipinler">PHILIPPINES</span></button>
+          <button class="route-btn route-country-btn" data-route="4" aria-label="Spain"><span class="route-flag">🇪🇸</span><span class="route-country-name" data-en="Spain" data-tr="İspanya">SPAIN</span></button>
+          <button class="route-btn route-country-btn" data-route="5" aria-label="France"><span class="route-flag">🇫🇷</span><span class="route-country-name" data-en="France" data-tr="Fransa">FRANCE</span></button>
+          <button class="route-btn route-country-btn" data-route="6" aria-label="USA"><span class="route-flag">🇺🇸</span><span class="route-country-name" data-en="USA" data-tr="ABD">USA</span></button>
+          <button class="route-btn route-country-btn" data-route="7" aria-label="Japan"><span class="route-flag">🇯🇵</span><span class="route-country-name" data-en="Japan" data-tr="Japonya">JAPAN</span></button>
+          <button class="route-btn route-country-btn" data-route="8" aria-label="Egypt"><span class="route-flag">🇪🇬</span><span class="route-country-name" data-en="Egypt" data-tr="Mısır">EGYPT</span></button>
+          <button class="route-btn route-country-btn" data-route="9" aria-label="Iceland"><span class="route-flag">🇮🇸</span><span class="route-country-name" data-en="Iceland" data-tr="İzlanda">ICELAND</span></button>
+          <button class="route-btn route-country-btn" data-route="10" aria-label="South Korea"><span class="route-flag">🇰🇷</span><span class="route-country-name" data-en="South Korea" data-tr="Güney Kore">SOUTH KOREA</span></button>
+          <button class="route-btn route-country-btn" data-route="11" aria-label="Kenya"><span class="route-flag">🇰🇪</span><span class="route-country-name" data-en="Kenya" data-tr="Kenya">KENYA</span></button>
+          <button class="route-btn route-country-btn" data-route="12" aria-label="Russia"><span class="route-flag">🇷🇺</span><span class="route-country-name" data-en="Russia" data-tr="Rusya">RUSSIA</span></button>
+          <button class="route-btn route-country-btn" data-route="13" aria-label="Greece"><span class="route-flag">🇬🇷</span><span class="route-country-name" data-en="Greece" data-tr="Yunanistan">GREECE</span></button>
+          <button class="route-btn route-country-btn" data-route="14" aria-label="Mexico"><span class="route-flag">🇲🇽</span><span class="route-country-name" data-en="Mexico" data-tr="Meksika">MEXICO</span></button>
+          <button class="route-btn route-country-btn" data-route="15" aria-label="Peru"><span class="route-flag">🇵🇪</span><span class="route-country-name" data-en="Peru" data-tr="Peru">PERU</span></button>
+          <button class="route-btn route-country-btn" data-route="16" aria-label="India"><span class="route-flag">🇮🇳</span><span class="route-country-name" data-en="India" data-tr="Hindistan">INDIA</span></button>
+          <button class="route-btn route-country-btn" data-route="17" aria-label="Norway"><span class="route-flag">🇳🇴</span><span class="route-country-name" data-en="Norway" data-tr="Norveç">NORWAY</span></button>
+          <button class="route-btn route-country-btn" data-route="18" aria-label="Morocco"><span class="route-flag">🇲🇦</span><span class="route-country-name" data-en="Morocco" data-tr="Fas">MOROCCO</span></button>
+          <button class="route-btn route-country-btn" data-route="19" aria-label="Australia"><span class="route-flag">🇦🇺</span><span class="route-country-name" data-en="Australia" data-tr="Avustralya">AUSTRALIA</span></button>
+          <button class="route-btn route-country-btn" data-route="20" aria-label="Thailand"><span class="route-flag">🇹🇭</span><span class="route-country-name" data-en="Thailand" data-tr="Tayland">THAILAND</span></button>
+          <button class="route-btn route-country-btn" data-route="21" aria-label="United Kingdom"><span class="route-flag">🇬🇧</span><span class="route-country-name" data-en="United Kingdom" data-tr="Birleşik Krallık">UNITED KINGDOM</span></button>
+          <button class="route-btn route-country-btn" data-route="22" aria-label="UAE"><span class="route-flag">🇦🇪</span><span class="route-country-name" data-en="UAE" data-tr="Birleşik Arap Emirlikleri">UAE</span></button>
+          <button class="route-btn route-country-btn" data-route="23" aria-label="Switzerland"><span class="route-flag">🇨🇭</span><span class="route-country-name" data-en="Switzerland" data-tr="İsviçre">SWITZERLAND</span></button>
+          <span class="route-country-spacer" aria-hidden="true"></span>
+          <span class="route-country-spacer" aria-hidden="true"></span>
+          <span class="route-country-spacer" aria-hidden="true"></span>
+          <span class="route-country-spacer" aria-hidden="true"></span>
+          <span class="route-country-spacer" aria-hidden="true"></span>
+          <button class="route-btn route-country-btn" data-route="24" aria-label="Italy • FINAL"><span class="route-flag">🇮🇹</span><span class="route-country-name" data-en="Italy • FINAL" data-tr="İtalya • FİNAL">ITALY • FINAL</span></button></div>
+<div id="rtw-mode-grid"><button class="route-btn active" data-route="auto"><span>🌍</span><span>ALL</span></button>
+<button class="route-btn" data-route="random" style="background:rgba(14,165,233,.22);border-color:#38bdf8"><span>🎲</span><span>MIX</span></button>
+<button class="route-btn" data-route="mirror" style="background:rgba(168,85,247,.22);border-color:#e879f9"><span>🪞</span><span>MIRROR</span></button>
+<button class="route-btn" data-route="fever" style="background:rgba(255,46,136,.24);border-color:#ff2e88"><span>🤪</span><span>FEVER</span></button>
+<button class="route-btn" data-route="zigzag" style="background:rgba(250,204,21,.22);border-color:#ffd426"><span>⚡</span><span>ZIGZAG</span></button>
+<button class="route-btn" data-route="world_tour" id="btn-route-world-tour" style="grid-column:span 5;background:linear-gradient(90deg,rgba(255,212,38,.25),rgba(255,46,136,.28),rgba(56,189,248,.25));border-color:#ffd426"><span>🌐 WORLD TOUR</span><span id="wt-trophy-badge" style="font-size:9px;color:#ffd426">🏆 0 • 🥤 0</span></button></div></div>
       </div>
       <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px">
         <button id="btn-play" class="btn-play display" style="width:100%;padding:11px;font-size:22px" data-i18n="play">RUN ▶</button>
@@ -1242,6 +1248,7 @@ window.addEventListener('error', function(e) {
     const dict = I18N[save.lang] || I18N.en;
     document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (dict[k]) el.textContent = dict[k]; });
     document.getElementById('btn-lang').textContent = save.lang.toUpperCase();
+    document.querySelectorAll('#rtw-country-grid .route-country-name').forEach(el=>{el.textContent=(save.lang==='tr'?el.dataset.tr:el.dataset.en)||el.textContent;});
     if (typeof COUNTRIES !== 'undefined' && COUNTRIES[countryIdx]) {
       const c = COUNTRIES[countryIdx];
       const lbl = rtwCountryName(c, countryIdx);
@@ -3008,12 +3015,12 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
 
     // A connected shoulder -> upper arm -> elbow -> forearm -> wrist chain.
     const fpShoulder = new THREE.Group();
-    fpShoulder.position.set(0.055, -0.095, 0.17);
-    const upperArm = makeLimb(0.073, 0.088, 0.245, sleeveMat, 20);
+    fpShoulder.position.set(0.045, -0.12, 0.17);
+    const upperArm = makeLimb(0.060, 0.068, 0.205, sleeveMat, 18);
 
     upperArm.position.set(0, 0, -0.117);
     fpShoulder.add(upperArm);
-    fpShoulder.add(makePad(new THREE.SphereGeometry(0.092, 12, 10), sleeveMat, [0, 0, 0.025], [1.0, 0.92, 1.0]));
+    fpShoulder.add(makePad(new THREE.SphereGeometry(0.073, 12, 10), sleeveMat, [0, 0, 0.025], [1.0, 0.92, 1.0]));
     const shoulderPanel = makePad(new THREE.BoxGeometry(0.13, 0.105, 0.16), armorMat, [0.006, 0.03, 0.105], [1, 1, 1]);
     shoulderPanel.rotation.x = -0.18;
     fpShoulder.add(shoulderPanel);
@@ -3028,7 +3035,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     fpElbow.add(elbowCuff);
     const elbowRidge = makePad(new THREE.SphereGeometry(0.079, 16, 12), armorMat, [0, 0.012, -0.042], [0.96, 0.88, 0.70]);
     fpElbow.add(elbowRidge);
-    const forearm = makeLimb(0.070, 0.078, 0.215, sleeveMat, 20);
+    const forearm = makeLimb(0.058, 0.064, 0.18, sleeveMat, 18);
     forearm.position.set(0, -0.002, -0.106);
     fpElbow.add(forearm);
     const forearmArmor = makePad(new THREE.SphereGeometry(0.068, 16, 12), armorMat, [0, 0.015, -0.105], [0.98, 0.76, 1.52]);
@@ -3095,7 +3102,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     fpHandGroup.userData.fpWrist = fpWrist;
     fpHandGroup.userData.fpFingers = fingerPivots;
     fpHandGroup.userData.fpThumb = thumbRoot;
-    fpHandGroup.userData.fpHandMaterials = { gloveMat, gloveEdgeMat, accentMat };
+    fpHandGroup.userData.fpHandMaterials = { gloveMat, gloveEdgeMat, accentMat, sleeveMat, sleeveDarkMat, armorMat, skinMat, skinDetailMat };
+    if(ch && ch.rainbow)[sleeveMat,sleeveDarkMat,armorMat,gloveMat,gloveEdgeMat,skinMat,skinDetailMat].forEach((m,i)=>{if(m&&m.color)m.color.setHSL((.92+i*.13)%1,.88,i<3?.48:.62);});
 
     const bladeMat = new THREE.MeshStandardMaterial({
       color: bl.color,
@@ -3156,9 +3164,14 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     // The grip sits directly in the palm. Re-parenting makes the knife follow wrist and finger poses.
     fpBladePivot.position.set(0.0, 0.0, -0.035);
     fpWrist.add(fpBladePivot);
-    fpHandGroup.scale.set(0.97, 0.97, 0.97);
+    fpHandGroup.scale.set(0.76, 0.76, 0.76);
   }
 
+  function updateRainbowFpHand(nowMs){
+    const ch=CREW.find(c=>c.id===save.selectedChar);if(!ch||!ch.rainbow||!fpHandGroup||!fpHandGroup.userData.fpHandMaterials)return;
+    const mats=fpHandGroup.userData.fpHandMaterials,phase=(nowMs*.00016)%1;
+    [mats.sleeveMat,mats.sleeveDarkMat,mats.armorMat,mats.gloveMat,mats.gloveEdgeMat,mats.skinMat,mats.skinDetailMat,mats.accentMat].forEach((m,i)=>{if(!m||!m.color)return;const hue=(phase+i*.105)%1;m.color.setHSL(hue,.86,i<3?.43:.60);if(m.emissive&&i===7)m.emissive.setHSL(hue,.9,.28);});
+  }
   function triggerFpInspect() {
     if ((mode !== 'playing' && mode !== 'freemode') || capture) return;
     if (!firstPersonMode) {
@@ -4106,7 +4119,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       runner.active = true;
       // These encounters are deliberately uncommon; most fleeing NPCs run alone.
       runner.chased = Math.random() < 0.42;
-      runner.chaseDelay = 0.58 + Math.random() * 0.30;
+      runner.chaseDelay = 0.72 + Math.random() * 0.34;
       runner.chaseAge = 0;
       runner.chaserActive = false;
       runner.chaserT = 0;
@@ -4191,13 +4204,14 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
           runner.chaserActive = true;
           runner.chaserT = 0;
           // Kong begins behind the runner and uses almost exactly the same pace.
-          runner.chaserZ = runner.root.position.z + 4.8;
+          runner.chaserZ = runner.root.position.z + 14.0;
           runnerKongChaseState.active = true;
           runnerKongChaseState.x = runner.root.position.x;
           runnerKongChaseState.z = runner.chaserZ;
           runnerKongChaseState.side = runner.side;
-          runnerKongChaseState.speed = runner.runSpeed + 0.18;
+          runnerKongChaseState.speed = runner.runSpeed + 2.35;
           runnerKongChaseState.age = 0;
+          runnerKongChaser.scale.setScalar(0.78);
         }
       }
 
@@ -4266,12 +4280,10 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   function spawnOncomingTrain(lane,kind='express') {
     const c = COUNTRIES[countryIdx], g = new THREE.Group();
     const isCargo = kind === 'cargo', len = isCargo ? 58 : 44, h = isCargo ? 4.3 : 3.6;
-    const candidateLanes=[0,1,2].filter(testLane=>!laneHasLiveTrain(testLane));
+    const candidateLanes=[0,1,2].filter(testLane=>!laneHasLiveTrain(testLane)&&!obstacles.some(o=>o.mesh&&sameLaneX(o.mesh.position.x,testLane)&&o.mesh.position.z>=-150-len/2-5&&o.mesh.position.z<=35+len/2+5));
     if(!candidateLanes.length)return;
-    const lanePenalty=testLane=>obstacles.reduce((sum,o)=>sum+(o.mesh&&sameLaneX(o.mesh.position.x,testLane)&&o.mesh.position.z>=-150-len/2-5&&o.mesh.position.z<=35+len/2+5?1:0),0)+(testLane===player.lane?0.35:0);
-    candidateLanes.sort((a,b)=>lanePenalty(a)-lanePenalty(b));
-    lane=candidateLanes[0];
-    reserveTrainCorridor(lane,len/2);
+    candidateLanes.sort((a,b)=>(a===player.lane?.35:0)-(b===player.lane?.35:0));lane=candidateLanes[0];
+    // No visible barriers/pickups are deleted to make a train corridor.
     const tex = getTrainTex(isCargo ? 0x7c2d12 : c.body, c.stripe, c.win);
     const bodyMat = new THREE.MeshStandardMaterial({ map:tex, roughness:.34, metalness:.42 });
     const body = new THREE.Mesh(new THREE.BoxGeometry(2.42,h,len),bodyMat); body.position.y=h/2;
@@ -5086,6 +5098,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   document.getElementById('btn-board-trigger').onclick=triggerBoard;
   document.getElementById('pad-jump').onclick=doJump;
   document.getElementById('pad-slide').onclick=doSlide;
+  document.getElementById('pad-left').onclick=()=>laneMove(-1);
+  document.getElementById('pad-right').onclick=()=>laneMove(1);
   document.getElementById('btn-pause').onclick=()=>{if(mode!=='playing')return;mode='paused';document.getElementById('menu-pause').classList.remove('hidden');};
   document.getElementById('btn-resume').onclick=()=>{mode='playing';document.getElementById('menu-pause').classList.add('hidden');};
   document.getElementById('btn-home-p').onclick=()=>{mode='menu';sfx.stopMusic();clearEntities();document.getElementById('menu-pause').classList.add('hidden');document.getElementById('hud').classList.add('hidden');
@@ -5520,12 +5534,12 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     freeGroup.add(cageGroup);
 
     // Interactive Country Portals in a wide ring outside the Kong cage (no portals near/inside cage)
-    const portalIndices = [0, 1, 2, 3, 5, 6, 7, 8, 9, 10];
+    const portalIndices = Array.from({ length: COUNTRIES.length }, (_, i) => i);
     portalIndices.forEach((ci, idx) => {
       const c = COUNTRIES[ci];
       const ang = Math.PI * 0.08 + (idx / (portalIndices.length - 1)) * Math.PI * 0.84;
       const px = Math.cos(ang) * 27;
-      const pz = -Math.sin(ang) * 18 + 14;
+      const pz = -Math.sin(ang) * 18 + 24;
       // Keep well clear of Kong cage at (0, -14)
       if (Math.abs(px) < 9.5 && pz < -3) return;
       const pg = new THREE.Group();
@@ -5573,6 +5587,10 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
 
   const freeBiomeGroup = new THREE.Group();
   scene.add(freeBiomeGroup);
+  const freeDiscoveredCountries = new Set();
+  try { JSON.parse(localStorage.getItem('rtw_free_discoveries_v1') || '[]').forEach(i => { if(Number.isInteger(i)&&i>=0&&i<COUNTRIES.length)freeDiscoveredCountries.add(i); }); } catch {}
+  function syncFreeDiscovery(){const el=document.getElementById('free-discovery');if(el)el.textContent='🧭 '+freeDiscoveredCountries.size+'/25';}
+  syncFreeDiscovery();
   function applyFreeBiomeWorld(ci) {
     while (freeBiomeGroup.children.length) {
       const ch = freeBiomeGroup.children.pop();
@@ -5595,8 +5613,28 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       const bx = Math.cos(ang) * distR;
       const bz = Math.sin(ang) * distR;
       let prop;
-      if (c.theme === 'desert') prop = makePyramidLandmark(0.85 + (i % 3) * 0.35);
-      else if (c.theme === 'mountains') prop = makeSnowFujiLandmark();
+      if (c.theme === 'terracotta') {
+        const plaza=new THREE.Group(),stone=new THREE.MeshStandardMaterial({color:0xc76c3a,roughness:.82}),cream=new THREE.MeshStandardMaterial({color:0xf4d4a0,roughness:.76}),roof=new THREE.MeshStandardMaterial({color:0x9f3828,roughness:.8});
+        const tower=new THREE.Mesh(new THREE.BoxGeometry(5.2,18,5.2),stone);tower.position.y=9;plaza.add(tower);
+        const upper=new THREE.Mesh(new THREE.BoxGeometry(4.1,5.8,4.1),cream);upper.position.y=20.5;plaza.add(upper);
+        const dome=new THREE.Mesh(new THREE.ConeGeometry(3.2,5.4,8),roof);dome.position.y=26;plaza.add(dome);
+        const clock=new THREE.Mesh(new THREE.CircleGeometry(1.05,20),new THREE.MeshBasicMaterial({color:0xffe7aa}));clock.position.set(0,20.7,2.1);plaza.add(clock);
+        for(let side of [-1,1]){const arch=new THREE.Mesh(new THREE.TorusGeometry(2.6,.30,8,20,Math.PI),cream);arch.position.set(side*7,4.3,0);arch.rotation.z=Math.PI;plaza.add(arch);const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.36,.42,6,10),cream);pillar.position.set(side*7,3,0);plaza.add(pillar);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.20,.34,3.2,8),stone);trunk.position.set(side*10,1.6,5);plaza.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(2.4,10,8),new THREE.MeshStandardMaterial({color:0x2e8b57,roughness:.95}));crown.scale.y=.62;crown.position.set(side*10,4.1,5);plaza.add(crown);for(let n=0;n<5;n++){const orange=new THREE.Mesh(new THREE.SphereGeometry(.18,8,6),new THREE.MeshStandardMaterial({color:0xff9f1c}));orange.position.set(side*10+(Math.random()-.5)*2.8,3.6+Math.random()*1.6,5+(Math.random()-.5)*2.8);plaza.add(orange);}}
+        const fountain=new THREE.Mesh(new THREE.CylinderGeometry(4.6,5.1,.8,24),new THREE.MeshStandardMaterial({color:0x5c8992,metalness:.35}));fountain.position.set(0,.4,9);plaza.add(fountain);const water=new THREE.Mesh(new THREE.CylinderGeometry(3.8,3.8,.08,24),new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:.72}));water.position.set(0,.85,9);plaza.add(water);prop=plaza;
+      } else if(c.theme==='paris'){
+        const tower=new THREE.Group(),iron=new THREE.MeshStandardMaterial({color:0x374151,metalness:.72,roughness:.32});for(let side of [-1,1]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.42,1.05,18,8),iron);leg.position.set(side*3.2,9,0);leg.rotation.z=side*.2;tower.add(leg);}const deck=new THREE.Mesh(new THREE.BoxGeometry(7.2,.55,2.2),iron);deck.position.y=8;tower.add(deck);const top=new THREE.Mesh(new THREE.ConeGeometry(.55,7,8),iron);top.position.y=20;tower.add(top);prop=tower;
+      } else if(c.theme==='italy'){
+        const arena=new THREE.Group(),wall=new THREE.Mesh(new THREE.CylinderGeometry(8.8,9.8,6.4,24,1,true),new THREE.MeshStandardMaterial({color:0xb97745,roughness:.92,side:THREE.DoubleSide}));wall.position.y=3.2;arena.add(wall);const rim=new THREE.Mesh(new THREE.TorusGeometry(9.2,.42,8,28),new THREE.MeshStandardMaterial({color:0xe4ad72}));rim.rotation.x=Math.PI/2;rim.position.y=6.2;arena.add(rim);prop=arena;
+      } else if(c.theme==='london'){
+        const tower=new THREE.Group(),sand=new THREE.MeshStandardMaterial({color:0x9b8b68,roughness:.9});const base=new THREE.Mesh(new THREE.BoxGeometry(5,18,5),sand);base.position.y=9;tower.add(base);const cap=new THREE.Mesh(new THREE.ConeGeometry(3.5,6,4),new THREE.MeshStandardMaterial({color:0x26364a}));cap.position.y=21;tower.add(cap);prop=tower;
+      } else if(c.theme==='sydney'){
+        const bridge=new THREE.Group(),metal=new THREE.MeshStandardMaterial({color:0x64748b,metalness:.82,roughness:.28});const arc=new THREE.Mesh(new THREE.TorusGeometry(14,.45,8,40,Math.PI),metal);arc.rotation.z=Math.PI;arc.position.y=8;bridge.add(arc);for(let x=-13;x<=13;x+=4){const post=new THREE.Mesh(new THREE.BoxGeometry(.35,6,.35),metal);post.position.set(x,3,0);bridge.add(post);}prop=bridge;
+      } else if(c.theme==='swiss'){
+        const chalet=new THREE.Group(),wood=new THREE.MeshStandardMaterial({color:0x7c4a2a,roughness:.95}),snow=new THREE.MeshStandardMaterial({color:0xf8fafc});const home=new THREE.Mesh(new THREE.BoxGeometry(10,6,8),wood);home.position.y=3;chalet.add(home);const roof=new THREE.Mesh(new THREE.ConeGeometry(7.5,5,4),snow);roof.rotation.y=Math.PI/4;roof.position.y=8;chalet.add(roof);prop=chalet;
+      } else if(c.theme==='bangkok'){
+        const temple=new THREE.Group(),gold=new THREE.MeshStandardMaterial({color:0xfbbf24,metalness:.5,roughness:.35}),base=new THREE.Mesh(new THREE.BoxGeometry(10,5,8),new THREE.MeshStandardMaterial({color:0xb45309}));base.position.y=2.5;temple.add(base);for(let j=0;j<3;j++){const spire=new THREE.Mesh(new THREE.ConeGeometry(2.2-j*.35,7+j*1.7,6),gold);spire.position.set((j-1)*3,8+j*.3,0);temple.add(spire);}prop=temple;
+      } else if(c.theme==='desert')prop=makePyramidLandmark(.85+(i%3)*.35);
+      else if(c.theme==='mountains')prop=makeSnowFujiLandmark();
       else if (c.theme === 'cappadocia') prop = makeFairyChimney(1.6 + (i % 3) * 0.45);
       else if (c.theme === 'arctic' || c.theme === 'norway') prop = makeGlacierSpire(1.4 + (i % 3) * 0.45);
       else if (c.theme === 'philippines') { prop = makeSculptedIsland(i%2===0?0x0ea5e9:0x0d9488, 12 + (i%3)*4, 18 + (i%2)*5, 'philippines'); prop.scale.setScalar(1.35); }
@@ -5606,6 +5644,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       else if (c.theme === 'cappadocia') prop = makeFairyChimney(2.0);
       else prop = makeLitSkyscraper(11, 28 + (i % 4) * 12, 11, c.body || 0x1e3a8a, c.win);
       if (c.theme === 'mountains') prop.scale.setScalar(0.55);
+      if(c.theme==='terracotta')prop.scale.setScalar(.82+(i%3)*.08);else if(['paris','italy','london'].includes(c.theme))prop.scale.setScalar(.88+(i%2)*.08);
       prop.position.set(bx, c.theme === 'mountains' ? -18 : (c.theme === 'philippines' ? 14 : 0), bz);
       freeBiomeGroup.add(prop);
     }
@@ -5930,6 +5969,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         if (fp.cool <= 0 && Math.hypot(freePos.x - fp.x, freePos.z - fp.z) < 4.4) {
           fp.cool = 3.0;
           const c = COUNTRIES[fp.countryIdx];
+          if(!freeDiscoveredCountries.has(fp.countryIdx)){freeDiscoveredCountries.add(fp.countryIdx);try{localStorage.setItem('rtw_free_discoveries_v1',JSON.stringify([...freeDiscoveredCountries]));}catch{}syncFreeDiscovery();save.coins=(save.coins||0)+75;persist();syncUI();floatText('🪙 +75 • WORLD DISCOVERY','#ffd426');}
           applyFreeBiomeWorld(fp.countryIdx);
           document.getElementById('free-land-badge').textContent = c.flag + ' ' + rtwCountryName(c, fp.countryIdx).toUpperCase();
           spawnBurst(fp.x, 2.5, fp.z, c.glow || 0xffd426, 18, 1.35);
@@ -5971,7 +6011,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         if (!fpBladePivot.children.length) buildFpWeapon();
         fpWeaponRig.visible = true;
         fpBladePivot.visible = true;
-        if (fpHandGroup) { fpHandGroup.visible = true; fpHandGroup.position.set(-0.02, -0.025, 0.01); fpHandGroup.scale.set(0.92, 0.92, 0.90); }
+        if (fpHandGroup) { updateRainbowFpHand(now); fpHandGroup.visible = true; fpHandGroup.position.set(0.035, -0.08, 0.01); fpHandGroup.scale.set(0.72, 0.72, 0.72); }
         const bobX = Math.cos(player.phase * 0.5) * (moving ? 0.035 : 0.008);
         const bobY = Math.abs(Math.sin(player.phase * 0.5)) * (moving ? 0.04 : 0.006);
         let swY = 0, swP = 0, swR = 0;
@@ -6041,7 +6081,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         }
         const inspBack = inspEnv * -0.08;
         const breath = Math.sin(now * 0.004) * 0.007;
-        fpWeaponRig.position.set(0.025 + bobX, -0.06 - bobY + inspLift * 0.72 + breath, -0.28 + inspBack);
+        fpWeaponRig.position.set(0.17 + bobX * 0.45, -0.25 - bobY * 0.45 + inspLift * 0.55 + breath, -0.66 + inspBack * 0.55);
         fpWeaponRig.rotation.set(0.14 + swP + inspPitch, -0.24 + swY + inspYaw, 0.1 + swR + inspRoll);
         camera.position.set(freePos.x, player.y + 2.32, freePos.z);
         camera.rotation.order = 'YXZ';
@@ -6801,7 +6841,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         if (bg.mesh.position.z > 22) { scene.remove(bg.mesh); bladeRushGates.splice(bi, 1); }
       }
     }
-    spawnCD-=dt;if(spawnCD<=0){spawnPattern(-115);spawnCD=isItalyFinal?Math.max(.44,.95-(speed-35)*.012):Math.max(.65,1.35-(speed-29)*.013);}
+    spawnCD-=dt;if(spawnCD<=0){spawnPattern(-155);spawnCD=isItalyFinal?Math.max(.44,.95-(speed-35)*.012):Math.max(.65,1.35-(speed-29)*.013);}
     if (zigzagModeActive) {
       zigzagBarrierCD -= dt;
       if (zigzagBarrierCD <= 0) { spawnZigzagBarrier(-130); zigzagBarrierCD = 14.5; }
@@ -6883,8 +6923,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       if (_ms) _ms.classList.toggle('active', mirrorActiveFlip);
       document.body.classList.toggle('mirror-flipped', mirrorActiveFlip);
       if (!turnJunction.active) {
-        const targetZ = firstPersonMode ? 0 : (mirrorActiveFlip ? Math.PI : 0);
-        camera.rotation.z = targetZ;
+        camera.rotation.z = 0;
       }
     } else {
       mirrorActiveFlip = false;
@@ -6905,7 +6944,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       camera.position.set(fpX, fpY, 0.22);
       camera.lookAt(player.x + Math.sin(player.phase * 0.5) * 0.32, headY - 0.10 + Math.cos(player.phase) * 0.06, -28);
       if (!turnJunction.active) {
-        camera.rotation.z += (mirrorModeSelected && mirrorActiveFlip ? Math.PI : 0) + fpRoll;
+        camera.rotation.z = fpRoll;
       }
       if (!fpBladePivot.children.length || !fpHandGroup.children.length) buildFpWeapon();
       fpWeaponRig.visible = true;
@@ -6939,7 +6978,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       }
       const inspLift = fpInspectT > 0 ? Math.sin((1 - fpInspectT / (fpInspectDur || 2.05)) * Math.PI) * 0.08 : 0;
       const inspBack = fpInspectT > 0 ? Math.sin((1 - fpInspectT / (fpInspectDur || 2.05)) * Math.PI) * -0.14 : 0;
-      fpWeaponRig.position.set(0.08 + bobX, -0.11 - bobY + inspLift, -0.42 + inspBack);
+      fpWeaponRig.position.set(0.18 + bobX * 0.45, -0.28 - bobY * 0.45 + inspLift * 0.55, -0.68 + inspBack * 0.55);
       fpWeaponRig.rotation.set(0.14 + swP, -0.24 + swY, 0.1 + swR);
       const sb = document.getElementById('fp-slash-btn'); if (sb) sb.classList.remove('hidden');
       const ib = document.getElementById('fp-inspect-btn'); if (ib) ib.classList.remove('hidden');
@@ -7239,12 +7278,13 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
         if (fpThumb) fpThumb.rotation.set(-0.14 - gripCurl * 0.36, -0.35 + slashAmt * 0.12, 0.05);
       }
       if (fpHandGroup) {
+        updateRainbowFpHand(now);
         fpHandGroup.visible = true;
         fpHandGroup.position.lerp(
-          new THREE.Vector3(inspectingNow ? -0.020 : -0.020, inspectingNow ? -0.035 : -0.025, inspectingNow ? 0.018 : 0.010),
+          new THREE.Vector3(inspectingNow ? 0.035 : 0.035, inspectingNow ? -0.085 : -0.075, inspectingNow ? 0.018 : 0.010),
           Math.min(1, dt * 14)
         );
-        const targetHandScale = inspectingNow ? 0.95 : 0.97;
+        const targetHandScale = inspectingNow ? 0.76 : 0.74;
         fpHandGroup.scale.lerp(new THREE.Vector3(targetHandScale, targetHandScale, targetHandScale), Math.min(1, dt * 12));
       }
       const slashLift = (fpSlashT > 0) ? -0.08 : 0;
@@ -8040,42 +8080,11 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
     transition: opacity .14s ease, transform .14s ease;
   }
   #fp-hitmarker.pop { opacity: 1; transform: translate(-50%, -50%) scale(1.12) rotate(45deg); }
-  #fp-mode-hud {
-    position: fixed;
-    left: 50%;
-    bottom: calc(18px + var(--sab));
-    transform: translateX(-50%);
-    z-index: 33;
-    display: none;
-    gap: 8px;
-    align-items: center;
-    background: rgba(8,12,24,.78);
-    backdrop-filter: blur(10px);
-    border: 2px solid rgba(255,255,255,.35);
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-size: 11px;
-    font-weight: 900;
-    color: #e2e8f0;
-    box-shadow: 0 5px 0 #04060c;
-    pointer-events: none;
-  }
-  body.fp-active-play #fp-mode-hud { display: flex; }
-  #fp-mode-hud b { color: #ffd426; }
   canvas#game-canvas {
     filter: contrast(1.075) saturate(1.17) brightness(1.035);
   }
 </style>
-<div id="fp-reticle"></div>
-<div id="fp-hitmarker"></div>
-<div id="fp-mode-hud">
-  <span>⚔️ FP PRO</span>
-  <span>•</span>
-  <span>COMBO <b id="fp-hud-combo">x0</b></span>
-  <span>•</span>
-  <span>[F] SLASH</span>
-  <span>[I] INSPECT</span>
-</div>
+<div id="fp-reticle"></div><div id="fp-hitmarker"></div>
 
 
 
@@ -8374,6 +8383,44 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
   #route-grid .route-btn { border-radius:8px !important; }
   #route-grid .route-btn > span:nth-child(2) { font-size:7px !important; }
 }
+
+/* v27.09 GOLD — stable 6-row / 5-column country layout */
+#route-grid.rtw-route-layout{display:flex!important;flex-direction:column!important;gap:8px!important;width:100%!important;min-width:0!important}
+#rtw-country-grid{display:grid!important;grid-template-rows:repeat(6,50px)!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;grid-auto-rows:50px!important;align-items:stretch!important;justify-items:stretch!important;gap:5px!important;width:100%!important}
+#rtw-country-grid .route-country-btn{appearance:none!important;-webkit-appearance:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;max-width:100%!important;height:50px!important;min-height:50px!important;max-height:50px!important;margin:0!important;padding:2px!important;box-sizing:border-box!important;gap:1px!important;border-radius:9px!important;overflow:hidden!important;transform:none!important;line-height:1!important}
+#rtw-country-grid .route-flag{display:block!important;height:19px!important;flex:0 0 19px!important;width:100%!important;font-size:16px!important;line-height:19px!important;text-align:center!important}
+#rtw-country-grid .route-country-name{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:19px!important;max-height:21px!important;flex:1 1 auto!important;padding:0 1px!important;font-size:clamp(6px,1.85vw,8.5px)!important;line-height:1.02!important;white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;text-align:center!important;letter-spacing:0!important;font-weight:950!important}
+#rtw-country-grid .route-country-btn.active{outline:2px solid #ffd426!important;outline-offset:-2px!important}
+#rtw-country-grid .route-country-spacer{width:100%;height:50px;pointer-events:none}
+#rtw-mode-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:42px!important;align-items:stretch!important;gap:5px!important;width:100%!important}
+#rtw-mode-grid .route-btn{appearance:none!important;-webkit-appearance:none!important;grid-column:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:100%!important;min-width:0!important;max-width:100%!important;height:42px!important;min-height:42px!important;max-height:42px!important;margin:0!important;padding:3px!important;box-sizing:border-box!important;overflow:hidden!important;border-radius:10px!important;transform:none!important;font-size:9px!important;line-height:1!important}
+#rtw-mode-grid .route-btn[data-route="world_tour"]{grid-column:span 5!important}
+#rtw-mode-grid .route-btn>span:first-child{display:inline-block!important;width:auto!important;height:auto!important;flex:0 0 auto!important;font-size:14px!important;line-height:1!important}
+#rtw-mode-grid .route-btn>span:nth-child(2){display:inline-block!important;width:auto!important;height:auto!important;flex:0 1 auto!important;min-width:0!important;font-size:8px!important;line-height:1.05!important;white-space:normal!important;text-align:center!important}
+#rtw-mode-grid .route-btn.active{outline:2px solid #ffd426!important;outline-offset:-2px!important}
+#menu-main .comic-card{overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important}
+#rtw-quick-restart{display:none!important}
+.rtw-direction-btn{width:43px!important;min-width:43px!important;height:43px!important;min-height:43px!important;padding:7px!important;font-size:17px!important;border-radius:12px!important;touch-action:none!important;background:rgba(15,23,42,.84)!important;border:1.5px solid rgba(255,255,255,.65)!important}
+#rtw-touch-edit-panel{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;position:relative;z-index:3}
+#rtw-touch-edit-panel button{border:1px solid rgba(255,212,38,.8);border-radius:10px;background:#172033;color:#fff;padding:9px 12px;font-weight:800;touch-action:manipulation}
+.rtw-control-editing{outline:2px dashed #ffd426!important;outline-offset:3px;z-index:999!important;cursor:move!important}
+body.fp-active-play #fp-mode-hud{display:none!important}
+body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!important;transform-origin:center center!important}
+@media(max-width:820px){#menu-main{padding:max(7px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left))!important}
+#menu-main .comic-card{width:100%!important;max-width:100%!important;max-height:calc(100dvh - 14px)!important;padding:9px 8px!important;gap:6px!important}
+#rtw-country-grid{grid-template-rows:repeat(6,46px)!important;grid-auto-rows:46px!important;gap:4px!important}
+#rtw-country-grid .route-country-btn,#rtw-country-grid .route-country-spacer{height:46px!important;min-height:46px!important;max-height:46px!important}
+#rtw-country-grid .route-flag{height:17px!important;flex-basis:17px!important;line-height:17px!important;font-size:14px!important}
+#rtw-country-grid .route-country-name{font-size:clamp(5.7px,1.75vw,7.7px)!important;min-height:18px!important}
+#rtw-country-grid .route-country-spacer{height:46px!important}
+#rtw-mode-grid{grid-auto-rows:38px!important;gap:4px!important}
+#rtw-mode-grid .route-btn{height:38px!important;min-height:38px!important;max-height:38px!important;font-size:8px!important}
+#hud-top-actions{max-width:none!important;display:flex!important;flex-wrap:nowrap!important;gap:3px!important}
+#hud-top-actions .hud-icon-btn{width:31px!important;min-width:31px!important;height:31px!important;min-height:31px!important;padding:0!important;font-size:12px!important}
+#hud-top-actions #btn-fp-toggle{width:40px!important;min-width:40px!important;height:31px!important;padding:0 3px!important;font-size:9px!important}
+#hud-top-actions #btn-board-trigger{min-width:48px!important;height:31px!important;padding:0 4px!important;font-size:9px!important}
+#modal-settings .comic-card{max-height:calc(100dvh - 20px)!important;overflow-y:auto!important}
+.rtw-direction-btn{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:5px!important}}
 </style>
 
 <script id="rtw-pwa-register">
@@ -8391,7 +8438,7 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
 <script id="rtw-touch-layout-editor">
 (function(){
   'use strict';
-  var ids=['pad-jump','pad-slide','fp-inspect-btn','fp-slash-btn'];
+  var ids=['pad-left','pad-right','pad-jump','pad-slide','fp-inspect-btn','fp-slash-btn','fm-up','fm-down','fm-left','fm-right'];
   var active=false, drag=null, savedKey='rtw_touch_positions_v1';
   function nodes(){return ids.map(function(id){return document.getElementById(id)}).filter(Boolean);}
   function restore(){
@@ -8417,6 +8464,8 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
     nodes().forEach(function(el){
       el.classList.toggle('rtw-control-editing',on);
       el.style.touchAction=on?'none':'';
+      el.style.zIndex=on?'999':'';
+      el.style.position=on?'relative':'';
     });
     var b=document.getElementById('rtw-touch-edit-toggle');
     if(b){b.dataset.editing=on?'1':'';b.textContent=window.rtwTranslate?(on?window.rtwTranslate('done')+' — '+window.rtwTranslate('resetControls'):window.rtwTranslate('moveControls')):(on?'DONE — SAVE POSITIONS':'MOVE TOUCH CONTROLS');}
@@ -8425,20 +8474,20 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
     if(el.dataset.rtwDragReady) return; el.dataset.rtwDragReady='1';
     el.addEventListener('pointerdown',function(e){
       if(!active) return;
-      e.preventDefault(); e.stopPropagation();
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
       var m=(el.style.transform||'').match(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/);
       drag={el:el,id:e.pointerId,startX:e.clientX,startY:e.clientY,x:m?Number(m[1]):0,y:m?Number(m[2]):0};
       try{el.setPointerCapture(e.pointerId);}catch(_){}
-    },{passive:false});
+    },{passive:false,capture:true});
     el.addEventListener('pointermove',function(e){
       if(!drag||drag.el!==el||drag.id!==e.pointerId) return;
       e.preventDefault();
       var x=Math.max(-window.innerWidth*.42,Math.min(window.innerWidth*.42,drag.x+e.clientX-drag.startX));
       var y=Math.max(-window.innerHeight*.36,Math.min(window.innerHeight*.36,drag.y+e.clientY-drag.startY));
       el.style.transform='translate('+x+'px,'+y+'px)';
-    },{passive:false});
+    },{passive:false,capture:true});
     function end(e){if(drag&&drag.el===el&&drag.id===e.pointerId){drag=null;save();}}
-    el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+    el.addEventListener('pointerup',end,true);el.addEventListener('pointercancel',end,true);el.addEventListener('lostpointercapture',end,true);
   }
   function addPanel(){
     var modal=document.getElementById('modal-settings');
@@ -8450,7 +8499,7 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
     var reset=document.createElement('button'); reset.type='button'; reset.textContent=window.rtwTranslate?window.rtwTranslate('resetControls'):'RESET CONTROL POSITIONS';
     reset.addEventListener('click',function(){
       try{localStorage.removeItem(savedKey);}catch(e){}
-      nodes().forEach(function(el){el.style.transform='';});
+      nodes().forEach(function(el){el.style.removeProperty('transform');el.style.removeProperty('z-index');el.style.removeProperty('position');});
       setEditing(false);
     });
     panel.appendChild(toggle); panel.appendChild(reset); host.appendChild(panel);
