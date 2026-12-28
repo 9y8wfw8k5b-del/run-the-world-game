@@ -4087,7 +4087,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     return { root, arms, legs, headGroup, active: false, chased: false, life: 0, side: index % 2 ? 1 : -1, phase: Math.random() * 6.28, index, chaseDelay: 0.48, chaseAge: 0, chaserActive: false, chaserT: 0, chaserZ: 0, runSpeed: 23, passX: 0, jumpT: 0, jumpDur: 0.9, jumpHeight: 2.8, slideT: 0, evadeCooldown: 0 };
   }
   for (let i = 0; i < 3; i++) fleeingRunners.push(makeFleeingRunner(i));
-  let fleeRunnerSpawnT = 27 + Math.random() * 14;
+  let fleeRunnerSpawnT = 18 + Math.random() * 10;
   const runnerKongChaseState = { active:false, x:0, z:0, side:1, speed:0, age:0 };
   function updateFleeingRunners(dt, now, worldSpeed) {
     const playing = mode === 'playing' && !capture;
@@ -4105,7 +4105,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       const runner = fleeingRunners[Math.floor(Math.random() * fleeingRunners.length)];
       runner.active = true;
       // These encounters are deliberately uncommon; most fleeing NPCs run alone.
-      runner.chased = Math.random() < 0.38;
+      runner.chased = Math.random() < 0.42;
       runner.chaseDelay = 0.58 + Math.random() * 0.30;
       runner.chaseAge = 0;
       runner.chaserActive = false;
@@ -4128,7 +4128,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       runner.root.visible = true;
 
       // The next encounter waits until this one has fully left the screen.
-      fleeRunnerSpawnT = 32 + Math.random() * 17;
+      fleeRunnerSpawnT = 22 + Math.random() * 10;
     }
 
     for (const runner of fleeingRunners) {
@@ -4699,7 +4699,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   function callout(txt){const el=document.getElementById('callout');el.textContent=txt;el.classList.remove('hidden');clearTimeout(callout._t);callout._t=setTimeout(()=>el.classList.add('hidden'),1000);}
   function startRun(){
     sfx.init(); clearEntities();
-    score=0;runCoins=0;dist=0;lastMilestone=0;elapsed=0;speed=29;shake=0;stumble=0;invulnT=0;mistakes=0;streak=0;comboMult=1;comboTimer=0;hitStop=0;djCharges=1;djCooldown=0;rockThrowCD=2.6;capture=false;captureKind='';kongPeekT=0;kongPeekStyle=0;fleeRunnerSpawnT=30+Math.random()*14;if(typeof runnerKongChaser!=='undefined')runnerKongChaser.visible=false;if(typeof runnerKongChaseState!=='undefined')runnerKongChaseState.active=false;if(typeof fleeingRunners!=='undefined')fleeingRunners.forEach(r=>{r.active=false;r.root.visible=false;r.chased=false;r.chaserActive=false;});
+    score=0;runCoins=0;dist=0;lastMilestone=0;elapsed=0;speed=29;shake=0;stumble=0;invulnT=0;mistakes=0;streak=0;comboMult=1;comboTimer=0;hitStop=0;djCharges=1;djCooldown=0;rockThrowCD=2.6;capture=false;captureKind='';kongPeekT=0;kongPeekStyle=0;fleeRunnerSpawnT=19+Math.random()*8;if(typeof runnerKongChaser!=='undefined')runnerKongChaser.visible=false;if(typeof runnerKongChaseState!=='undefined')runnerKongChaseState.active=false;if(typeof fleeingRunners!=='undefined')fleeingRunners.forEach(r=>{r.active=false;r.root.visible=false;r.chased=false;r.chaserActive=false;});
     syncFpButton();
     fever=0;feverActive=0;coinRainT=0;newRecordCelebrated=false;feverHits=0;feverChromaBoost=0;mqProg=0;
     const _recordToast=document.getElementById('record-toast');
