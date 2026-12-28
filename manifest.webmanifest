@@ -1,7 +1,7 @@
 {
-  "name": "RUN THE WORLD — GOLD v27.09",
+  "name": "RUN THE WORLD — GOLD v27.10",
   "short_name": "RUN THE WORLD",
-  "description": "RUN THE WORLD Gold v27.09: 25 world destinations, improved first-person controls and interactive Free Mode.",
+  "description": "RUN THE WORLD Gold v27.10: 9 spaced Free Mode gateways, a centered first-person blade, concise country codes and richer Vietnam scenery.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
