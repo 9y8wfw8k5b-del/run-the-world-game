@@ -1,4 +1,4 @@
-const CACHE_NAME = 'run-the-world-v27-07';
+const CACHE_NAME = 'run-the-world-gold-v27-08';
 const CORE_ASSETS = [
   './',
   './index.html',
