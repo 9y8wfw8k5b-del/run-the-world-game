@@ -1,0 +1,11 @@
+{
+  "name": "RUN THE WORLD",
+  "short_name": "RUN THE WORLD",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "orientation": "landscape",
+  "description": "RUN THE WORLD endless runner"
+}
