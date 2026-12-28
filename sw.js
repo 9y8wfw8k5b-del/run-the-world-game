@@ -1,10 +1,12 @@
-const CACHE_NAME = 'run-the-world-v27-06';
+const CACHE_NAME = 'run-the-world-v27-07';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './sw.js',
   './gorilla-icon.svg'
 ];
+
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -12,6 +14,7 @@ self.addEventListener('install', event => {
       .then(() => self.skipWaiting())
   );
 });
+
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
@@ -19,6 +22,7 @@ self.addEventListener('activate', event => {
       .then(() => self.clients.claim())
   );
 });
+
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
