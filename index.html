@@ -5971,7 +5971,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         if (!fpBladePivot.children.length) buildFpWeapon();
         fpWeaponRig.visible = true;
         fpBladePivot.visible = true;
-        if (fpHandGroup) { fpHandGroup.visible = true; fpHandGroup.scale.set(0.92, 0.92, 0.90); }
+        if (fpHandGroup) { fpHandGroup.visible = true; fpHandGroup.position.set(-0.02, -0.025, 0.01); fpHandGroup.scale.set(0.92, 0.92, 0.90); }
         const bobX = Math.cos(player.phase * 0.5) * (moving ? 0.035 : 0.008);
         const bobY = Math.abs(Math.sin(player.phase * 0.5)) * (moving ? 0.04 : 0.006);
         let swY = 0, swP = 0, swR = 0;
@@ -5997,10 +5997,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         } else if (fpInspectT > 0) {
           tickFpInspect(dt, now);
           const p = 1 - (fpInspectT / (fpInspectDur || 1.9));
-          swY = -Math.sin(p * Math.PI) * 0.95;
-          swP = Math.sin(p * Math.PI) * 0.34;
-          swR = p * Math.PI * 2.0;
-          if (fpBladePivot) fpBladePivot.rotation.z = Math.sin(p * Math.PI * 2) * 0.65;
+          swY = 0; swP = 0; swR = 0;
+          if (fpBladePivot) fpBladePivot.rotation.set(Math.sin(p * Math.PI) * 0.06, Math.sin(p * Math.PI * 2) * 0.10, Math.sin(p * Math.PI * 2) * 0.22);
           if (fpTrailMesh && fpTrailMesh.material) fpTrailMesh.material.opacity = 0;
           if (fpTrailMesh2 && fpTrailMesh2.material) fpTrailMesh2.material.opacity = 0;
         } else {
@@ -6011,9 +6009,9 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         const inspProg = fpInspectT > 0 ? (1 - fpInspectT / (fpInspectDur || 2.4)) : 0;
         const inspEnv = fpInspectT > 0 ? Math.sin(inspProg * Math.PI) : 0;
         const inspLift = inspEnv * 0.09;
-        const inspYaw = inspEnv * (fpInspectMode === 0 ? -0.52 : 0.42) * Math.sin(inspProg * Math.PI * 2);
-        const inspPitch = inspEnv * (0.28 * Math.cos(inspProg * Math.PI * 1.5));
-        const inspRoll = inspEnv * (fpInspectMode === 0 ? 0.68 : -0.58) * Math.sin(inspProg * Math.PI * 1.5);
+        const inspYaw = inspEnv * (fpInspectMode === 0 ? -0.08 : 0.08) * Math.sin(inspProg * Math.PI * 2);
+        const inspPitch = inspEnv * (0.06 * Math.cos(inspProg * Math.PI * 1.5));
+        const inspRoll = inspEnv * (fpInspectMode === 0 ? 0.10 : -0.10) * Math.sin(inspProg * Math.PI * 1.5);
         if (fpSlashT <= 0) {
           if (fpTrailMesh) { fpTrailMesh.visible = false; fpTrailMesh.material.opacity = 0; }
           if (fpTrailMesh2) { fpTrailMesh2.visible = false; fpTrailMesh2.material.opacity = 0; }
@@ -6043,7 +6041,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         }
         const inspBack = inspEnv * -0.08;
         const breath = Math.sin(now * 0.004) * 0.007;
-        fpWeaponRig.position.set(0.08 + bobX, -0.16 - bobY + inspLift * 0.72 + breath, -0.48 + inspBack);
+        fpWeaponRig.position.set(0.025 + bobX, -0.06 - bobY + inspLift * 0.72 + breath, -0.28 + inspBack);
         fpWeaponRig.rotation.set(0.14 + swP + inspPitch, -0.24 + swY + inspYaw, 0.1 + swR + inspRoll);
         camera.position.set(freePos.x, player.y + 2.32, freePos.z);
         camera.rotation.order = 'YXZ';
@@ -7252,8 +7250,8 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
       const slashLift = (fpSlashT > 0) ? -0.08 : 0;
       fpWeaponRig.position.set(
         (inspectingNow ? 0.055 : (isKat ? 0.075 : 0.06)) + bobX * 0.55,
-        (inspectingNow ? -0.30 : (isKat ? -0.27 : -0.25)) - bobY * 0.55 + jumpLiftFp + slashLift,
-        inspectingNow ? -0.86 : -0.68
+        (inspectingNow ? -0.20 : (isKat ? -0.17 : -0.15)) - bobY * 0.55 + jumpLiftFp + slashLift,
+        inspectingNow ? -0.66 : -0.48
       );
       fpWeaponRig.rotation.set(
         (inspectingNow ? 0.01 : 0.12) + swPitch * (inspectingNow ? 0.06 : 0.65),
