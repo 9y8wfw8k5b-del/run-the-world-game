@@ -1,7 +1,7 @@
 {
-  "name": "RUN THE WORLD — GOLD",
+  "name": "RUN THE WORLD — GOLD v27.09",
   "short_name": "RUN THE WORLD",
-  "description": "RUN THE WORLD Gold: multilingual endless runner with rare synchronized Kong chase, fixed mobile route grid and responsive controls.",
+  "description": "RUN THE WORLD Gold v27.09: 25 world destinations, improved first-person controls and interactive Free Mode.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -9,11 +9,7 @@
   "background_color": "#070b14",
   "theme_color": "#07111f",
   "icons": [
-    {
-      "src": "./gorilla-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "./gorilla-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./gorilla-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
