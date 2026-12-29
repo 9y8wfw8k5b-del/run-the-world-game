@@ -1433,6 +1433,7 @@ window.addEventListener('error', function(e) {
     const base=(scope==='achievement'?save.achievementBase:save.missionBase)||{};
     return Math.max(0,rtwChallengeRawValue(field)-Number(base[field]||0));
   }
+  rtwEnsureChallengeCycles();
   const STORY = [
     { av:'🧑‍🚀', sp:'KAI', ch:'CH 1 — SOLDIER.GLB', tx:'Soldier.glb is back on the rails with crisp PBR lighting and reflections.' },
     { av:'🦍', sp:'MEGA KONG', ch:'CH 2 — BLACK TITAN', tx:'Massive jet-black Kong with glowing amber eyes charging down the tracks.' },
