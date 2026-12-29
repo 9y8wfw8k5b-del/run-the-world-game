@@ -32,13 +32,18 @@
   .sticker-tag { display:inline-block; transform:rotate(-2.5deg); background:var(--pink); color:#fff; border:2px solid #fff; box-shadow:3px 3px 0 #04060c; padding:2px 10px; border-radius:999px; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.14em; }
   .route-btn { background:rgba(15,23,42,.85); border:2px solid rgba(255,255,255,.35); border-radius:13px; padding:6px 4px; font-size:10px; font-weight:900; color:#e2e8f0; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:1px; }
   .route-btn.active { background:linear-gradient(180deg,#ffe95e,#ff8800); color:#090d16; border-color:#fff; box-shadow:0 3px 0 #04060c; transform:translateY(-2px); }
+  .rtw-control-editing { touch-action:none!important; user-select:none!important; -webkit-user-select:none!important; cursor:move!important; }
+  #rtw-touch-edit-panel { position:relative; z-index:1001; display:flex; gap:8px; flex-wrap:wrap; }
+  #rtw-touch-edit-panel button { touch-action:manipulation; }
   .scroll-y { overflow-y:auto; touch-action:pan-y !important; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; scrollbar-width:thin; }
   #shop-list { touch-action:pan-y !important; overscroll-behavior-y:contain; padding-bottom:18px !important; }
   #shop-list > * { touch-action:pan-y !important; }
   @media (max-width:700px) {
     #free-hud #fm-wave, #free-hud #fm-roar, #free-hud #fm-inspect { display:none !important; }
-    #free-hud #fm-slash, #free-hud #fm-jump, #free-hud #fm-drive, #free-hud #fm-blade-pit { min-width:44px; min-height:42px; padding:8px 9px !important; }
-    #free-hud .dpad-btn { width:42px !important; height:42px !important; }
+    #free-hud #fm-slash, #free-hud #fm-jump, #free-hud #fm-drive, #free-hud #fm-blade-pit { min-width:36px; min-height:34px; padding:5px 6px !important; font-size:9px !important; }
+    #free-hud .dpad-btn { width:36px !important; height:36px !important; }
+    #free-hud > div:last-child > div:last-child { gap:4px !important; }
+    #free-hud > div:last-child > div:last-child > div { gap:4px !important; }
     #free-hud { gap:6px; }
   }
   @media (pointer:coarse) { #shop-list { max-height:44vh !important; } }
@@ -5876,6 +5881,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
 
 
   const freeBiomeGroup = new THREE.Group();
+  const freeSolidBoxes = [];
   scene.add(freeBiomeGroup);
   const freeDiscoveredCountries = new Set();
   try {
@@ -6143,6 +6149,13 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       prop.position.set(bx, c.theme === 'mountains' ? -18 : (c.theme === 'philippines' ? 14 : 0), bz);
       freeBiomeGroup.add(prop);
     }
+    freeSolidBoxes.length = 0;
+    freeBiomeGroup.updateMatrixWorld(true);
+    freeBiomeGroup.children.forEach(root => {
+      const box = new THREE.Box3().setFromObject(root);
+      const size = new THREE.Vector3(); box.getSize(size);
+      if (size.x > 1.4 && size.z > 1.4 && size.y > 1.8 && box.max.y > 1.4) freeSolidBoxes.push(box.clone());
+    });
   }
 
   function enterFreeMode() {
@@ -6457,9 +6470,13 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         // Gorilla cage collision box centered at (0, -14), outer bounds ±5.8
         const inCageX = Math.abs(clampedX) < 5.9;
         const inCageZ = Math.abs(clampedZ + 14) < 5.9;
-        if (!(inCageX && inCageZ)) {
+        const hitsBuilding = (x,z) => freeSolidBoxes.some(box => x > box.min.x-.62 && x < box.max.x+.62 && z > box.min.z-.62 && z < box.max.z+.62 && box.max.y > 1.8);
+        if (!(inCageX && inCageZ) && !hitsBuilding(clampedX,clampedZ)) {
           freePos.x = clampedX;
           freePos.z = clampedZ;
+        } else if (!(inCageX && inCageZ)) {
+          if (!hitsBuilding(clampedX,freePos.z)) freePos.x=clampedX;
+          if (!hitsBuilding(freePos.x,clampedZ)) freePos.z=clampedZ;
         } else {
           // Slide along cage wall smoothly
           if (Math.abs(freePos.x) >= 5.9) {
@@ -9040,9 +9057,11 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
     nodes().forEach(function(el){
       el.classList.toggle('rtw-control-editing',on);
       el.style.touchAction=on?'none':'';
+      el.style.pointerEvents=on?'auto':'';
       el.style.zIndex=on?'999':'';
       /* Preserve the controls' fixed positioning; only their transform should move. */
       el.style.willChange=on?'transform':'';
+      if(on){el.style.outline='2px dashed #ffd426';el.style.outlineOffset='3px';}else{el.style.removeProperty('outline');el.style.removeProperty('outline-offset');}
     });
     var b=document.getElementById('rtw-touch-edit-toggle');
     if(b){b.dataset.editing=on?'1':'';b.textContent=window.rtwTranslate?(on?window.rtwTranslate('done')+' — '+window.rtwTranslate('resetControls'):window.rtwTranslate('moveControls')):(on?'DONE — SAVE POSITIONS':'MOVE TOUCH CONTROLS');}
