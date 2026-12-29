@@ -9104,7 +9104,7 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
       nodes().forEach(function(el){el.style.removeProperty('transform');el.style.removeProperty('z-index');el.style.removeProperty('will-change');});
       setEditing(false);
     });
-    panel.appendChild(toggle); panel.appendChild(reset); host.appendChild(panel);
+    var hint=document.createElement('div'); hint.textContent='Tap MOVE TOUCH CONTROLS, then drag a button to reposition it. Tap DONE to save. Use RESET to restore defaults.'; hint.style.cssText='flex-basis:100%;font-size:11px;line-height:1.4;color:#cbd5e1;padding:6px 2px;'; panel.appendChild(hint); panel.appendChild(toggle); panel.appendChild(reset); host.insertBefore(panel,host.firstChild);
   }
   function init(){addPanel();nodes().forEach(installDrag);restore();}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
