@@ -872,7 +872,7 @@ window.addEventListener('error', function(e) {
       <div>
         <div style="font-size:10px;font-weight:900;letter-spacing:.18em;color:#94a3b8;margin-bottom:6px" data-i18n="route">ROUTE</div>
         <div id="route-grid" class="rtw-route-layout"><div id="rtw-country-grid"><button class="route-btn route-country-btn" data-route="0" aria-label="Brazil"><span class="route-flag">🇧🇷</span><span class="route-country-name" data-en="Brazil" data-tr="Brezilya">BRAZIL</span></button>
-          <button class="route-btn route-country-btn" data-route="1" aria-label="Türkiye"><span class="route-flag">🇹🇷</span><span class="route-country-name" data-en="Türkiye" data-tr="Türkiye">TÜRKIYE</span></button>
+          <button class="route-btn route-country-btn" data-route="1" aria-label="Türkiye"><span class="route-flag">🇹🇷</span><span class="route-country-name" data-en="Türkiye" data-tr="Türkiye">TÜRKİYE</span></button>
           <button class="route-btn route-country-btn" data-route="2" aria-label="Vietnam"><span class="route-flag">🇻🇳</span><span class="route-country-name" data-en="Vietnam" data-tr="Vietnam">VIETNAM</span></button>
           <button class="route-btn route-country-btn" data-route="3" aria-label="Philippines"><span class="route-flag">🇵🇭</span><span class="route-country-name" data-en="Philippines" data-tr="Filipinler">PHILIPPINES</span></button>
           <button class="route-btn route-country-btn" data-route="4" aria-label="Spain"><span class="route-flag">🇪🇸</span><span class="route-country-name" data-en="Spain" data-tr="İspanya">SPAIN</span></button>
@@ -1189,8 +1189,8 @@ window.addEventListener('error', function(e) {
     ownedGear:['none'], selectedGear:'none',
     ownedBlades:['karambit_neon'], selectedBlade:'karambit_neon',
     upgrades:{ magnet:1, jetpack:1, sneakers:1, shield:1, double:1, turbo:1 },
-    claimedPacks:[], dailyStreak:0, lastDaily:'', cratePity:0, missionsDone:[], achievementsDone:[],
-    stats:{ dist:0, coins:0, powerups:0, countries:[0], dodges:0, jumps:0, slides:0 }, unlockedCountries:[0], worldTourUnlocked:false, trophies:0, bottles:0,
+    claimedPacks:[], dailyStreak:0, lastDaily:'', cratePity:0, missionsDone:[], achievementsDone:[], missionDayKey:'', missionBase:null, achievementWeekKey:'', achievementBase:null,
+    stats:{ dist:0, coins:0, powerups:0, countries:[0], countryVisits:0, dodges:0, jumps:0, slides:0 }, unlockedCountries:[0], worldTourUnlocked:false, trophies:0, bottles:0,
     sfx:0.42, music:0.26, curveTrack:false, zigzagMode:false, countryOrderVersion:COUNTRY_ORDER_VERSION
   };
   function loadSave() {
@@ -1357,9 +1357,10 @@ window.addEventListener('error', function(e) {
     { id:'a_world_3', label:'World Explorer (15 lands)', field:'countries', target:15, reward:2200 }
   ];
   function renderAchievements(){
+    rtwEnsureChallengeCycles();
     const box=document.getElementById('achievements-list'); if(!box) return; box.innerHTML='';
     ACHIEVEMENTS.forEach(a=>{
-      const v=a.field==='countries'?save.stats.countries.length:(save.stats[a.field]||0);
+      const v=rtwChallengeProgress(a.field,'achievement');
       const done=v>=a.target, cl=(save.achievementsDone||[]).includes(a.id);
       const r=document.createElement('div');
       r.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(15,23,42,.82);border:2px solid '+(cl?'#4ade80':done?'#ffd426':'rgba(255,255,255,.2)');
@@ -1375,8 +1376,63 @@ window.addEventListener('error', function(e) {
     { id:'d1', label:'Run 3,000m total', field:'dist', target:3000, reward:750 },
     { id:'c1', label:'Collect 750 coins', field:'coins', target:750, reward:950 },
     { id:'p1', label:'Grab 30 power-ups', field:'powerups', target:30, reward:1100 },
-    { id:'t1', label:'Visit 15 countries', field:'countries', target:15, reward:2000 }
+    { id:'t1', label:'Visit 8 destinations', field:'countryVisits', target:8, reward:180 }
   ];
+  function rtwChallengeRawValue(field) {
+    if(field==='countries') return save.stats.countries.length;
+    return Number(save.stats[field]||0);
+  }
+  function rtwLocalDayKey(date=new Date()) {
+    return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+  }
+  function rtwEnsureChallengeCycles() {
+    const today=rtwLocalDayKey(),d=new Date();
+    const daySerial=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+    const monday=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));
+    const weekKey=rtwLocalDayKey(monday);
+    const snapshot=()=>({dist:rtwChallengeRawValue('dist'),coins:rtwChallengeRawValue('coins'),powerups:rtwChallengeRawValue('powerups'),countryVisits:rtwChallengeRawValue('countryVisits'),countries:rtwChallengeRawValue('countries'),dodges:rtwChallengeRawValue('dodges'),jumps:rtwChallengeRawValue('jumps'),slides:rtwChallengeRawValue('slides')});
+    if(save.missionDayKey!==today){
+      const sets=[
+        [[2500,110],[450,130],[8,140],[6,160]],
+        [[3200,130],[600,150],[10,160],[7,180]],
+        [[2200,100],[520,140],[12,170],[5,150]],
+        [[3800,150],[700,170],[9,150],[8,200]],
+        [[2800,120],[850,190],[14,190],[6,160]],
+        [[4400,180],[650,160],[11,170],[9,220]],
+        [[3000,130],[950,210],[16,220],[10,240]]
+      ][daySerial%7];
+      const defs=[
+        {id:'d1',label:'Run today',field:'dist'},
+        {id:'c1',label:'Collect coins today',field:'coins'},
+        {id:'p1',label:'Grab power-ups today',field:'powerups'},
+        {id:'t1',label:'Visit destinations today',field:'countryVisits'}
+      ];
+      const order=[0,1,2,3].map(x=>(x+daySerial)%4);
+      MISSIONS.splice(0,MISSIONS.length,...order.map(i=>({...defs[i],target:sets[i][0],reward:sets[i][1]})));
+      save.missionDayKey=today;save.missionBase=snapshot();save.missionsDone=[];
+    }
+    if(save.achievementWeekKey!==weekKey){
+      const week=Math.floor(daySerial/7)%4;
+      const targets=[[6500,2200,65,120,120,24],[8000,2800,85,150,150,32],[9500,3400,105,180,180,40],[11000,4200,125,210,210,48]][week];
+      const rewards=[320,380,300,300,300,520];
+      const defs=[
+        {id:'a_first_run',label:'Long Haul',field:'dist'},
+        {id:'a_coin_100',label:'Coin Tycoon',field:'coins'},
+        {id:'a_dodge_10',label:'Near-Miss Expert',field:'dodges'},
+        {id:'a_jump_25',label:'Jump Master',field:'jumps'},
+        {id:'a_slide_20',label:'Slide Master',field:'slides'},
+        {id:'a_world_3',label:'World Explorer',field:'countryVisits'}
+      ];
+      ACHIEVEMENTS.splice(0,ACHIEVEMENTS.length,...defs.map((a,i)=>({...a,target:targets[i],reward:rewards[i]})));
+      save.achievementWeekKey=weekKey;save.achievementBase=snapshot();save.achievementsDone=[];
+    }
+    if(!save.missionBase)save.missionBase=snapshot();
+    if(!save.achievementBase)save.achievementBase=snapshot();
+  }
+  function rtwChallengeProgress(field,scope) {
+    const base=(scope==='achievement'?save.achievementBase:save.missionBase)||{};
+    return Math.max(0,rtwChallengeRawValue(field)-Number(base[field]||0));
+  }
   const STORY = [
     { av:'🧑‍🚀', sp:'KAI', ch:'CH 1 — SOLDIER.GLB', tx:'Soldier.glb is back on the rails with crisp PBR lighting and reflections.' },
     { av:'🦍', sp:'MEGA KONG', ch:'CH 2 — BLACK TITAN', tx:'Massive jet-black Kong with glowing amber eyes charging down the tracks.' },
@@ -2535,6 +2591,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   function buildCountry(idx, banner = true) {
     countryIdx = ((idx % COUNTRIES.length) + COUNTRIES.length) % COUNTRIES.length;
     const c = COUNTRIES[countryIdx];
+    if(!biomeRushActive)save.stats.countryVisits=(save.stats.countryVisits||0)+1;
     setAtmosphereWeather(c.theme);
     scene.background = new THREE.Color(c.sky);
     scene.fog.color.setHex(c.fog);
@@ -5185,6 +5242,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     document.getElementById('btn-prev-action').textContent=eq?'EQUIPPED':owned?'EQUIP':`🪙 ${ch.price}`;
   }
   function syncUI(){
+    rtwEnsureChallengeCycles();
     document.getElementById('menu-coins').textContent=Math.floor(save.coins).toLocaleString();
     document.querySelectorAll('.m-coins').forEach(e=>e.textContent=Math.floor(save.coins).toLocaleString());
     document.getElementById('menu-best').textContent=Math.floor(save.highScore).toLocaleString();
@@ -5193,10 +5251,10 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     document.getElementById('menu-xp').style.width=Math.min(100,(save.xp/(save.level*500))*100)+'%';
     const today=new Date().toISOString().slice(0,10);
     document.getElementById('daily-dot').classList.toggle('hidden',save.lastDaily===today);
-    const hasMissionClaim = MISSIONS.some(m => !save.missionsDone.includes(m.id) && (m.field==='countries'?save.stats.countries.length:(save.stats[m.field]||0)) >= m.target);
+    const hasMissionClaim = MISSIONS.some(m => !save.missionsDone.includes(m.id) && rtwChallengeProgress(m.field,'mission') >= m.target);
     const btnM = document.getElementById('btn-missions');
     if (btnM) btnM.style.boxShadow = hasMissionClaim ? '0 5px 0 #04060c, 0 0 16px rgba(74,222,128,.85)' : '0 5px 0 #04060c';
-    const hasAchClaim = ACHIEVEMENTS.some(a => !(save.achievementsDone||[]).includes(a.id) && (a.field==='countries'?save.stats.countries.length:(save.stats[a.field]||0)) >= a.target);
+    const hasAchClaim = ACHIEVEMENTS.some(a => !(save.achievementsDone||[]).includes(a.id) && rtwChallengeProgress(a.field,'achievement') >= a.target);
     const btnA = document.getElementById('btn-achievements');
     if (btnA) btnA.style.boxShadow = hasAchClaim ? '0 5px 0 #04060c, 0 0 16px rgba(255,212,38,.85)' : '0 5px 0 #04060c';
   }
@@ -5328,8 +5386,9 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   document.querySelectorAll('.shop-tab').forEach(b=>b.onclick=()=>{shopTab=b.dataset.tab;document.querySelectorAll('.shop-tab').forEach(x=>x.style.background='#0f172a');b.style.background='#2563eb';renderShop();});
   const _ba=document.getElementById('btn-achievements'); if(_ba) _ba.onclick=()=>{document.getElementById('modal-achievements').classList.remove('hidden');renderAchievements();};
   document.getElementById('btn-missions').onclick=()=>{
+    rtwEnsureChallengeCycles();
     document.getElementById('modal-missions').classList.remove('hidden');const box=document.getElementById('missions-list');box.innerHTML='';
-    MISSIONS.forEach(m=>{const v=m.field==='countries'?save.stats.countries.length:save.stats[m.field]||0,done=v>=m.target,cl=save.missionsDone.includes(m.id);const r=document.createElement('div');r.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(15,23,42,.82);border:2px solid rgba(255,255,255,.2)';r.innerHTML=`<div><div style="font-weight:900;font-size:13px">${(window.rtwChallengeLabel&&window.rtwChallengeLabel(m.id,"mission"))||m.label}</div><div style="font-size:11px;color:#ffd426">${Math.min(v,m.target)}/${m.target} • +${m.reward} 🪙</div></div>`;const btn=document.createElement('button');btn.className='btn-comic';btn.style.cssText=`padding:6px 12px;font-size:11px;background:${cl?'#334155':done?'#22c55e':'#1e293b'}`;btn.textContent=cl?(window.rtwTranslate?window.rtwTranslate('done'):'DONE'):done?(window.rtwTranslate?window.rtwTranslate('claim'):'CLAIM'):(window.rtwTranslate?window.rtwTranslate('locked'):'LOCK');btn.onclick=()=>{if(cl||!done)return;save.missionsDone.push(m.id);save.coins+=m.reward;sfx.buy();persist();syncUI();toast('Mission +' + m.reward + ' 🪙');document.getElementById('btn-missions').click();};r.appendChild(btn);box.appendChild(r);});
+    MISSIONS.forEach(m=>{const v=rtwChallengeProgress(m.field,'mission'),done=v>=m.target,cl=save.missionsDone.includes(m.id);const r=document.createElement('div');r.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(15,23,42,.82);border:2px solid rgba(255,255,255,.2)';r.innerHTML=`<div><div style="font-weight:900;font-size:13px">${(window.rtwChallengeLabel&&window.rtwChallengeLabel(m.id,"mission"))||m.label}</div><div style="font-size:11px;color:#ffd426">${Math.min(v,m.target)}/${m.target} • +${m.reward} 🪙</div></div>`;const btn=document.createElement('button');btn.className='btn-comic';btn.style.cssText=`padding:6px 12px;font-size:11px;background:${cl?'#334155':done?'#22c55e':'#1e293b'}`;btn.textContent=cl?(window.rtwTranslate?window.rtwTranslate('done'):'DONE'):done?(window.rtwTranslate?window.rtwTranslate('claim'):'CLAIM'):(window.rtwTranslate?window.rtwTranslate('locked'):'LOCK');btn.onclick=()=>{if(cl||!done)return;save.missionsDone.push(m.id);save.coins+=m.reward;sfx.buy();persist();syncUI();toast('Mission +' + m.reward + ' 🪙');document.getElementById('btn-missions').click();};r.appendChild(btn);box.appendChild(r);});
   };
   document.getElementById('btn-daily').onclick=()=>{document.getElementById('modal-daily').classList.remove('hidden');const g=document.getElementById('daily-grid');g.innerHTML='';const rs=[20,30,45,65,90,125,180],today=new Date().toISOString().slice(0,10),ok=save.lastDaily!==today;rs.forEach((amt,i)=>{const d=document.createElement('div');d.style.cssText=`padding:8px;border-radius:14px;text-align:center;border:2px solid ${i===save.dailyStreak&&ok?'#ffd426':'rgba(255,255,255,.2)'};background:rgba(15,23,42,.85)`;d.innerHTML=`<div style="font-size:10px;font-weight:900">DAY ${i+1}</div><div style="font-size:12px;color:#ffd426;font-weight:900">🪙 ${amt}</div>`;g.appendChild(d);});const btn=document.getElementById('btn-claim-daily');btn.disabled=!ok;btn.textContent=ok?'CLAIM':'CLAIMED';};
   document.getElementById('btn-claim-daily').onclick=()=>{const today=new Date().toISOString().slice(0,10);if(save.lastDaily===today)return;const yday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(save.lastDaily&&save.lastDaily!==yday){save.dailyStreak=0;}const rs=[20,30,45,65,90,125,180],amt=rs[save.dailyStreak%7];save.coins+=amt;save.dailyStreak=(save.dailyStreak+1)%7;save.lastDaily=today;sfx.buy();persist();syncUI();document.getElementById('btn-daily').click();toast(`+${amt} 🪙`);};
@@ -6236,7 +6295,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         if (fp.cool <= 0 && Math.hypot(freePos.x - fp.x, freePos.z - fp.z) < 4.4) {
           fp.cool = 3.0;
           const c = COUNTRIES[fp.countryIdx];
-          if(!freeDiscoveredCountries.has(fp.countryIdx)){freeDiscoveredCountries.add(fp.countryIdx);try{localStorage.setItem('rtw_free_discoveries_v1',JSON.stringify([...freeDiscoveredCountries]));}catch{}syncFreeDiscovery();save.coins=(save.coins||0)+20;persist();syncUI();floatText('🪙 +20 • WORLD DISCOVERY','#ffd426');}
+          if(!freeDiscoveredCountries.has(fp.countryIdx)){freeDiscoveredCountries.add(fp.countryIdx);try{localStorage.setItem('rtw_free_discoveries_v1',JSON.stringify([...freeDiscoveredCountries]));}catch{}syncFreeDiscovery();save.coins=(save.coins||0)+5;persist();syncUI();floatText('🪙 +5 • WORLD DISCOVERY','#ffd426');}
           applyFreeBiomeWorld(fp.countryIdx);
           document.getElementById('free-land-badge').textContent = c.flag + ' ' + rtwCountryName(c, fp.countryIdx).toUpperCase();
           spawnBurst(fp.x, 2.5, fp.z, c.glow || 0xffd426, 18, 1.35);
