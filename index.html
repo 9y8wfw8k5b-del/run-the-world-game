@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Run The World">
+<meta name="apple-mobile-web-app-title" content="RUN THE WORLD">
+<link rel="apple-touch-icon" sizes="180x180" href="./gorilla-icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./gorilla-icon-192.png">
 <meta name="theme-color" content="#070b14">
-<title>RUN THE WORLD — v27.10 GOLD</title>
+<title>RUN THE WORLD — v27.11 GOLD</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -891,17 +893,18 @@ window.addEventListener('error', function(e) {
           <button class="route-btn route-country-btn" data-route="21" aria-label="United Kingdom"><span class="route-flag">🇬🇧</span><span class="route-country-name" data-en="United Kingdom" data-tr="Birleşik Krallık">UNITED KINGDOM</span></button>
           <button class="route-btn route-country-btn" data-route="22" aria-label="UAE"><span class="route-flag">🇦🇪</span><span class="route-country-name" data-en="UAE" data-tr="Birleşik Arap Emirlikleri">UAE</span></button>
           <button class="route-btn route-country-btn" data-route="23" aria-label="Switzerland"><span class="route-flag">🇨🇭</span><span class="route-country-name" data-en="Switzerland" data-tr="İsviçre">SWITZERLAND</span></button>
+          <button class="route-btn route-country-btn" data-route="24" aria-label="Canada"><span class="route-flag">🇨🇦</span><span class="route-country-name" data-en="Canada" data-tr="Kanada">CANADA</span></button>
+          <button class="route-btn route-country-btn" data-route="25" aria-label="Argentina"><span class="route-flag">🇦🇷</span><span class="route-country-name" data-en="Argentina" data-tr="Arjantin">ARGENTINA</span></button>
+          <button class="route-btn route-country-btn" data-route="26" aria-label="South Africa"><span class="route-flag">🇿🇦</span><span class="route-country-name" data-en="South Africa" data-tr="Güney Afrika">SOUTH AFRICA</span></button>
+          <button class="route-btn route-country-btn" data-route="27" aria-label="Indonesia"><span class="route-flag">🇮🇩</span><span class="route-country-name" data-en="Indonesia" data-tr="Endonezya">INDONESIA</span></button>
           <span class="route-country-spacer" aria-hidden="true"></span>
-          <span class="route-country-spacer" aria-hidden="true"></span>
-          <span class="route-country-spacer" aria-hidden="true"></span>
-          <span class="route-country-spacer" aria-hidden="true"></span>
-          <span class="route-country-spacer" aria-hidden="true"></span>
-          <button class="route-btn route-country-btn" data-route="24" aria-label="Italy • FINAL"><span class="route-flag">🇮🇹</span><span class="route-country-name" data-en="Italy • FINAL" data-tr="İtalya • FİNAL">ITALY • FINAL</span></button></div>
+          <button class="route-btn route-country-btn" data-route="28" aria-label="Italy • FINAL"><span class="route-flag">🇮🇹</span><span class="route-country-name" data-en="Italy • FINAL" data-tr="İtalya • FİNAL">ITALY • FINAL</span></button></div>
 <div id="rtw-mode-grid"><button class="route-btn active" data-route="auto"><span>🌍</span><span>ALL</span></button>
 <button class="route-btn" data-route="random" style="background:rgba(14,165,233,.22);border-color:#38bdf8"><span>🎲</span><span>MIX</span></button>
 <button class="route-btn" data-route="mirror" style="background:rgba(168,85,247,.22);border-color:#e879f9"><span>🪞</span><span>MIRROR</span></button>
 <button class="route-btn" data-route="fever" style="background:rgba(255,46,136,.24);border-color:#ff2e88"><span>🤪</span><span>FEVER</span></button>
 <button class="route-btn" data-route="zigzag" style="background:rgba(250,204,21,.22);border-color:#ffd426"><span>⚡</span><span>ZIGZAG</span></button>
+<button class="route-btn" data-route="biome_rush" style="background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(14,165,233,.3));border-color:#a78bfa"><span>🌀</span><span>BIOME RUSH</span></button>
 <button class="route-btn" data-route="world_tour" id="btn-route-world-tour" style="grid-column:span 5;background:linear-gradient(90deg,rgba(255,212,38,.25),rgba(255,46,136,.28),rgba(56,189,248,.25));border-color:#ffd426"><span>🌐 WORLD TOUR</span><span id="wt-trophy-badge" style="font-size:9px;color:#ffd426">🏆 0 • 🥤 0</span></button></div></div>
       </div>
       <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px">
@@ -1095,6 +1098,7 @@ window.addEventListener('error', function(e) {
     <div id="rtw-language-row" class="rtw-setting-row"><label for="rtw-language-select" data-i18n="language">Language</label><select id="rtw-language-select" aria-label="Language"></select></div>
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;gap:12px"><span data-i18n="sfx">SFX Volume</span><input id="rng-sfx" type="range" min="0" max="100" value="42" style="width:190px;max-width:58%"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;gap:12px"><span data-i18n="music">Music Volume</span><input id="rng-mus" type="range" min="0" max="100" value="26" style="width:190px;max-width:58%"></div>
+    <div class="rtw-setting-row"><label for="rtw-quality-select" id="rtw-quality-label">Graphics Quality</label><select id="rtw-quality-select" aria-label="Graphics quality"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800"><span data-i18n="zigzag">Zigzag Mode</span><input id="chk-zigzag" type="checkbox" style="width:22px;height:22px;cursor:pointer;accent-color:#ffd426"></div>
     <div style="border-top:1px solid rgba(255,255,255,.16);padding-top:10px;display:flex;flex-direction:column;gap:8px">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;gap:8px"><span>Soldier Character Model</span><span id="soldier-model-status" style="font-size:10px;color:#94a3b8;font-weight:700;text-align:right">Auto-loading…</span></div>
@@ -1157,7 +1161,7 @@ window.addEventListener('error', function(e) {
   };
 
   function rtwCountryName(c, idx) {
-    const iso=['BR','TR','VN','PH','ES','FR','US','JP','EG','IS','KR','KE','RU','GR','MX','PE','IN','NO','MA','AU','TH','GB','AE','CH','IT'][idx];
+    const iso=['BR','TR','VN','PH','ES','FR','US','JP','EG','IS','KR','KE','RU','GR','MX','PE','IN','NO','MA','AU','TH','GB','AE','CH','CA','AR','ZA','ID','IT'][idx];
     try {
       const localeMap={pt:'pt-BR',no:'nb',fil:'fil',rm:'rm'};
       const locale=localeMap[save.lang]||save.lang;
@@ -1172,9 +1176,9 @@ window.addEventListener('error', function(e) {
 
   const SAVE_KEY = 'rtw_v26_65_save';
   const SAVE_BACKUP_KEY = SAVE_KEY + '_backup';
-  const COUNTRY_ORDER_VERSION = 3;
+  const COUNTRY_ORDER_VERSION = 4;
   const DEF = {
-    lang:'en', lastCountryIdx:0, coins:0, highScore:0, xp:0, level:1,
+    lang:'en', lastCountryIdx:0, coins:0, highScore:0, xp:0, level:1, graphicsQuality:'medium',
     ownedChars:['kai'], selectedChar:'kai', altSkins:{},
     ownedBoards:['neon_sky'], selectedBoard:'neon_sky',
     ownedGear:['none'], selectedGear:'none',
@@ -1198,14 +1202,20 @@ window.addEventListener('error', function(e) {
       stats: { ...DEF.stats, ...(d.stats || {}) },
       unlockedCountries: Array.isArray(d.unlockedCountries) && d.unlockedCountries.length ? d.unlockedCountries.slice() : [0]
     };
-    // v26.73 and earlier used Italy=19, Australia=20, Thailand=21, UK=22.
-    // The final route is now AU, TH, UK, UAE, Switzerland, Italy.
-    if ((Number(d.countryOrderVersion) || 0) < COUNTRY_ORDER_VERSION) {
-      const remap = (idx) => idx === 19 ? 24 : idx === 20 ? 19 : idx === 21 ? 20 : idx === 22 ? 21 : idx;
-      data.unlockedCountries = [...new Set(data.unlockedCountries.map(v => remap(Number(v))).filter(v => Number.isInteger(v) && v >= 0 && v < 25))];
+    // Preserve previously unlocked countries while appending four destinations; Italy remains last.
+    const sourceCountryVersion = Number(d.countryOrderVersion) || 0;
+    if (sourceCountryVersion < COUNTRY_ORDER_VERSION) {
+      const remap = (value) => {
+        let idx = Number(value);
+        if (!Number.isInteger(idx)) return -1;
+        if (sourceCountryVersion < 3) idx = idx === 19 ? 24 : idx === 20 ? 19 : idx === 21 ? 20 : idx === 22 ? 21 : idx;
+        if (sourceCountryVersion < 4 && idx === 24) idx = 28;
+        return idx;
+      };
+      data.unlockedCountries = [...new Set(data.unlockedCountries.map(remap).filter(v => v >= 0 && v < 29))];
       if (!data.unlockedCountries.includes(0)) data.unlockedCountries.unshift(0);
-      if (Array.isArray(data.stats.countries)) data.stats.countries = [...new Set(data.stats.countries.map(v => remap(Number(v))).filter(v => Number.isInteger(v) && v >= 0 && v < 25))];
-      if (data.worldTourUnlocked) data.unlockedCountries = Array.from({length:25}, (_, i) => i);
+      if (Array.isArray(data.stats.countries)) data.stats.countries = [...new Set(data.stats.countries.map(remap).filter(v => v >= 0 && v < 29))];
+      if (data.worldTourUnlocked) data.unlockedCountries = Array.from({length:29}, (_, i) => i);
       data.countryOrderVersion = COUNTRY_ORDER_VERSION;
     }
     data.countryOrderVersion = COUNTRY_ORDER_VERSION;
@@ -1249,7 +1259,7 @@ window.addEventListener('error', function(e) {
     const dict = I18N[save.lang] || I18N.en;
     document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (dict[k]) el.textContent = dict[k]; });
     document.getElementById('btn-lang').textContent = save.lang.toUpperCase();
-    const routeCodes=['BR','TR','VN','PH','ES','FR','US','JP','EG','IS','KR','KE','RU','GR','MX','PE','IN','NO','MA','AU','TH','GB','AE','CH','IT'];
+    const routeCodes=['BR','TR','VN','PH','ES','FR','US','JP','EG','IS','KR','KE','RU','GR','MX','PE','IN','NO','MA','AU','TH','GB','AE','CH','CA','AR','ZA','ID','IT'];
     document.querySelectorAll('#rtw-country-grid .route-country-btn').forEach(el=>{const i=Number(el.dataset.route);const name=el.querySelector('.route-country-name');if(name)name.textContent=routeCodes[i]||'--';el.setAttribute('aria-label',((COUNTRIES[i]&&COUNTRIES[i].name&&COUNTRIES[i].name.en)||routeCodes[i]||'Country'));});
     if (typeof COUNTRIES !== 'undefined' && COUNTRIES[countryIdx]) {
       const c = COUNTRIES[countryIdx];
@@ -1290,39 +1300,43 @@ window.addEventListener('error', function(e) {
     { id:'uk',        flag:'🇬🇧', theme:'london', name:{en:'United Kingdom', tr:'Birleşik Krallık'}, sky:0x29415d, fog:0xa7b7c8, deck:0x303846, body:0x9f1239, stripe:0xf8d477, arch:0x26364a, glow:0xf8d477, win:'#d9e9f6', notes:[246,293,349,392], tempo:276 },
     { id:'uae', flag:'🇦🇪', theme:'dubai', name:{en:'United Arab Emirates', tr:'Birleşik Arap Emirlikleri'}, sky:0x287ca4, fog:0xf1c27b, deck:0x49372b, body:0x9a3412, stripe:0xfacc15, arch:0x78350f, glow:0xffd166, win:'#fef3c7', notes:[220,261,329,392], tempo:292 },
     { id:'switzerland', flag:'🇨🇭', theme:'swiss', name:{en:'Switzerland', tr:'İsviçre'}, sky:0x5b9bc4, fog:0xd5e7f0, deck:0x3b5264, body:0xdc2626, stripe:0xffffff, arch:0x991b1b, glow:0xe0f2fe, win:'#e0f2fe', notes:[246,293,369,440], tempo:268 },
+    { id:'canada', flag:'🇨🇦', theme:'canada', name:{en:'Canada',tr:'Kanada'}, sky:0x153b63, fog:0x9fc9e8, deck:0x293b4d, body:0x8b1e2d, stripe:0xffffff, arch:0x7f1d1d, glow:0xffd6df, win:'#e4f4ff', notes:[220,261,329,392], tempo:270 },
+    { id:'argentina', flag:'🇦🇷', theme:'argentina', name:{en:'Argentina',tr:'Arjantin'}, sky:0x3e8ab7, fog:0xf0d6a2, deck:0x49505a, body:0x7baec9, stripe:0xf8fafc, arch:0x25658a, glow:0xffdf86, win:'#fff1ca', notes:[246,293,349,440], tempo:280 },
+    { id:'south_africa', flag:'🇿🇦', theme:'south_africa', name:{en:'South Africa',tr:'Güney Afrika'}, sky:0x236d83, fog:0xf2bd79, deck:0x344c43, body:0xd97706, stripe:0x16a34a, arch:0x166534, glow:0xffd166, win:'#fef3c7', notes:[196,246,293,369], tempo:275 },
+    { id:'indonesia', flag:'🇮🇩', theme:'indonesia', name:{en:'Indonesia',tr:'Endonezya'}, sky:0x176b76, fog:0x82c5ae, deck:0x3d3a30, body:0x9f3a26, stripe:0xffd166, arch:0x854d0e, glow:0xffd166, win:'#ffedbe', notes:[220,277,330,415], tempo:300 },
     { id:'italy',       flag:'🇮🇹', theme:'italy',      name:{en:'Italy — FINAL', tr:'İtalya — FİNAL'}, sky:0x450a0a, fog:0xfb923c, deck:0x292524, body:0x991b1b, stripe:0xffd426, arch:0x7f1d1d, glow:0xffd426, win:'#fef08a', notes:[220,233,293,329], tempo:210 }
   ];
 
   const CREW = [
     { id:'kai', rarity:'common', name:'Kai', price:0, hoodie:0x2563eb, pants:0x1e293b, skin:0xf1c27d, accent:0xffd426, altH:0x06b6d4, altA:0xff2e88, gear:'cap', desc:'Street runner' },
-    { id:'deniz', rarity:'rare', name:'Deniz', price:3600, hoodie:0x0ea5e9, pants:0x062038, skin:0xf1c27d, accent:0x38bdf8, altH:0x0284c7, altA:0x67e8f9, gear:'visor', desc:'Crystal Tide Runner (Sea/Wave VFX)' },
-    { id:'nova', rarity:'epic', name:'Nova', price:7800, hoodie:0xff0000, pants:0x1a0000, skin:0xd90429, accent:0xff0022, altH:0xcc0000, altA:0xff0033, gear:'crown', desc:'Pure Crimson Nova' },
-    { id:'rainbow', rarity:'legendary', name:'Rainbow VIP', price:18500, rainbow:true, hoodie:0xff0055, pants:0x0f172a, skin:0xf8fafc, accent:0xffd426, altH:0x00e5ff, altA:0xffd426, gear:'crown', desc:'True Rainbow VIP' }
+    { id:'deniz', rarity:'rare', name:'Deniz', price:12000, hoodie:0x0ea5e9, pants:0x062038, skin:0xf1c27d, accent:0x38bdf8, altH:0x0284c7, altA:0x67e8f9, gear:'visor', desc:'Crystal Tide Runner (Sea/Wave VFX)' },
+    { id:'nova', rarity:'epic', name:'Nova', price:28000, hoodie:0xff3b12, pants:0x1a0000, skin:0xf0a06a, accent:0xff6b1a, altH:0xb91c1c, altA:0xffd166, gear:'crown', desc:'Solar Ember Runner (living fire aura)' },
+    { id:'rainbow', rarity:'legendary', name:'Rainbow VIP', price:120000, rainbow:true, hoodie:0xff0055, pants:0x0f172a, skin:0xf8fafc, accent:0xffd426, altH:0x00e5ff, altA:0xffd426, gear:'crown', desc:'True Rainbow VIP' }
   ];
   const BOARDS = [
-    { id:'neon_sky', name:'Neon Sky', color:0x18d2ff, price:0 },
-    { id:'samba_gold', name:'Samba Gold', color:0xffd426, price:2100 },
-    { id:'bosphorus', name:'Bosphorus', color:0x0284c7, price:3900 },
-    { id:'sakura_drift', name:'Sakura Drift', color:0xff2e88, price:6400 },
-    { id:'plasma_x', name:'Plasma X', color:0xa855f7, price:9800 },
-    { id:'rainbow_board', name:'Rainbow VIP Board', color:0xff0055, price:15500, rainbow:true }
+    { id:'neon_sky', name:'Neon Sky', color:0x18d2ff, price:0, model:'classic' },
+    { id:'samba_gold', name:'Samba Gold', color:0xffd426, price:9000, model:'surf' },
+    { id:'bosphorus', name:'Bosphorus', color:0x0284c7, price:17000, model:'twinrail' },
+    { id:'sakura_drift', name:'Sakura Drift', color:0xff2e88, price:28000, model:'petal' },
+    { id:'plasma_x', name:'Plasma X', color:0xa855f7, price:42000, model:'hex' },
+    { id:'rainbow_board', name:'Rainbow VIP Board', color:0xff0055, price:90000, rainbow:true, model:'prism' }
   ];
 
   const BLADES = [
     { id:'karambit_neon', name:'Neon Karambit', desc:{en:'Fast curved slash', tr:'Hızlı CS tarzı kavisli bıçak'}, color:0x18d2ff, glow:0x38bdf8, price:0, kind:'knife' },
-    { id:'butterfly_gold', name:'Butterfly Gold', desc:{en:'Flip-spin chrome & gold blade', tr:'Taklalı altın kelebek bıçak'}, color:0xffd426, glow:0xf59e0b, price:2400, kind:'knife' },
-    { id:'bowie_crimson', name:'Crimson Bowie', desc:{en:'Heavy tactical combat knife', tr:'Ağır taktiksel av bıçağı'}, color:0xf43f5e, glow:0xe11d48, price:4200, kind:'knife' },
-    { id:'katana_oni', name:'Oni Katana', desc:{en:'Long crimson-black katana arc', tr:'Uzun kızıl-siyah katana darbesi'}, color:0xdc2626, glow:0xff2e88, price:7600, kind:'katana' },
-    { id:'katana_cyber', name:'Cyber Katana', desc:{en:'High-voltage cyan blade sweep', tr:'Yüksek voltajlı siber katana'}, color:0x00e5ff, glow:0x38bdf8, price:11200, kind:'katana' },
-    { id:'rainbow_katana', name:'Rainbow VIP Katana', desc:{en:'Prismatic VIP fever katana', tr:'Gökkuşağı VIP fever katanası'}, color:0xff0055, glow:0xffe600, price:17500, kind:'katana', rainbow:true }
+    { id:'butterfly_gold', name:'Butterfly Gold', desc:{en:'Flip-spin chrome & gold blade', tr:'Taklalı altın kelebek bıçak'}, color:0xffd426, glow:0xf59e0b, price:12000, kind:'knife' },
+    { id:'bowie_crimson', name:'Crimson Bowie', desc:{en:'Heavy tactical combat knife', tr:'Ağır taktiksel av bıçağı'}, color:0xf43f5e, glow:0xe11d48, price:22000, kind:'knife' },
+    { id:'katana_oni', name:'Oni Katana', desc:{en:'Long crimson-black katana arc', tr:'Uzun kızıl-siyah katana darbesi'}, color:0xdc2626, glow:0xff2e88, price:36000, kind:'katana' },
+    { id:'katana_cyber', name:'Cyber Katana', desc:{en:'High-voltage cyan blade sweep', tr:'Yüksek voltajlı siber katana'}, color:0x00e5ff, glow:0x38bdf8, price:54000, kind:'katana' },
+    { id:'rainbow_katana', name:'Rainbow VIP Katana', desc:{en:'Prismatic VIP fever katana', tr:'Gökkuşağı VIP fever katanası'}, color:0xff0055, glow:0xffe600, price:110000, kind:'katana', rainbow:true }
   ];
 
   const GEAR = [
     { id:'none', name:'Standard Pack', desc:{en:'Classic backpack', tr:'Klasik sırt çantası'}, color:0x64748b, price:0 },
-    { id:'wings', name:'Sky Wings', desc:{en:'Neon blue wings on back', tr:'Sırtta neon mavi kanatlar'}, color:0x18d2ff, price:2700 },
-    { id:'halo', name:'Neon Halo', desc:{en:'Glowing pink halo above head', tr:'Başın üstünde pembe halka'}, color:0xff2e88, price:5100 },
-    { id:'solar', name:'Solar Thruster', desc:{en:'Twin gold jet thrusters on back', tr:'Sırtta altın roket iticiler'}, color:0xffd426, price:8400 },
-    { id:'rainbow', name:'Rainbow VIP Rig', desc:{en:'Prismatic wings, halo & thrusters', tr:'Gökkuşağı kanat, halka ve roket'}, color:0xff0055, price:16800, rainbow:true }
+    { id:'wings', name:'Sky Wings', desc:{en:'Neon blue wings on back', tr:'Sırtta neon mavi kanatlar'}, color:0x18d2ff, price:14000 },
+    { id:'halo', name:'Neon Halo', desc:{en:'Glowing pink halo above head', tr:'Başın üstünde pembe halka'}, color:0xff2e88, price:26000 },
+    { id:'solar', name:'Solar Thruster', desc:{en:'Twin gold jet thrusters on back', tr:'Sırtta altın roket iticiler'}, color:0xffd426, price:46000 },
+    { id:'rainbow', name:'Rainbow VIP Rig', desc:{en:'Prismatic wings, halo & thrusters', tr:'Gökkuşağı kanat, halka ve roket'}, color:0xff0055, price:98000, rainbow:true }
   ];
   const PACKS = [
     { id:'p1', coins:300, name:'Crew Welcome Pack' },
@@ -3201,12 +3215,12 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     const bl = BLADES.find(x => x.id === save.selectedBlade) || BLADES[0];
     const isKatana = bl.kind === 'katana';
     const bladeAnimDur = {
-      karambit_neon: 0.78,
-      butterfly_gold: 0.92,
-      bowie_crimson: 0.82,
-      katana_oni: 0.98,
-      katana_cyber: 0.91,
-      rainbow_katana: 1.02
+      karambit_neon: 0.92,
+      butterfly_gold: 1.08,
+      bowie_crimson: 0.98,
+      katana_oni: 1.16,
+      katana_cyber: 1.08,
+      rainbow_katana: 1.22
     };
     fpSlashDur = bladeAnimDur[bl.id] || (isKatana ? 0.94 : 0.80);
     fpSlashT = fpSlashDur;
@@ -4512,8 +4526,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     spawnBurst(player.x, player.y + 1.5, 0, 0xffd426, 20, 1.4);
     sfx.buy();
     if (r < 0.30) {
-      runCoins += 85;
-      floatText('MYSTERY: +300 🪙', '#ffd426');
+      runCoins += 35;
+      floatText('MYSTERY: +35 🪙', '#ffd426');
     } else if (r < 0.55) {
       pwr.jetpack = Math.max(pwr.jetpack, 8);
       floatText('MYSTERY: JETPACK!', '#f97316');
@@ -5050,7 +5064,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     if(shopTab==='boards')BOARDS.forEach(b=>addRow(b.name,'Hoverboard',b.price,save.ownedBoards.includes(b.id),save.selectedBoard===b.id,()=>{if(save.ownedBoards.includes(b.id)){equipBoard(b.id,{applyRainbow:false});refreshPreview(prevId);renderShop();return;}if(save.coins>=b.price){save.coins-=b.price;save.ownedBoards.push(b.id);equipBoard(b.id,{applyRainbow:false});sfx.buy();syncUI();renderShop();toast('Board unlocked!');}else toast('Need more coins!',false);},b.color));
     else if(shopTab==='blades')BLADES.forEach(bl=>{const d=typeof bl.desc==='object'?(bl.desc[save.lang]||bl.desc.en):(bl.desc||'FP Blade');addRow(bl.name,d,bl.price,(save.ownedBlades||[]).includes(bl.id),save.selectedBlade===bl.id,()=>{save.ownedBlades=save.ownedBlades||['karambit_neon'];if(save.ownedBlades.includes(bl.id)){save.selectedBlade=bl.id;persist();buildFpWeapon();refreshBladePreview(bl.id);renderShop();toast('Equipped '+bl.name);return;}if(save.coins>=bl.price){save.coins-=bl.price;save.ownedBlades.push(bl.id);save.selectedBlade=bl.id;sfx.buy();persist();buildFpWeapon();syncUI();refreshBladePreview(bl.id);renderShop();toast('Blade unlocked!');}else toast('Need more coins!',false);},bl.color);});
     else if(shopTab==='gear')GEAR.forEach(g=>{const d=typeof g.desc==='object'?(g.desc[save.lang]||g.desc.en):(g.desc||'Crew Gear');addRow(g.name,d,g.price,save.ownedGear.includes(g.id),save.selectedGear===g.id,()=>{if(save.ownedGear.includes(g.id)){save.selectedGear=g.id;persist();rebuildHero();refreshPreview(prevId);renderShop();return;}if(save.coins>=g.price){save.coins-=g.price;save.ownedGear.push(g.id);save.selectedGear=g.id;sfx.buy();persist();rebuildHero();syncUI();renderShop();toast('Gear unlocked!');}else toast('Need more coins!',false);},g.color);});
-    else if(shopTab==='upgrades')Object.keys(save.upgrades).forEach(k=>{const lv=save.upgrades[k],cost=lv*1250,max=lv>=5;addRow(k.toUpperCase(),`Level ${lv}/5`,cost,max,false,()=>{if(max)return;if(save.coins>=cost){save.coins-=cost;save.upgrades[k]++;sfx.buy();persist();syncUI();renderShop();toast('Upgraded!');}else toast('Need more coins!',false);});});
+    else if(shopTab==='upgrades')Object.keys(save.upgrades).forEach(k=>{const lv=save.upgrades[k],cost=lv*5200,max=lv>=5;addRow(k.toUpperCase(),`Level ${lv}/5`,cost,max,false,()=>{if(max)return;if(save.coins>=cost){save.coins-=cost;save.upgrades[k]++;sfx.buy();persist();syncUI();renderShop();toast('Upgraded!');}else toast('Need more coins!',false);});});
     if(shopTab==='blades') refreshBladePreview(save.selectedBlade);
     else if(shopTab==='boards') refreshShopPreview(save.selectedBoard,save.selectedGear,'Hoverboard preview');
     else if(shopTab==='gear') refreshShopPreview(save.selectedBoard,save.selectedGear,'Gear preview');
@@ -5149,8 +5163,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     document.getElementById('modal-missions').classList.remove('hidden');const box=document.getElementById('missions-list');box.innerHTML='';
     MISSIONS.forEach(m=>{const v=m.field==='countries'?save.stats.countries.length:save.stats[m.field]||0,done=v>=m.target,cl=save.missionsDone.includes(m.id);const r=document.createElement('div');r.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(15,23,42,.82);border:2px solid rgba(255,255,255,.2)';r.innerHTML=`<div><div style="font-weight:900;font-size:13px">${(window.rtwChallengeLabel&&window.rtwChallengeLabel(m.id,"mission"))||m.label}</div><div style="font-size:11px;color:#ffd426">${Math.min(v,m.target)}/${m.target} • +${m.reward} 🪙</div></div>`;const btn=document.createElement('button');btn.className='btn-comic';btn.style.cssText=`padding:6px 12px;font-size:11px;background:${cl?'#334155':done?'#22c55e':'#1e293b'}`;btn.textContent=cl?(window.rtwTranslate?window.rtwTranslate('done'):'DONE'):done?(window.rtwTranslate?window.rtwTranslate('claim'):'CLAIM'):(window.rtwTranslate?window.rtwTranslate('locked'):'LOCK');btn.onclick=()=>{if(cl||!done)return;save.missionsDone.push(m.id);save.coins+=m.reward;sfx.buy();persist();syncUI();toast('Mission +' + m.reward + ' 🪙');document.getElementById('btn-missions').click();};r.appendChild(btn);box.appendChild(r);});
   };
-  document.getElementById('btn-daily').onclick=()=>{document.getElementById('modal-daily').classList.remove('hidden');const g=document.getElementById('daily-grid');g.innerHTML='';const rs=[150,250,350,500,700,1000,1500],today=new Date().toISOString().slice(0,10),ok=save.lastDaily!==today;rs.forEach((amt,i)=>{const d=document.createElement('div');d.style.cssText=`padding:8px;border-radius:14px;text-align:center;border:2px solid ${i===save.dailyStreak&&ok?'#ffd426':'rgba(255,255,255,.2)'};background:rgba(15,23,42,.85)`;d.innerHTML=`<div style="font-size:10px;font-weight:900">DAY ${i+1}</div><div style="font-size:12px;color:#ffd426;font-weight:900">🪙 ${amt}</div>`;g.appendChild(d);});const btn=document.getElementById('btn-claim-daily');btn.disabled=!ok;btn.textContent=ok?'CLAIM':'CLAIMED';};
-  document.getElementById('btn-claim-daily').onclick=()=>{const today=new Date().toISOString().slice(0,10);if(save.lastDaily===today)return;const yday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(save.lastDaily&&save.lastDaily!==yday){save.dailyStreak=0;}const rs=[60,95,140,200,280,380,550],amt=rs[save.dailyStreak%7];save.coins+=amt;save.dailyStreak=(save.dailyStreak+1)%7;save.lastDaily=today;sfx.buy();persist();syncUI();document.getElementById('btn-daily').click();toast(`+${amt} 🪙`);};
+  document.getElementById('btn-daily').onclick=()=>{document.getElementById('modal-daily').classList.remove('hidden');const g=document.getElementById('daily-grid');g.innerHTML='';const rs=[20,30,45,65,90,125,180],today=new Date().toISOString().slice(0,10),ok=save.lastDaily!==today;rs.forEach((amt,i)=>{const d=document.createElement('div');d.style.cssText=`padding:8px;border-radius:14px;text-align:center;border:2px solid ${i===save.dailyStreak&&ok?'#ffd426':'rgba(255,255,255,.2)'};background:rgba(15,23,42,.85)`;d.innerHTML=`<div style="font-size:10px;font-weight:900">DAY ${i+1}</div><div style="font-size:12px;color:#ffd426;font-weight:900">🪙 ${amt}</div>`;g.appendChild(d);});const btn=document.getElementById('btn-claim-daily');btn.disabled=!ok;btn.textContent=ok?'CLAIM':'CLAIMED';};
+  document.getElementById('btn-claim-daily').onclick=()=>{const today=new Date().toISOString().slice(0,10);if(save.lastDaily===today)return;const yday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(save.lastDaily&&save.lastDaily!==yday){save.dailyStreak=0;}const rs=[20,30,45,65,90,125,180],amt=rs[save.dailyStreak%7];save.coins+=amt;save.dailyStreak=(save.dailyStreak+1)%7;save.lastDaily=today;sfx.buy();persist();syncUI();document.getElementById('btn-daily').click();toast(`+${amt} 🪙`);};
   let stIdx=0;
   function showStory(){const s=STORY[stIdx];document.getElementById('st-avatar').textContent=s.av;document.getElementById('st-speaker').textContent=s.sp;document.getElementById('st-chap').textContent=s.ch;document.getElementById('st-text').textContent=s.tx;}
   document.getElementById('btn-info').onclick=()=>document.getElementById('modal-info').classList.remove('hidden');
@@ -5722,7 +5736,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   if (_fmSlash) _fmSlash.onclick = () => {
     firstPersonMode = true;
     if (_btnFMFp) _btnFMFp.textContent = '👁️ FP';
-    fpSlashDur = 0.66; fpSlashT = fpSlashDur; fpSlashDir *= -1;
+    fpSlashDur = 0.86; fpSlashT = fpSlashDur; fpSlashDir *= -1;
     sfx.tone(980, 260, 0.14, 'sawtooth', 0.16);
   };
 
@@ -6408,7 +6422,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     const curMilestone = Math.floor(dist / 250);
     if (curMilestone > lastMilestone && dist > 10) {
       lastMilestone = curMilestone;
-      const bonus = curMilestone * 50;
+      const bonus = curMilestone * 14;
       runCoins += bonus;
       score += bonus * 2;
       spawnBurst(player.x, player.y + 2.2, 0, 0xffd426, 20, 1.45);
@@ -8396,7 +8410,7 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
 #rtw-country-grid .route-country-spacer{width:100%;height:50px;pointer-events:none}
 #rtw-mode-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:42px!important;align-items:stretch!important;gap:5px!important;width:100%!important}
 #rtw-mode-grid .route-btn{appearance:none!important;-webkit-appearance:none!important;grid-column:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:100%!important;min-width:0!important;max-width:100%!important;height:42px!important;min-height:42px!important;max-height:42px!important;margin:0!important;padding:3px!important;box-sizing:border-box!important;overflow:hidden!important;border-radius:10px!important;transform:none!important;font-size:9px!important;line-height:1!important}
-#rtw-mode-grid .route-btn[data-route="world_tour"]{grid-column:span 5!important}
+#rtw-mode-grid .route-btn[data-route="world_tour"]{grid-column:span 5!important} #rtw-mode-grid .route-btn[data-route="biome_rush"]{grid-column:span 2!important}
 #rtw-mode-grid .route-btn>span:first-child{display:inline-block!important;width:auto!important;height:auto!important;flex:0 0 auto!important;font-size:14px!important;line-height:1!important}
 #rtw-mode-grid .route-btn>span:nth-child(2){display:inline-block!important;width:auto!important;height:auto!important;flex:0 1 auto!important;min-width:0!important;font-size:8px!important;line-height:1.05!important;white-space:normal!important;text-align:center!important}
 #rtw-mode-grid .route-btn.active{outline:2px solid #ffd426!important;outline-offset:-2px!important}
