@@ -1106,7 +1106,7 @@ window.addEventListener('error', function(e) {
     <div style="height:1px;background:rgba(255,255,255,.16)"></div>
     <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.65;color:#cbd5e1">World Tour, Free Mode, Biome Rush, Fever, Mirror and Zigzag modes.</div>
     <div id="info-extra" style="font-size:11px;font-weight:650;line-height:1.65;color:#94a3b8;padding:10px;border-radius:12px;background:rgba(15,23,42,.65)">Game tips and mode guide.</div>
-    <div id="info-version" style="font-size:11px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">VERSION 27.13 • GOLD EDITION<br>TR menu label • Germany added • Free Mode open driving • compact Blade Pit • control & collision fixes</div>
+    <div id="info-version" style="font-size:11px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">VERSION 27.13 • GOLD PATCH 1<br>Germany index fixed • Biome Rush banner removed • Free Mode & touch-control fixes</div>
     <div style="font-size:10px;color:#94a3b8;font-weight:800;text-align:center">Made by Metho</div>
   </div>
 </div>
@@ -1182,7 +1182,7 @@ window.addEventListener('error', function(e) {
   };
 
   function rtwCountryName(c, idx) {
-    const iso=['BR','TR','VN','PH','ES','FR','US','JP','EG','IS','KR','KE','RU','GR','MX','PE','IN','NO','MA','AU','TH','GB','AE','CH','CA','AR','ZA','ID','IT'][idx];
+    const iso=['BR','TR','VN','PH','ES','FR','US','JP','EG','IS','KR','KE','RU','GR','MX','PE','IN','NO','MA','AU','TH','GB','AE','CH','CA','AR','ZA','ID','DE','IT'][idx];
     try {
       const localeMap={pt:'pt-BR',no:'nb',fil:'fil',rm:'rm'};
       const locale=localeMap[save.lang]||save.lang;
@@ -3127,10 +3127,14 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     document.getElementById('hud-country').textContent = biomeRushActive ? 'BIOME RUSH' : rtwCountryName(c, countryIdx).toUpperCase();
     if (mode==='playing') sfx.startMusic();
     if (banner) {
-      const fl=document.getElementById('flash'); fl.classList.remove('flash-out'); void fl.offsetWidth; fl.classList.add('flash-out');
       const bn=document.getElementById('country-banner');
-      document.getElementById('banner-title').textContent = biomeRushActive ? '🌀 BIOME RUSH' : `${c.flag} ${rtwCountryName(c, countryIdx).toUpperCase()}`;
-      bn.classList.remove('hidden','banner-slam'); void bn.offsetWidth; bn.classList.add('banner-slam');
+      if (biomeRushActive) {
+        bn.classList.add('hidden');
+      } else {
+        const fl=document.getElementById('flash'); fl.classList.remove('flash-out'); void fl.offsetWidth; fl.classList.add('flash-out');
+        document.getElementById('banner-title').textContent = `${c.flag} ${rtwCountryName(c, countryIdx).toUpperCase()}`;
+        bn.classList.remove('hidden','banner-slam'); void bn.offsetWidth; bn.classList.add('banner-slam');
+      }
     }
   }
 
