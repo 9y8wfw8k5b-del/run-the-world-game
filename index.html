@@ -1255,7 +1255,7 @@ window.addEventListener('error', function(e) {
         return;
       }
       const idx = Number(r);
-      const ok = r === 'world_tour' ? Boolean(save.worldTourUnlocked) : isCountryUnlocked(idx);
+      const ok = r === 'world_tour' ? Boolean(save.italyFinalCleared) : isCountryUnlocked(idx);
       b.style.opacity = ok ? '1' : '0.45';
       b.title = ok ? '' : 'Locked — reach this country in a run';
       if (!b.querySelector('.lock-badge')) {
