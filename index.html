@@ -5936,7 +5936,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         const cape=new THREE.Group(),rock=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshStandardMaterial({color:0x58685e}));rock.scale.set(13,8,8);rock.position.y=6;cape.add(rock);for(let side of [-1,1]){const tree=makeAcaciaTree(.55);tree.position.set(side*11,0,4);cape.add(tree);}prop=cape;
       } else if (c.theme === 'indonesia') {
         const temple=new THREE.Group(),stone=new THREE.MeshStandardMaterial({color:0x75604a}),gold=new THREE.MeshStandardMaterial({color:0xd6a64f});for(let q=0;q<3;q++){const base=new THREE.Mesh(new THREE.BoxGeometry(11-q*2.5,2.4,9-q*2),stone);base.position.y=q*3+1;temple.add(base);const roof=new THREE.Mesh(new THREE.ConeGeometry(7-q*1.3,3.4,4),gold);roof.rotation.y=Math.PI/4;roof.position.y=q*3+4;temple.add(roof);}prop=temple;
-      else if (c.theme === 'savanna') prop = makeAcaciaTree(1.5);
+      } else if (c.theme === 'savanna') prop = makeAcaciaTree(1.5);
       else if (c.theme === 'coast') prop = makeBrazilMountainForest(1.55);
       else if (c.theme === 'cappadocia') prop = makeFairyChimney(2.0);
       else prop = makeLitSkyscraper(11, 28 + (i % 4) * 12, 11, c.body || 0x1e3a8a, c.win);
