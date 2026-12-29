@@ -1554,6 +1554,19 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   const rim = new THREE.DirectionalLight(0xffb703, 0.24);
   rim.position.set(0, 14, -36);
   scene.add(hemi, sun, fill, rim);
+  function applyGraphicsQuality(level) {
+    const q=['high','medium','low'].includes(level)?level:'medium';
+    const mobile=isMobileUA;
+    const ratio=q==='high'?(mobile?1.25:1.65):q==='medium'?(mobile?1.0:1.25):(mobile?.72:.9);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,ratio));
+    renderer.shadowMap.enabled=q!=='low';renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    sun.castShadow=q!=='low';
+    const size=q==='high'?(mobile?768:1536):q==='medium'?512:256;
+    sun.shadow.mapSize.set(size,size);sun.shadow.needsUpdate=true;
+    renderer.setSize(window.innerWidth,window.innerHeight,false);
+    save.graphicsQuality=q;return q;
+  }
+  applyGraphicsQuality(save.graphicsQuality||(isMobileUA?'medium':'high'));
 
   // PHASE 2: lightweight biome-aware atmosphere (single draw call per effect).
   // Effects are attached to the camera so they remain visible in both 3P and FP.
@@ -5333,10 +5346,12 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   document.getElementById('btn-settings').onclick=()=>{
     document.getElementById('rng-sfx').value=Math.round((save.sfx||0)*100);
     document.getElementById('rng-mus').value=Math.round((save.music||0)*100);
+    const q=document.getElementById('rtw-quality-select');if(q)q.value=save.graphicsQuality||'medium';
     document.getElementById('modal-settings').classList.remove('hidden');
   };
   document.getElementById('rng-sfx').oninput=e=>{save.sfx=e.target.value/100;persist();};
   document.getElementById('rng-mus').oninput=e=>{save.music=e.target.value/100;persist();};
+  const qualitySelect=document.getElementById('rtw-quality-select');if(qualitySelect)qualitySelect.onchange=e=>{save.graphicsQuality=applyGraphicsQuality(e.target.value);persist();toast('Graphics: '+save.graphicsQuality.toUpperCase());};
   function syncDevBar() { /* Developer tools removed from the player build. */ }
   const chkZigzag = document.getElementById('chk-zigzag');
   if (chkZigzag) {
@@ -6165,7 +6180,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     }
     
     if (mode === 'freemode') {
-      firstPersonMode = true;
+      if (!freeDriving) firstPersonMode = true;
       const spd = freeDriving ? 24 : 13.5;
       const turnSpd = freeDriving ? 1.75 : 2.4;
       if (freeInput.left) freeYaw += turnSpd * dt;
@@ -6238,7 +6253,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         gLA.rotation.x = Math.sin(now * 0.004) * 0.25;
         gRA.rotation.x = -Math.sin(now * 0.004) * 0.25;
       }
-      if (freeCar) { freeCar.position.set(freePos.x, 0, freePos.z); freeCar.rotation.y = freeYaw; freeCar.visible = true; }
+      if (freeCar) { if(freeDriving){freeCar.position.set(freePos.x,0,freePos.z);freeCar.rotation.y=freeYaw;} freeCar.visible = true; }
       if (player.group) {
         player.group.position.set(freePos.x, player.y, freePos.z);
         player.group.rotation.y = freeYaw;
@@ -8735,7 +8750,8 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
       el.classList.toggle('rtw-control-editing',on);
       el.style.touchAction=on?'none':'';
       el.style.zIndex=on?'999':'';
-      el.style.position=on?'relative':'';
+      /* Preserve the controls' fixed positioning; only their transform should move. */
+      el.style.willChange=on?'transform':'';
     });
     var b=document.getElementById('rtw-touch-edit-toggle');
     if(b){b.dataset.editing=on?'1':'';b.textContent=window.rtwTranslate?(on?window.rtwTranslate('done')+' — '+window.rtwTranslate('resetControls'):window.rtwTranslate('moveControls')):(on?'DONE — SAVE POSITIONS':'MOVE TOUCH CONTROLS');}
@@ -8769,7 +8785,7 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
     var reset=document.createElement('button'); reset.type='button'; reset.textContent=window.rtwTranslate?window.rtwTranslate('resetControls'):'RESET CONTROL POSITIONS';
     reset.addEventListener('click',function(){
       try{localStorage.removeItem(savedKey);}catch(e){}
-      nodes().forEach(function(el){el.style.removeProperty('transform');el.style.removeProperty('z-index');el.style.removeProperty('position');});
+      nodes().forEach(function(el){el.style.removeProperty('transform');el.style.removeProperty('z-index');el.style.removeProperty('will-change');});
       setEditing(false);
     });
     panel.appendChild(toggle); panel.appendChild(reset); host.appendChild(panel);
