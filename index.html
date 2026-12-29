@@ -5767,7 +5767,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
 
     // Plaza floor
     const plaza = new THREE.Mesh(
-      new THREE.CylinderGeometry(82, 84, 1.2, 64),
+      new THREE.CylinderGeometry(302, 300, 1.2, 96),
       new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.55, metalness: 0.35 })
     );
     plaza.position.y = -0.6;
@@ -6469,12 +6469,14 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         const nextX = freePos.x - Math.sin(freeYaw) * moveFwd * spd * dt;
         const nextZ = freePos.z - Math.cos(freeYaw) * moveFwd * spd * dt;
         // Clamp to plaza radius
-        const clampedX = Math.max(-72, Math.min(72, nextX));
-        const clampedZ = Math.max(-72, Math.min(72, nextZ));
+        const roamLimit = freeDriving ? 280 : 72;
+        const clampedX = Math.max(-roamLimit, Math.min(roamLimit, nextX));
+        const clampedZ = Math.max(-roamLimit, Math.min(roamLimit, nextZ));
         // Gorilla cage collision box centered at (0, -14), outer bounds ±5.8
         const inCageX = Math.abs(clampedX) < 5.9;
         const inCageZ = Math.abs(clampedZ + 14) < 5.9;
-        const hitsBuilding = (x,z) => freeSolidBoxes.some(box => x > box.min.x-.62 && x < box.max.x+.62 && z > box.min.z-.62 && z < box.max.z+.62 && box.max.y > 1.8);
+        const bodyClearance = freeDriving ? 2.35 : 0.62;
+        const hitsBuilding = (x,z) => freeSolidBoxes.some(box => x > box.min.x-bodyClearance && x < box.max.x+bodyClearance && z > box.min.z-bodyClearance && z < box.max.z+bodyClearance && box.max.y > 1.8);
         if (!(inCageX && inCageZ) && !hitsBuilding(clampedX,clampedZ)) {
           freePos.x = clampedX;
           freePos.z = clampedZ;
