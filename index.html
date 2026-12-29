@@ -5867,7 +5867,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     car.position.set(-28,0,18);car.visible=true;freeCar=car;freeGroup.add(car);
 
     // Compact blade-practice corner integrated into the plaza (no separate arena).
-    const pitFloor=new THREE.Mesh(new THREE.BoxGeometry(12,.12,9),new THREE.MeshStandardMaterial({color:0x343941,roughness:.98}));pitFloor.position.set(14,-.02,12);freeGroup.add(pitFloor);
+    // Barrier practice blocks sit directly on the main plaza; no separate pit platform.
     const blockMats=[0x8b5e3c,0x64748b,0xb45309,0x7c3aed].map(color=>new THREE.MeshStandardMaterial({color,roughness:.92}));
     for(let i=0;i<4;i++){const target=new THREE.Group(),w=1.7+(i%2)*.35,h=1.35+(i%2)*.35;const block=new THREE.Mesh(new THREE.BoxGeometry(w,h,1.1),blockMats[i%blockMats.length]);block.position.y=h/2;target.add(block);const stripe=new THREE.Mesh(new THREE.BoxGeometry(w+.04,.14,1.14),new THREE.MeshBasicMaterial({color:i%2?0xffd426:0x38bdf8}));stripe.position.y=h*.65;target.add(stripe);target.position.set(10+(i%2)*7,.06,9+Math.floor(i/2)*5);freeGroup.add(target);freeBarriers.push({mesh:target,broken:false,respawnAt:0});}
 
