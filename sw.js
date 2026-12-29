@@ -1,4 +1,4 @@
-const CACHE_NAME = 'run-the-world-gold-v27-13';
+const CACHE_NAME = 'run-the-world-gold-v27-13-p1';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -28,16 +28,33 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-      return fetch(event.request).then(response => {
-        if (response && response.ok && new URL(event.request.url).origin === self.location.origin) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+  const url = new URL(event.request.url);
+  const isPage = event.request.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname === '/';
+  event.respondWith((async () => {
+    if (isPage) {
+      try {
+        const fresh = await fetch(event.request, { cache: 'no-store' });
+        if (fresh && fresh.ok && url.origin === self.location.origin) {
+          const copy = fresh.clone();
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put('./index.html', copy);
         }
-        return response;
-      }).catch(() => caches.match('./index.html'));
-    })
-  );
+        return fresh;
+      } catch (_) {
+        return (await caches.match('./index.html')) || (await caches.match('./'));
+      }
+    }
+    const cached = await caches.match(event.request);
+    if (cached) return cached;
+    try {
+      const response = await fetch(event.request);
+      if (response && response.ok && url.origin === self.location.origin) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+      }
+      return response;
+    } catch (_) {
+      return caches.match('./index.html');
+    }
+  })());
 });
