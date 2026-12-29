@@ -1211,10 +1211,13 @@ window.addEventListener('error', function(e) {
     const sourceCountryVersion = Number(d.countryOrderVersion) || 0;
     if (sourceCountryVersion < COUNTRY_ORDER_VERSION) {
       const remap = (value) => {
-        let idx = Number(value);
+        const idx = Number(value);
         if (!Number.isInteger(idx)) return -1;
-        if (sourceCountryVersion < 3) idx = idx === 19 ? 24 : idx === 20 ? 19 : idx === 21 ? 20 : idx === 22 ? 21 : idx;
-        if (sourceCountryVersion < 4 && idx === 24) idx = 28;
+        if (sourceCountryVersion < 3) {
+          const legacyMap = {19:28,20:19,21:20,22:21,23:22,24:23};
+          return Object.prototype.hasOwnProperty.call(legacyMap,idx) ? legacyMap[idx] : idx;
+        }
+        if (sourceCountryVersion < 4 && idx === 24) return 28;
         return idx;
       };
       data.unlockedCountries = [...new Set(data.unlockedCountries.map(remap).filter(v => v >= 0 && v < 29))];
@@ -5852,7 +5855,15 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   const freeBiomeGroup = new THREE.Group();
   scene.add(freeBiomeGroup);
   const freeDiscoveredCountries = new Set();
-  try { JSON.parse(localStorage.getItem('rtw_free_discoveries_v1') || '[]').forEach(i => { if(Number.isInteger(i)&&i>=0&&i<COUNTRIES.length)freeDiscoveredCountries.add(i); }); } catch {}
+  try {
+    let savedDiscoveries=JSON.parse(localStorage.getItem('rtw_free_discoveries_v1')||'[]');
+    if(localStorage.getItem('rtw_free_discovery_order_v27_11')!=='1'){
+      savedDiscoveries=savedDiscoveries.map(i=>Number(i)===24?28:Number(i));
+      localStorage.setItem('rtw_free_discoveries_v1',JSON.stringify(savedDiscoveries));
+      localStorage.setItem('rtw_free_discovery_order_v27_11','1');
+    }
+    savedDiscoveries.forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<COUNTRIES.length)freeDiscoveredCountries.add(i);});
+  } catch {}
   function syncFreeDiscovery(){const el=document.getElementById('free-discovery');if(el)el.textContent='🧭 '+freeDiscoveredCountries.size+'/'+COUNTRIES.length;}
   syncFreeDiscovery();
   function applyFreeBiomeWorld(ci) {
