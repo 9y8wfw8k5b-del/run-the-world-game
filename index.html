@@ -817,7 +817,7 @@ window.addEventListener('error', function(e) {
     <div style="display:flex;flex-direction:column;gap:6px">
       <div class="hud-glass" style="padding:7px 14px;display:flex;align-items:center;gap:8px">
         <span class="display" style="font-size:15px;color:#ffd426">FREE MODE</span>
-        <span id="free-land-badge" style="font-size:11px;font-weight:900;color:#67e8f9">🌍 HUB</span><span id="free-discovery" class="hud-glass" style="font-size:10px;font-weight:900;color:#ffd426;padding:3px 7px">🧭 0/29</span>
+        <span id="free-land-badge" style="font-size:11px;font-weight:900;color:#67e8f9">🌍 HUB</span><span id="free-discovery" class="hud-glass" style="font-size:10px;font-weight:900;color:#ffd426;padding:3px 7px">🧭 0/30</span>
       </div>
       <div id="free-hint" class="hud-glass" style="padding:4px 10px;font-size:10.5px;font-weight:800;color:#e2e8f0">
         W/S: Walk • A/D or Drag: Look • Locked FP • Walk into portals!
@@ -881,7 +881,7 @@ window.addEventListener('error', function(e) {
       <div>
         <div style="font-size:10px;font-weight:900;letter-spacing:.18em;color:#94a3b8;margin-bottom:6px" data-i18n="route">ROUTE</div>
         <div id="route-grid" class="rtw-route-layout"><div id="rtw-country-grid"><button class="route-btn route-country-btn" data-route="0" aria-label="Brazil"><span class="route-flag">🇧🇷</span><span class="route-country-name" data-en="Brazil" data-tr="Brezilya">BRAZIL</span></button>
-          <button class="route-btn route-country-btn" data-route="1" aria-label="Türkiye"><span class="route-flag">🇹🇷</span><span class="route-country-name" data-en="Türkiye" data-tr="Türkiye">TÜRKİYE</span></button>
+          <button class="route-btn route-country-btn" data-route="1" aria-label="TR"><span class="route-flag">🇹🇷</span><span class="route-country-name" data-en="TR" data-tr="TR">TR</span></button>
           <button class="route-btn route-country-btn" data-route="2" aria-label="Vietnam"><span class="route-flag">🇻🇳</span><span class="route-country-name" data-en="Vietnam" data-tr="Vietnam">VIETNAM</span></button>
           <button class="route-btn route-country-btn" data-route="3" aria-label="Philippines"><span class="route-flag">🇵🇭</span><span class="route-country-name" data-en="Philippines" data-tr="Filipinler">PHILIPPINES</span></button>
           <button class="route-btn route-country-btn" data-route="4" aria-label="Spain"><span class="route-flag">🇪🇸</span><span class="route-country-name" data-en="Spain" data-tr="İspanya">SPAIN</span></button>
@@ -908,8 +908,8 @@ window.addEventListener('error', function(e) {
           <button class="route-btn route-country-btn" data-route="25" aria-label="Argentina"><span class="route-flag">🇦🇷</span><span class="route-country-name" data-en="Argentina" data-tr="Arjantin">ARGENTINA</span></button>
           <button class="route-btn route-country-btn" data-route="26" aria-label="South Africa"><span class="route-flag">🇿🇦</span><span class="route-country-name" data-en="South Africa" data-tr="Güney Afrika">SOUTH AFRICA</span></button>
           <button class="route-btn route-country-btn" data-route="27" aria-label="Indonesia"><span class="route-flag">🇮🇩</span><span class="route-country-name" data-en="Indonesia" data-tr="Endonezya">INDONESIA</span></button>
-          <span class="route-country-spacer" aria-hidden="true"></span>
-          <button class="route-btn route-country-btn" data-route="28" aria-label="Italy • FINAL"><span class="route-flag">🇮🇹</span><span class="route-country-name" data-en="Italy • FINAL" data-tr="İtalya • FİNAL">ITALY • FINAL</span></button></div>
+          <button class="route-btn route-country-btn" data-route="28" aria-label="Germany"><span class="route-flag">🇩🇪</span><span class="route-country-name" data-en="Germany" data-tr="Almanya">GERMANY</span></button>
+          <button class="route-btn route-country-btn" data-route="29" aria-label="Italy • FINAL"><span class="route-flag">🇮🇹</span><span class="route-country-name" data-en="Italy • FINAL" data-tr="İtalya • FİNAL">ITALY • FINAL</span></button></div>
 <div id="rtw-mode-grid"><button class="route-btn active" data-route="auto"><span>🌍</span><span>ALL</span></button>
 <button class="route-btn" data-route="random" style="background:rgba(14,165,233,.22);border-color:#38bdf8"><span>🎲</span><span>MIX</span></button>
 <button class="route-btn" data-route="mirror" style="background:rgba(168,85,247,.22);border-color:#e879f9"><span>🪞</span><span>MIRROR</span></button>
@@ -1101,7 +1101,8 @@ window.addEventListener('error', function(e) {
     <div style="height:1px;background:rgba(255,255,255,.16)"></div>
     <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.65;color:#cbd5e1">World Tour, Free Mode, Biome Rush, Fever, Mirror and Zigzag modes.</div>
     <div id="info-extra" style="font-size:11px;font-weight:650;line-height:1.65;color:#94a3b8;padding:10px;border-radius:12px;background:rgba(15,23,42,.65)">Game tips and mode guide.</div>
-    <div style="font-size:11px;color:#ffd426;font-weight:900;text-align:center">Made by Metho • GOLD EDITION</div>
+    <div id="info-version" style="font-size:11px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">VERSION 27.13 • GOLD EDITION<br>TR menu label • Germany added • Free Mode open driving • compact Blade Pit • control & collision fixes</div>
+    <div style="font-size:10px;color:#94a3b8;font-weight:800;text-align:center">Made by Metho</div>
   </div>
 </div>
 <div id="modal-settings" class="hidden" style="position:fixed;inset:0;z-index:55;background:rgba(2,6,23,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:12px">
@@ -5846,11 +5847,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       freePortals.push({ group: pg, ring, badge, countryIdx: ci, x: px, z: pz, cool: 0 });
     });
 
-    // Driving lane with road markings and a low-poly sports coupe.
-    const roadMat=new THREE.MeshStandardMaterial({color:0x252d38,roughness:.96}),curbMat=new THREE.MeshStandardMaterial({color:0xcbd5e1,roughness:.88});
-    const road=new THREE.Mesh(new THREE.BoxGeometry(18,.18,94),roadMat);road.position.set(-28,.03,18);freeGroup.add(road);
-    [-9.25,9.25].forEach(x=>{const curb=new THREE.Mesh(new THREE.BoxGeometry(.42,.32,94),curbMat);curb.position.set(-28+x,.14,18);freeGroup.add(curb);});
-    for(let z=-25;z<66;z+=9){const dash=new THREE.Mesh(new THREE.BoxGeometry(.22,.035,4.2),new THREE.MeshBasicMaterial({color:0xf8fafc}));dash.position.set(-28,.14,z);freeGroup.add(dash);}
+    // Free-roaming sports coupe: no road or driving lane.
     const car=new THREE.Group(),carBodyMat=new THREE.MeshStandardMaterial({color:0x0f766e,metalness:.65,roughness:.27}),glassMat=new THREE.MeshStandardMaterial({color:0x9ad8e8,metalness:.45,roughness:.15,transparent:true,opacity:.84}),tireMat=new THREE.MeshStandardMaterial({color:0x101820,roughness:.95}),rimMat=new THREE.MeshStandardMaterial({color:0xcbd5e1,metalness:.92,roughness:.2});
     const chassis=new THREE.Mesh(new THREE.BoxGeometry(3.1,.82,6.3),carBodyMat);chassis.position.y=.94;car.add(chassis);
     const hood=new THREE.Mesh(new THREE.BoxGeometry(2.9,.34,1.7),carBodyMat);hood.position.set(0,1.42,-2.05);car.add(hood);
@@ -5860,13 +5857,10 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     [-1,1].forEach(x=>{const h=new THREE.Mesh(new THREE.BoxGeometry(.58,.18,.08),new THREE.MeshBasicMaterial({color:0xfff1b5}));h.position.set(x*.98,1.16,-3.18);car.add(h);const t=new THREE.Mesh(new THREE.BoxGeometry(.55,.18,.08),new THREE.MeshBasicMaterial({color:0xef4444}));t.position.set(x*.98,1.16,3.18);car.add(t);});
     car.position.set(-28,0,18);car.visible=true;freeCar=car;freeGroup.add(car);
 
-    // Blade practice arena and breakable training obstacles.
-    const pitFloor=new THREE.Mesh(new THREE.BoxGeometry(28,.24,58),new THREE.MeshStandardMaterial({color:0x343941,roughness:.98}));pitFloor.position.set(28,-.04,10);freeGroup.add(pitFloor);
-    const pitFenceMat=new THREE.MeshStandardMaterial({color:0x64748b,metalness:.65,roughness:.45});
-    for(const x of [14,42]){const fence=new THREE.Mesh(new THREE.BoxGeometry(.28,3,60),pitFenceMat);fence.position.set(x,1.5,10);freeGroup.add(fence);}
-    for(const z of [-20,40]){const fence=new THREE.Mesh(new THREE.BoxGeometry(28,3,.28),pitFenceMat);fence.position.set(28,1.5,z);freeGroup.add(fence);}
+    // Compact blade-practice corner integrated into the plaza (no separate arena).
+    const pitFloor=new THREE.Mesh(new THREE.BoxGeometry(12,.12,9),new THREE.MeshStandardMaterial({color:0x343941,roughness:.98}));pitFloor.position.set(14,-.02,12);freeGroup.add(pitFloor);
     const blockMats=[0x8b5e3c,0x64748b,0xb45309,0x7c3aed].map(color=>new THREE.MeshStandardMaterial({color,roughness:.92}));
-    for(let i=0;i<8;i++){const target=new THREE.Group(),w=1.8+(i%3)*.4,h=1.45+(i%2)*.55;const block=new THREE.Mesh(new THREE.BoxGeometry(w,h,1.25),blockMats[i%blockMats.length]);block.position.y=h/2;target.add(block);const stripe=new THREE.Mesh(new THREE.BoxGeometry(w+.04,.16,1.29),new THREE.MeshBasicMaterial({color:i%2?0xffd426:0x38bdf8}));stripe.position.y=h*.65;target.add(stripe);target.position.set(20+(i%4)*5.3,.1,-14-Math.floor(i/4)*17);freeGroup.add(target);freeBarriers.push({mesh:target,broken:false,respawnAt:0});}
+    for(let i=0;i<4;i++){const target=new THREE.Group(),w=1.7+(i%2)*.35,h=1.35+(i%2)*.35;const block=new THREE.Mesh(new THREE.BoxGeometry(w,h,1.1),blockMats[i%blockMats.length]);block.position.y=h/2;target.add(block);const stripe=new THREE.Mesh(new THREE.BoxGeometry(w+.04,.14,1.14),new THREE.MeshBasicMaterial({color:i%2?0xffd426:0x38bdf8}));stripe.position.y=h*.65;target.add(stripe);target.position.set(10+(i%2)*7,.06,9+Math.floor(i/2)*5);freeGroup.add(target);freeBarriers.push({mesh:target,broken:false,respawnAt:0});}
 
     // Bouncy jump pads around the plaza
     [[-10, 6], [10, 6], [-11, -4], [11, -4]].forEach(([bx, bz]) => {
@@ -6239,13 +6233,13 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   const _fmPit = document.getElementById('fm-blade-pit');
   if(_fmPit) _fmPit.onclick=()=>{
     freeDriving=false;if(freeCar)freeCar.visible=true;freePitActive=!freePitActive;firstPersonMode=true;freeYaw=0;
-    freePos=freePitActive?{x:28,z:3}:{x:0,z:12};_fmPit.textContent=freePitActive?'🧱 EXIT PIT':'🧱 BLADE PIT';
+    _fmPit.textContent=freePitActive?'🧱 PIT ON':'🧱 BLADE PIT';
     if(_btnFMFp)_btnFMFp.textContent='👁️ FP';toast(freePitActive?(save.lang==='tr'?'Bıçak alanı: bariyerleri parçala!':'Blade pit: slash the training blocks!'):(save.lang==='tr'?'Merkeze döndün':'Returned to plaza'));syncFpButton();
   };
   function breakNearestFreeBarrier(){
-    if(mode!=='freemode'||!freePitActive)return false;
+    if(mode!=='freemode')return false;
     let nearest=null,dist=Infinity;freeBarriers.forEach(b=>{if(b.broken)return;const d=Math.hypot(freePos.x-b.mesh.position.x,freePos.z-b.mesh.position.z);if(d<dist){dist=d;nearest=b;}});
-    if(!nearest||dist>10){toast(save.lang==='tr'?'Bariyere yaklaş!':'Move closer to a block!');return false;}
+    if(!nearest||dist>9){toast(save.lang==='tr'?'Bariyere yaklaş!':'Move closer to a block!');return false;}
     nearest.broken=true;nearest.respawnAt=performance.now()+1800;nearest.mesh.visible=false;spawnBurst(nearest.mesh.position.x,1.2,nearest.mesh.position.z,0xffa62b,24,1.6);floatText('🧱 SMASH!','#ffd426');sfx.shieldBreak();return true;
   }
 
@@ -6458,8 +6452,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         const nextX = freePos.x - Math.sin(freeYaw) * moveFwd * spd * dt;
         const nextZ = freePos.z - Math.cos(freeYaw) * moveFwd * spd * dt;
         // Clamp to plaza radius
-        const clampedX = freeDriving ? Math.max(-39, Math.min(-17, nextX)) : Math.max(-72, Math.min(72, nextX));
-        const clampedZ = freeDriving ? Math.max(-28, Math.min(66, nextZ)) : Math.max(-72, Math.min(72, nextZ));
+        const clampedX = Math.max(-72, Math.min(72, nextX));
+        const clampedZ = Math.max(-72, Math.min(72, nextZ));
         // Gorilla cage collision box centered at (0, -14), outer bounds ±5.8
         const inCageX = Math.abs(clampedX) < 5.9;
         const inCageZ = Math.abs(clampedZ + 14) < 5.9;
@@ -6906,7 +6900,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       const nextIdx=biomeRushActive?Math.floor(Math.random()*COUNTRIES.length):(countryIdx+1)%COUNTRIES.length;
       const nc=COUNTRIES[nextIdx];
       triggerRandomCountryTransition(nextIdx);
-      if(biomeRushActive){const biomeNames={space:'SPACE',lava:'LAVA',crystal:'CRYSTAL CAVES',underwater:'UNDERWATER',neon:'NEON CITY'};callout('🌀 '+(biomeNames[biomeRushType]||'NEW BIOME'));}else callout('✦ '+rtwCountryName(nc,nextIdx).toUpperCase());
+      if(biomeRushActive){const biomeNames={space:'SPACE',lava:'LAVA',crystal:'CRYSTAL CAVES',underwater:'UNDERWATER',neon:'NEON CITY'};if((window._rtwBiomeShiftCount||0)<=3)callout('🌀 '+(biomeNames[biomeRushType]||'NEW BIOME'));}else callout('✦ '+rtwCountryName(nc,nextIdx).toUpperCase());
     }
     const isItalyFinal = (COUNTRIES[countryIdx] && COUNTRIES[countryIdx].id === 'italy');
     if (isItalyFinal && !window._italySurgeActive) {
