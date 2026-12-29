@@ -35,6 +35,12 @@
   .scroll-y { overflow-y:auto; touch-action:pan-y !important; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; scrollbar-width:thin; }
   #shop-list { touch-action:pan-y !important; overscroll-behavior-y:contain; padding-bottom:18px !important; }
   #shop-list > * { touch-action:pan-y !important; }
+  @media (max-width:700px) {
+    #free-hud #fm-wave, #free-hud #fm-roar, #free-hud #fm-inspect { display:none !important; }
+    #free-hud #fm-slash, #free-hud #fm-jump, #free-hud #fm-drive, #free-hud #fm-blade-pit { min-width:44px; min-height:42px; padding:8px 9px !important; }
+    #free-hud .dpad-btn { width:42px !important; height:42px !important; }
+    #free-hud { gap:6px; }
+  }
   @media (pointer:coarse) { #shop-list { max-height:44vh !important; } }
   .rarity-common{border-color:#94a3b8!important}.rarity-rare{border-color:#38bdf8!important}.rarity-epic{border-color:#e879f9!important}.rarity-legendary{border-color:#ffd426!important}
   #preview-canvas { width:100%; height:210px; border-radius:20px; display:block; cursor:grab; border:2.5px solid rgba(255,255,255,.45); background:radial-gradient(circle at 50% 35%,rgba(255,212,38,.25),rgba(24,210,255,.14) 55%,rgba(8,12,24,.95) 100%); }
@@ -6878,7 +6884,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       const nextIdx=biomeRushActive?Math.floor(Math.random()*COUNTRIES.length):(countryIdx+1)%COUNTRIES.length;
       const nc=COUNTRIES[nextIdx];
       triggerRandomCountryTransition(nextIdx);
-      callout(biomeRushActive?'🌀 RANDOM BIOME PORTAL':'✦ ' + rtwCountryName(nc,nextIdx).toUpperCase());
+      if(biomeRushActive){const biomeNames={space:'SPACE',lava:'LAVA',crystal:'CRYSTAL CAVES',underwater:'UNDERWATER',neon:'NEON CITY'};callout('🌀 '+(biomeNames[biomeRushType]||'NEW BIOME'));}else callout('✦ '+rtwCountryName(nc,nextIdx).toUpperCase());
     }
     const isItalyFinal = (COUNTRIES[countryIdx] && COUNTRIES[countryIdx].id === 'italy');
     if (isItalyFinal && !window._italySurgeActive) {
