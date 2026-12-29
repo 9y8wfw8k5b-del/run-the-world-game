@@ -1209,6 +1209,7 @@ window.addEventListener('error', function(e) {
     };
     // Preserve previously unlocked countries while appending four destinations; Italy remains last.
     const sourceCountryVersion = Number(d.countryOrderVersion) || 0;
+    data.freeDiscoverySourceVersion = sourceCountryVersion;
     if (sourceCountryVersion < COUNTRY_ORDER_VERSION) {
       const remap = (value) => {
         const idx = Number(value);
@@ -5863,12 +5864,20 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   try {
     let savedDiscoveries=JSON.parse(localStorage.getItem('rtw_free_discoveries_v1')||'[]');
     if(localStorage.getItem('rtw_free_discovery_order_v27_11')!=='1'){
-      savedDiscoveries=savedDiscoveries.map(i=>Number(i)===24?28:Number(i));
+      const sourceVersion=Number(save.freeDiscoverySourceVersion)||0;
+      if(sourceVersion<3){
+        const legacyMap={19:28,20:19,21:20,22:21,23:22,24:23};
+        savedDiscoveries=savedDiscoveries.map(value=>{const idx=Number(value);return Object.prototype.hasOwnProperty.call(legacyMap,idx)?legacyMap[idx]:idx;});
+      } else if(sourceVersion<4) {
+        savedDiscoveries=savedDiscoveries.map(value=>Number(value)===24?28:Number(value));
+      }
       localStorage.setItem('rtw_free_discoveries_v1',JSON.stringify(savedDiscoveries));
       localStorage.setItem('rtw_free_discovery_order_v27_11','1');
     }
     savedDiscoveries.forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<COUNTRIES.length)freeDiscoveredCountries.add(i);});
   } catch {}
+  delete save.freeDiscoverySourceVersion;
+  persist();
   function syncFreeDiscovery(){const el=document.getElementById('free-discovery');if(el)el.textContent='🧭 '+freeDiscoveredCountries.size+'/'+COUNTRIES.length;}
   syncFreeDiscovery();
   function applyFreeBiomeWorld(ci) {
