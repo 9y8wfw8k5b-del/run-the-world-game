@@ -2591,7 +2591,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   function buildCountry(idx, banner = true) {
     countryIdx = ((idx % COUNTRIES.length) + COUNTRIES.length) % COUNTRIES.length;
     const c = COUNTRIES[countryIdx];
-    if(!biomeRushActive)save.stats.countryVisits=(save.stats.countryVisits||0)+1;
+    if(!biomeRushActive&&mode==='playing')save.stats.countryVisits=(save.stats.countryVisits||0)+1;
     setAtmosphereWeather(c.theme);
     scene.background = new THREE.Color(c.sky);
     scene.fog.color.setHex(c.fog);
@@ -4980,6 +4980,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     buildCountry(startIdx,true);
     if (biomeRushActive) applyBiomeRushOverlay();
     mode='playing';
+    if(!biomeRushActive)save.stats.countryVisits=(save.stats.countryVisits||0)+1;
+    persist();
     syncFpButton();
     startPanicT=2.4;
     sfx.roar();
