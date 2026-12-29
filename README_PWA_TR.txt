@@ -1,12 +1,12 @@
-RUN THE WORLD — GOLD PWA PACKAGE v27.13
+RUN THE WORLD — GOLD PWA PACKAGE v27.14 FINAL
 
 PAKET İÇERİĞİ
-- index.html: v27.13 GOLD oyun sürümü
+- index.html: v27.14 GOLD oyun sürümü
 - manifest.webmanifest: PWA adı, ekran modu ve 180/192/512 PNG ikonları
-- sw.js: v27.13 çevrimdışı önbellek sürümü
+- sw.js: v27.14 çevrimdışı önbellek sürümü
 - gorilla-icon.svg / gorilla-icon-180.png / gorilla-icon-192.png / gorilla-icon-512.png: uygulama ikonları
 
-v27.13 GOLD — YENİLİKLER
+v27.14 GOLD — YENİLİKLER
 - iPhone için doğrudan apple-touch-icon bağlantısı eklendi; Safari ana ekran ikonu goril PNG dosyasını kullanır.
 - 25 ülkeli sıra, Kanada, Arjantin, Güney Afrika ve Endonezya ile 30 ülkeye genişletildi. İtalya son ülke ve final aşamasıdır.
 - Eski kayıtlar ve Free Mode keşif listesi yeni 30 ülke sırasına taşınır; daha önce açılan ülkeler korunur.
@@ -25,17 +25,26 @@ v27.13 GOLD — YENİLİKLER
 - Türkiye menüde her zaman “TÜRKİYE” olarak gösterilir.
 - World Tour, İtalya Finali'nde 650 metre hayatta kalındıktan sonra açılır.
 
-v27.13 PATCH 1 — DÜZELTMELER
+v27.14 PATCH 1 — DÜZELTMELER
 - Ana oyun JavaScript bloğundaki eksik kapatma parantezi düzeltildi. Bu sözdizimi hatası ana oyun kodunun tamamının yüklenmesini engelleyip oyunu yükleme ekranında bırakıyordu.
 - Açılış ekranı için bağımsız güvenlik zaman aşımı korundu.
-- PWA manifest ve önbellek sürümü v27.13 ile eşitlendi.
+- PWA manifest ve önbellek sürümü v27.14 ile eşitlendi.
+
+v27.14 FINAL — SON DÜZELTMELER
+- iPhone ana ekran ikonu için apple-touch-icon ve precomposed bağlantıları sürüm parametresiyle yenilendi; PWA manifest kimliği ve ikon yolları eşitlendi.
+- Free Mode Blade Pit bariyerleri detaylı ahşap/çelik modellerle yenilendi; slash vuruş mesafesi artırıldı ve Free Mode'da çalışır hale getirildi.
+- Takla sonrası iniş dönüş açısı normalize edilerek karakterin geri sarar gibi görünmesi azaltıldı.
+- Biome Rush çevre grubu koşu hızında kaydırılıyor; lav/kristal/neon zeminleri, lav çatlakları ve çevre objelerinin zemin yükseklikleri düzeltildi.
+- Touch Controls düzenleyicide ayarlar penceresinin katman/pointer-event çakışması giderildi.
+- Görev ve haftalık başarı hedefleri zorlaştırıldı; ABD ve Güney Kore Free Mode dekorları ile Gear modelleri detaylandırıldı.
+- Info ekranı yalnızca sürüm adını gösterir; bildirimler ekranın alt tarafına taşındı.
 
 KURULUM
 1. ZIP dosyasını açıp tüm dosyaları aynı web klasörüne yükleyin.
 2. Siteyi HTTPS üzerinden açın.
-3. iPhone: Eski RUN THE WORLD ana ekran simgesini kaldırın. Safari'de siteyi yeniden açın, sayfayı yenileyin; ardından Paylaş > Ana Ekrana Ekle.
+3. iPhone: Eski RUN THE WORLD ana ekran simgesini kaldırın. Safari'de siteyi yeniden açın, sayfayı yenileyin; ardından Paylaş > Ana Ekrana Ekle. Simge eski görünürse Safari sekmesini kapatıp siteyi yeniden açın ve ana ekrana tekrar ekleyin.
 4. Android/Chrome: Menü > Uygulamayı yükle / Ana ekrana ekle.
-5. Güncelleme sonrasında Service Worker yeni v27.13 önbelleğini kullanır.
+5. Güncelleme sonrasında Service Worker yeni v27.14 önbelleğini kullanır.
 
 ÖNEMLİ
 - Service Worker HTTPS veya localhost gerektirir.
