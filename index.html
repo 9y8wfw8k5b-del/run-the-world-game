@@ -6921,7 +6921,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     elapsed+=dt;countryTimer+=dt;
     if(invulnT>0)invulnT=Math.max(0,invulnT-dt);
     if(mistakes>0&&stumble<=0&&dist>0&&Math.floor(dist)%450===0){mistakes=Math.max(0,mistakes-1);}
-    if(countryTimer>=26&&(routeMode==='auto'||routeMode==='fever'||routeMode==='biome_rush')&&!turnJunction.active&&!capture&&(biomeRushActive||!(COUNTRIES[countryIdx]&&COUNTRIES[countryIdx].id==='italy'&&!save.worldTourUnlocked&&!italyFinalCleared)){
+    if(countryTimer>=26&&(routeMode==='auto'||routeMode==='fever'||routeMode==='biome_rush')&&!turnJunction.active&&!capture&&(biomeRushActive||!(COUNTRIES[countryIdx]&&COUNTRIES[countryIdx].id==='italy'&&!save.worldTourUnlocked&&!italyFinalCleared))){
       countryTimer=0;
       const nextIdx=biomeRushActive?Math.floor(Math.random()*COUNTRIES.length):(countryIdx+1)%COUNTRIES.length;
       const nc=COUNTRIES[nextIdx];
