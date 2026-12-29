@@ -1191,7 +1191,7 @@ window.addEventListener('error', function(e) {
 
   const SAVE_KEY = 'rtw_v26_65_save';
   const SAVE_BACKUP_KEY = SAVE_KEY + '_backup';
-  const COUNTRY_ORDER_VERSION = 5;
+  const COUNTRY_ORDER_VERSION = 6;
   const DEF = {
     lang:'en', lastCountryIdx:0, coins:0, highScore:0, xp:0, level:1, graphicsQuality:'medium',
     ownedChars:['kai'], selectedChar:'kai', altSkins:{},
@@ -1226,21 +1226,23 @@ window.addEventListener('error', function(e) {
         if (!Number.isInteger(idx)) return -1;
         if (sourceCountryVersion < 3) {
           const legacyMap = {19:28,20:19,21:20,22:21,23:22,24:23};
-          return Object.prototype.hasOwnProperty.call(legacyMap,idx) ? legacyMap[idx] : idx;
+          const mapped=Object.prototype.hasOwnProperty.call(legacyMap,idx) ? legacyMap[idx] : idx;
+          return mapped===28?29:mapped;
         }
-        if (sourceCountryVersion < 4 && idx === 24) return 28;
+        if (sourceCountryVersion < 4 && idx === 24) return 29;
+        if (idx === 28) return 29;
         return idx;
       };
-      data.unlockedCountries = [...new Set(data.unlockedCountries.map(remap).filter(v => v >= 0 && v < 29))];
+      data.unlockedCountries = [...new Set(data.unlockedCountries.map(remap).filter(v => v >= 0 && v < 30))];
       const migratedLastCountry=remap(data.lastCountryIdx);
-      data.lastCountryIdx=migratedLastCountry>=0&&migratedLastCountry<29?migratedLastCountry:0;
+      data.lastCountryIdx=migratedLastCountry>=0&&migratedLastCountry<30?migratedLastCountry:0;
       if (!data.unlockedCountries.includes(0)) data.unlockedCountries.unshift(0);
       if (Array.isArray(data.stats.countries)) data.stats.countries = [...new Set(data.stats.countries.map(remap).filter(v => v >= 0 && v < 29))];
       if (sourceCountryVersion < 5) {
         data.italyFinalCleared = Boolean(d.italyFinalCleared);
         data.worldTourUnlocked = data.italyFinalCleared;
       }
-      if (data.worldTourUnlocked && data.italyFinalCleared) data.unlockedCountries = Array.from({length:29}, (_, i) => i);
+      if (data.worldTourUnlocked && data.italyFinalCleared) data.unlockedCountries = Array.from({length:30}, (_, i) => i);
       data.countryOrderVersion = COUNTRY_ORDER_VERSION;
     }
     data.countryOrderVersion = COUNTRY_ORDER_VERSION;
@@ -5883,16 +5885,18 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   const freeDiscoveredCountries = new Set();
   try {
     let savedDiscoveries=JSON.parse(localStorage.getItem('rtw_free_discoveries_v1')||'[]');
-    if(localStorage.getItem('rtw_free_discovery_order_v27_11')!=='1'){
+    if(localStorage.getItem('rtw_free_discovery_order_v27_12')!=='1'){
       const sourceVersion=Number(save.freeDiscoverySourceVersion)||0;
       if(sourceVersion<3){
         const legacyMap={19:28,20:19,21:20,22:21,23:22,24:23};
-        savedDiscoveries=savedDiscoveries.map(value=>{const idx=Number(value);return Object.prototype.hasOwnProperty.call(legacyMap,idx)?legacyMap[idx]:idx;});
+        savedDiscoveries=savedDiscoveries.map(value=>{const idx=Number(value),mapped=Object.prototype.hasOwnProperty.call(legacyMap,idx)?legacyMap[idx]:idx;return mapped===28?29:mapped;});
       } else if(sourceVersion<4) {
-        savedDiscoveries=savedDiscoveries.map(value=>Number(value)===24?28:Number(value));
+        savedDiscoveries=savedDiscoveries.map(value=>{const idx=Number(value);return idx===24||idx===28?29:idx;});
+      } else if(sourceVersion<6) {
+        savedDiscoveries=savedDiscoveries.map(value=>Number(value)===28?29:Number(value));
       }
       localStorage.setItem('rtw_free_discoveries_v1',JSON.stringify(savedDiscoveries));
-      localStorage.setItem('rtw_free_discovery_order_v27_11','1');
+      localStorage.setItem('rtw_free_discovery_order_v27_12','1');
     }
     savedDiscoveries.forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<COUNTRIES.length)freeDiscoveredCountries.add(i);});
   } catch {}
