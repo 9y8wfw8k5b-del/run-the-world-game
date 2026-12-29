@@ -1,17 +1,17 @@
-RUN THE WORLD — GOLD PWA PACKAGE v27.11
+RUN THE WORLD — GOLD PWA PACKAGE v27.13
 
 PAKET İÇERİĞİ
-- index.html: v27.11 GOLD oyun sürümü
+- index.html: v27.13 GOLD oyun sürümü
 - manifest.webmanifest: PWA adı, ekran modu ve 180/192/512 PNG ikonları
-- sw.js: v27.11 çevrimdışı önbellek sürümü
+- sw.js: v27.13 çevrimdışı önbellek sürümü
 - gorilla-icon.svg / gorilla-icon-180.png / gorilla-icon-192.png / gorilla-icon-512.png: uygulama ikonları
 
-v27.11 GOLD — YENİLİKLER
+v27.13 GOLD — YENİLİKLER
 - iPhone için doğrudan apple-touch-icon bağlantısı eklendi; Safari ana ekran ikonu goril PNG dosyasını kullanır.
-- 25 ülkeli sıra, Kanada, Arjantin, Güney Afrika ve Endonezya ile 29 ülkeye genişletildi. İtalya son ülke ve final aşamasıdır.
-- Eski kayıtlar ve Free Mode keşif listesi yeni 29 ülke sırasına taşınır; daha önce açılan ülkeler korunur.
+- 25 ülkeli sıra, Kanada, Arjantin, Güney Afrika ve Endonezya ile 30 ülkeye genişletildi. İtalya son ülke ve final aşamasıdır.
+- Eski kayıtlar ve Free Mode keşif listesi yeni 30 ülke sırasına taşınır; daha önce açılan ülkeler korunur.
 - Kanada, Arjantin, Güney Afrika ve Endonezya için kendilerine özgü atmosfer/landmark öğeleri eklendi.
-- Free Mode'da 29 ülke portalı, sürülebilir spor otomobil ve yol, ayrıca kırılabilir antrenman bariyerleri bulunan Blade Pit eklendi.
+- Free Mode'da 30 ülke portalı, sürülebilir spor otomobil ve yol, ayrıca kırılabilir antrenman bariyerleri bulunan Blade Pit eklendi.
 - Free Mode Fransa görünümü tek Eyfel Kulesi ve farklı Paris apartman cepheleri kullanır.
 - Biome Rush; uzay, lav, kristal, su altı ve neon biyomları arasında rastgele geçişler sunar.
 - Deniz karakterine dalga halkaları, Nova karakterine hareketli ateş aurası eklendi.
@@ -25,12 +25,17 @@ v27.11 GOLD — YENİLİKLER
 - Türkiye menüde her zaman “TÜRKİYE” olarak gösterilir.
 - World Tour, İtalya Finali'nde 650 metre hayatta kalındıktan sonra açılır.
 
+v27.13 PATCH 1 — DÜZELTMELER
+- Ana oyun JavaScript bloğundaki eksik kapatma parantezi düzeltildi. Bu sözdizimi hatası ana oyun kodunun tamamının yüklenmesini engelleyip oyunu yükleme ekranında bırakıyordu.
+- Açılış ekranı için bağımsız güvenlik zaman aşımı korundu.
+- PWA manifest ve önbellek sürümü v27.13 ile eşitlendi.
+
 KURULUM
 1. ZIP dosyasını açıp tüm dosyaları aynı web klasörüne yükleyin.
 2. Siteyi HTTPS üzerinden açın.
 3. iPhone: Eski RUN THE WORLD ana ekran simgesini kaldırın. Safari'de siteyi yeniden açın, sayfayı yenileyin; ardından Paylaş > Ana Ekrana Ekle.
 4. Android/Chrome: Menü > Uygulamayı yükle / Ana ekrana ekle.
-5. Güncelleme sonrasında Service Worker yeni v27.11 önbelleğini kullanır.
+5. Güncelleme sonrasında Service Worker yeni v27.13 önbelleğini kullanır.
 
 ÖNEMLİ
 - Service Worker HTTPS veya localhost gerektirir.
