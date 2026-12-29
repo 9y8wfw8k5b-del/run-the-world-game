@@ -1,7 +1,7 @@
 {
-  "name": "RUN THE WORLD — GOLD v27.11",
+  "name": "RUN THE WORLD — GOLD v27.13",
   "short_name": "RUN THE WORLD",
-  "description": "RUN THE WORLD Gold v27.11: 29 destinations, new Biome Rush worlds, Free Mode driving and blade pit, rotating challenges and improved character effects.",
+  "description": "RUN THE WORLD Gold v27.13: 30 destinations, expanded Free Mode driving area, updated world routes and startup stability fix.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
