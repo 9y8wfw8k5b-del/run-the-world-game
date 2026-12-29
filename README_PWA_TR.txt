@@ -3,6 +3,7 @@ RUN THE WORLD — GOLD PWA PACKAGE v27.14 FINAL
 PAKET İÇERİĞİ
 - index.html: v27.14 GOLD oyun sürümü
 - manifest.webmanifest: PWA adı, ekran modu ve 180/192/512 PNG ikonları
+- gorilla-icon-home-v2714.png: iPhone ana ekranı için yenilenmiş 180×180 ikon dosyası
 - sw.js: v27.14 çevrimdışı önbellek sürümü
 - gorilla-icon.svg / gorilla-icon-180.png / gorilla-icon-192.png / gorilla-icon-512.png: uygulama ikonları
 
