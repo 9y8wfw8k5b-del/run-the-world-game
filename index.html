@@ -1268,7 +1268,7 @@ window.addEventListener('error', function(e) {
     document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (dict[k]) el.textContent = dict[k]; });
     document.getElementById('btn-lang').textContent = save.lang.toUpperCase();
     const routeCodes=['BR','TR','VN','PH','ES','FR','US','JP','EG','IS','KR','KE','RU','GR','MX','PE','IN','NO','MA','AU','TH','GB','AE','CH','CA','AR','ZA','ID','IT'];
-    document.querySelectorAll('#rtw-country-grid .route-country-btn').forEach(el=>{const i=Number(el.dataset.route);const name=el.querySelector('.route-country-name');if(name)name.textContent=routeCodes[i]||'--';el.setAttribute('aria-label',((COUNTRIES[i]&&COUNTRIES[i].name&&COUNTRIES[i].name.en)||routeCodes[i]||'Country'));});
+    document.querySelectorAll('#rtw-country-grid .route-country-btn').forEach(el=>{const i=Number(el.dataset.route);const name=el.querySelector('.route-country-name');const label=i===1?'TÜRKİYE':(routeCodes[i]||'--');if(name)name.textContent=label;el.setAttribute('aria-label',i===1?'TÜRKİYE':((COUNTRIES[i]&&COUNTRIES[i].name&&COUNTRIES[i].name.en)||routeCodes[i]||'Country'));});
     if (typeof COUNTRIES !== 'undefined' && COUNTRIES[countryIdx]) {
       const c = COUNTRIES[countryIdx];
       const lbl = rtwCountryName(c, countryIdx);
