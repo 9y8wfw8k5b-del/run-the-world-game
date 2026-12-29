@@ -1428,8 +1428,9 @@ window.addEventListener('error', function(e) {
     const daySerial=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
     const monday=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));
     const weekKey=rtwLocalDayKey(monday);
+    const difficultyUpgrade=save.challengeDifficultyVersion!==2;
     const snapshot=()=>({dist:rtwChallengeRawValue('dist'),coins:rtwChallengeRawValue('coins'),powerups:rtwChallengeRawValue('powerups'),countryVisits:rtwChallengeRawValue('countryVisits'),countries:rtwChallengeRawValue('countries'),dodges:rtwChallengeRawValue('dodges'),jumps:rtwChallengeRawValue('jumps'),slides:rtwChallengeRawValue('slides')});
-    if(save.missionDayKey!==today){
+    if(save.missionDayKey!==today||difficultyUpgrade){
       const sets=[
         [[3600,130],[650,155],[12,165],[8,190]],
         [[4600,155],[850,180],[15,190],[10,220]],
@@ -1449,7 +1450,7 @@ window.addEventListener('error', function(e) {
       MISSIONS.splice(0,MISSIONS.length,...order.map(i=>({...defs[i],target:sets[i][0],reward:sets[i][1]})));
       save.missionDayKey=today;save.missionBase=snapshot();save.missionsDone=[];
     }
-    if(save.achievementWeekKey!==weekKey){
+    if(save.achievementWeekKey!==weekKey||difficultyUpgrade){
       const week=Math.floor(daySerial/7)%4;
       const targets=[[8500,2900,85,155,155,32],[10500,3600,110,190,190,42],[12500,4500,135,230,230,52],[14500,5500,165,270,270,64]][week];
       const rewards=[320,380,300,300,300,520];
@@ -1466,6 +1467,7 @@ window.addEventListener('error', function(e) {
     }
     if(!save.missionBase)save.missionBase=snapshot();
     if(!save.achievementBase)save.achievementBase=snapshot();
+    save.challengeDifficultyVersion=2;
   }
   function rtwChallengeProgress(field,scope) {
     const base=(scope==='achievement'?save.achievementBase:save.missionBase)||{};
