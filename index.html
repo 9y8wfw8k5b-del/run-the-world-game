@@ -1100,6 +1100,7 @@ window.addEventListener('error', function(e) {
     <div id="info-overview" style="font-size:13px;font-weight:750;line-height:1.6;color:#e2e8f0">RUN THE WORLD is a 3D endless runner. Dodge trains and barriers, jump, slide, collect coins and escape Kong.</div>
     <div style="height:1px;background:rgba(255,255,255,.16)"></div>
     <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.65;color:#cbd5e1">World Tour, Free Mode, Biome Rush, Fever, Mirror and Zigzag modes.</div>
+    <div id="info-extra" style="font-size:11px;font-weight:650;line-height:1.65;color:#94a3b8;padding:10px;border-radius:12px;background:rgba(15,23,42,.65)">Game tips and mode guide.</div>
     <div style="font-size:11px;color:#ffd426;font-weight:900;text-align:center">Made by Metho • GOLD EDITION</div>
   </div>
 </div>
@@ -1283,7 +1284,7 @@ window.addEventListener('error', function(e) {
     const dict = I18N[save.lang] || I18N.en;
     document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (dict[k]) el.textContent = dict[k]; });
     document.getElementById('btn-lang').textContent = save.lang.toUpperCase();
-    const routeCodes=['BR','TR','VN','PH','ES','FR','US','JP','EG','IS','KR','KE','RU','GR','MX','PE','IN','NO','MA','AU','TH','GB','AE','CH','CA','AR','ZA','ID','IT'];
+    const routeCodes=['BR','TR','VN','PH','ES','FR','US','JP','EG','IS','KR','KE','RU','GR','MX','PE','IN','NO','MA','AU','TH','GB','AE','CH','CA','AR','ZA','ID','DE','IT'];
     document.querySelectorAll('#rtw-country-grid .route-country-btn').forEach(el=>{const i=Number(el.dataset.route);const name=el.querySelector('.route-country-name');const label=routeCodes[i]||'--';if(name)name.textContent=label;el.setAttribute('aria-label',(COUNTRIES[i]&&COUNTRIES[i].name&&COUNTRIES[i].name.en)||routeCodes[i]||'Country');});
     if (typeof COUNTRIES !== 'undefined' && COUNTRIES[countryIdx]) {
       const c = COUNTRIES[countryIdx];
@@ -1328,6 +1329,7 @@ window.addEventListener('error', function(e) {
     { id:'argentina', flag:'🇦🇷', theme:'argentina', name:{en:'Argentina',tr:'Arjantin'}, sky:0x3e8ab7, fog:0xf0d6a2, deck:0x49505a, body:0x7baec9, stripe:0xf8fafc, arch:0x25658a, glow:0xffdf86, win:'#fff1ca', notes:[246,293,349,440], tempo:280 },
     { id:'south_africa', flag:'🇿🇦', theme:'south_africa', name:{en:'South Africa',tr:'Güney Afrika'}, sky:0x236d83, fog:0xf2bd79, deck:0x344c43, body:0xd97706, stripe:0x16a34a, arch:0x166534, glow:0xffd166, win:'#fef3c7', notes:[196,246,293,369], tempo:275 },
     { id:'indonesia', flag:'🇮🇩', theme:'indonesia', name:{en:'Indonesia',tr:'Endonezya'}, sky:0x176b76, fog:0x82c5ae, deck:0x3d3a30, body:0x9f3a26, stripe:0xffd166, arch:0x854d0e, glow:0xffd166, win:'#ffedbe', notes:[220,277,330,415], tempo:300 },
+    { id:'germany', flag:'🇩🇪', theme:'germany', name:{en:'Germany',tr:'Almanya'}, sky:0x26364a, fog:0x9aa9b8, deck:0x30343a, body:0xd5a62b, stripe:0xef4444, arch:0x1f2937, glow:0xfacc15, win:'#fef3c7', notes:[220,261,311,349], tempo:272 },
     { id:'italy',       flag:'🇮🇹', theme:'italy',      name:{en:'Italy — FINAL', tr:'İtalya — FİNAL'}, sky:0x450a0a, fog:0xfb923c, deck:0x292524, body:0x991b1b, stripe:0xffd426, arch:0x7f1d1d, glow:0xffd426, win:'#fef08a', notes:[220,233,293,329], tempo:210 }
   ];
 
@@ -2972,6 +2974,12 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       for(let i=0;i<20;i++){const side=i%2===0?-1:1;const tree=makeAcaciaTree(.9+(i%3)*.24);tree.position.set(side*(18+(i%4)*8),-15.2,-i*15-12);envGroup.add(tree);biomeProps.push({mesh:tree,sp:.52,wrapZ:300});}
       const flowerMat=new THREE.MeshStandardMaterial({color:0xe879a9,emissive:0x6d2146,emissiveIntensity:.15});
       for(let i=0;i<8;i++){const flower=new THREE.Group();for(let j=0;j<7;j++){const petal=new THREE.Mesh(new THREE.SphereGeometry(.24,8,6),flowerMat);petal.scale.set(.55,1.7,.42);petal.position.set(Math.cos(j/7*Math.PI*2)*.5,1.4,Math.sin(j/7*Math.PI*2)*.5);petal.rotation.z=Math.cos(j/7*Math.PI*2)*.35;flower.add(petal);}flower.position.set((i%2?-1:1)*(15+(i%4)*6),-15.7,-i*28-26);envGroup.add(flower);biomeProps.push({mesh:flower,sp:.5,wrapZ:300});}
+    } else if (c.theme === 'germany') {
+      const gate=new THREE.Group(),stone=new THREE.MeshStandardMaterial({color:0xc8b995,roughness:.88}),dark=new THREE.MeshStandardMaterial({color:0x5b6470,metalness:.35,roughness:.6});
+      const beam=new THREE.Mesh(new THREE.BoxGeometry(30,3,5),stone);beam.position.y=18;gate.add(beam);
+      for(let k=0;k<6;k++){const col=new THREE.Mesh(new THREE.BoxGeometry(2.1,15,2.1),stone);col.position.set(-12+k*4.8,8,0);gate.add(col);}
+      const top=new THREE.Mesh(new THREE.BoxGeometry(18,1.1,3),dark);top.position.y=20;gate.add(top);gate.position.set(0,-15.5,-205);envGroup.add(gate);
+      const tower=new THREE.Mesh(new THREE.CylinderGeometry(3,4,34,12),dark);tower.position.set(30,1,-310);envGroup.add(tower);const dome=new THREE.Mesh(new THREE.SphereGeometry(3.2,12,8),stone);dome.position.set(30,18,-310);envGroup.add(dome);
     } else if (c.theme === 'indonesia') {
       // Volcanic island, stepped temple towers, rice terraces and tropical palms.
       const volcano=new THREE.Group(),lavaRock=new THREE.MeshStandardMaterial({color:0x35413b,roughness:.98}),lava=new THREE.MeshStandardMaterial({color:0xf97316,emissive:0xea580c,emissiveIntensity:.72});
@@ -4859,9 +4867,10 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     if(type==='crystal')pwr.double=Math.max(pwr.double,6);
     if(type==='underwater')pwr.magnet=Math.max(pwr.magnet,7);
     if(type==='neon')pwr.turbo=Math.max(pwr.turbo,4);
-    const label=type==='space'?'🌌 SPACE':type==='lava'?'🌋 LAVA':type==='crystal'?'💎 CRYSTAL':type==='underwater'?'🌊 UNDERWATER':'⚡ NEON VOID';
-    floatText(label+' BIOME','#a5b4fc');
-    const hc=document.getElementById('hud-country');if(hc)hc.textContent='BIOME RUSH';
+    const label=type==='space'?'🌌 SPACE':type==='lava'?'🌋 LAVA':type==='crystal'?'💎 CRYSTAL CAVES':type==='underwater'?'🌊 UNDERWATER':'⚡ NEON CITY';
+    window._rtwBiomeShiftCount=(window._rtwBiomeShiftCount||0)+1;
+    if(window._rtwBiomeShiftCount<=3)floatText(label,'#a5b4fc');
+    const hc=document.getElementById('hud-country');if(hc)hc.textContent=window._rtwBiomeShiftCount<=3?label.replace(/^\\S+ /,''):' ';
     const hf=document.getElementById('hud-flag');if(hf)hf.textContent='🌀';
   }
 
@@ -5731,7 +5740,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   const freePads = [];
   const freeBarriers = [];
   let freeCar = null, freeDriving = false, freePitActive = false;
-  let freeWaveT = 0, freeRoarT = 0, freeYaw = 0;
+  let freeWaveT = 0, freeRoarT = 0, freeYaw = 0, freeCarVelocity = 0;
   const freeInput = { up:false, down:false, left:false, right:false };
   let freePos = { x:0, z:12 };
   let lastMilestone = 0;
@@ -5741,7 +5750,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     freePortals.length = 0;
     freePads.length = 0;
     freeBarriers.length = 0;
-    freeDriving = false; freePitActive = false; freeCar = null;
+    freeDriving = false; freePitActive = false; freeCar = null; freeCarVelocity = 0;
 
     // Plaza floor
     const plaza = new THREE.Mesh(
@@ -6115,7 +6124,13 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         const obelisk=new THREE.Group(),stone=new THREE.MeshStandardMaterial({color:0xe9e0ce});const shaft=new THREE.Mesh(new THREE.BoxGeometry(4,18,4),stone);shaft.position.y=9;obelisk.add(shaft);const tip=new THREE.Mesh(new THREE.ConeGeometry(2.8,4.5,4),stone);tip.position.y=20.2;obelisk.add(tip);for(let side of [-1,1]){const block=new THREE.Mesh(new THREE.BoxGeometry(8,10,7),new THREE.MeshStandardMaterial({color:side>0?0xd7ad80:0x9c786b}));block.position.set(side*8,5,5);obelisk.add(block);}prop=obelisk;
       } else if (c.theme === 'south_africa') {
         const cape=new THREE.Group(),rock=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshStandardMaterial({color:0x58685e}));rock.scale.set(13,8,8);rock.position.y=6;cape.add(rock);for(let side of [-1,1]){const tree=makeAcaciaTree(.55);tree.position.set(side*11,0,4);cape.add(tree);}prop=cape;
-      } else if (c.theme === 'indonesia') {
+      } else if (c.theme === 'germany') {
+      const gate=new THREE.Group(),stone=new THREE.MeshStandardMaterial({color:0xc8b995,roughness:.88}),roof=new THREE.MeshStandardMaterial({color:0x56616d,metalness:.3,roughness:.62});
+      const lintel=new THREE.Mesh(new THREE.BoxGeometry(15,2.2,3),stone);lintel.position.y=12;gate.add(lintel);
+      for(let k=0;k<5;k++){const col=new THREE.Mesh(new THREE.BoxGeometry(1.5,10,1.8),stone);col.position.set(-6+k*3,5,0);gate.add(col);}
+      const crown=new THREE.Mesh(new THREE.BoxGeometry(10,1,2),roof);crown.position.y=13.6;gate.add(crown);gate.position.set(-26,0,-24);freeBiomeGroup.add(gate);
+      const tower=new THREE.Mesh(new THREE.CylinderGeometry(2,2.7,18,12),roof);tower.position.set(27,9,-34);freeBiomeGroup.add(tower);
+    } else if (c.theme === 'indonesia') {
         const temple=new THREE.Group(),stone=new THREE.MeshStandardMaterial({color:0x75604a}),gold=new THREE.MeshStandardMaterial({color:0xd6a64f});for(let q=0;q<3;q++){const base=new THREE.Mesh(new THREE.BoxGeometry(11-q*2.5,2.4,9-q*2),stone);base.position.y=q*3+1;temple.add(base);const roof=new THREE.Mesh(new THREE.ConeGeometry(7-q*1.3,3.4,4),gold);roof.rotation.y=Math.PI/4;roof.position.y=q*3+4;temple.add(roof);}prop=temple;
       } else if (c.theme === 'savanna') prop = makeAcaciaTree(1.5);
       else if (c.theme === 'coast') prop = makeBrazilMountainForest(1.55);
@@ -6212,7 +6227,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   const _fmDrive = document.getElementById('fm-drive');
   if(_fmDrive) _fmDrive.onclick=()=>{
     freeDriving=!freeDriving;freePitActive=false;
-    if(freeDriving){freePos={x:-28,z:18};freeYaw=0;firstPersonMode=false;_fmDrive.textContent='🚗 EXIT CAR';toast(save.lang==='tr'?'Araca bindin • W/S sürüş, A/D yön':'Driving • W/S accelerate, A/D steer');}
+    if(freeDriving){freePos={x:-28,z:18};freeYaw=0;freeCarVelocity=0;firstPersonMode=false;_fmDrive.textContent='🚗 EXIT CAR';toast(save.lang==='tr'?'Araca bindin • W/S sürüş, A/D yön':'Driving • W/S accelerate, A/D steer');}
     else{firstPersonMode=true;_fmDrive.textContent='🚗 DRIVE';toast(save.lang==='tr'?'Araçtan indin':'Exited vehicle');}
     syncFpButton();
   };
@@ -6424,14 +6439,16 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     
     if (mode === 'freemode') {
       if (!freeDriving) firstPersonMode = true;
-      const spd = freeDriving ? 24 : 13.5;
-      const turnSpd = freeDriving ? 1.75 : 2.4;
+      if(freeDriving){const accel=freeInput.up?30:(freeInput.down?-38:0);freeCarVelocity+=accel*dt;freeCarVelocity*=Math.pow((freeInput.up||freeInput.down)?0.995:0.91,dt*60);freeCarVelocity=Math.max(-12,Math.min(34,freeCarVelocity));}else freeCarVelocity=0;
+      const spd = freeDriving ? freeCarVelocity : 13.5;
+      const turnSpd = freeDriving ? (0.55+Math.min(1.25,Math.abs(freeCarVelocity)/22))*Math.min(1,Math.abs(freeCarVelocity)/3) : 2.4;
       if (freeInput.left) freeYaw += turnSpd * dt;
       if (freeInput.right) freeYaw -= turnSpd * dt;
       let moveFwd = 0;
       if (freeInput.up) moveFwd += 1;
       if (freeInput.down) moveFwd -= 1;
       const moving = (moveFwd !== 0 || freeInput.left || freeInput.right);
+      if (freeDriving && moveFwd===0 && Math.abs(freeCarVelocity)>.08) moveFwd=1;
       if (moveFwd !== 0) {
         const nextX = freePos.x - Math.sin(freeYaw) * moveFwd * spd * dt;
         const nextZ = freePos.z - Math.cos(freeYaw) * moveFwd * spd * dt;
@@ -6879,7 +6896,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     elapsed+=dt;countryTimer+=dt;
     if(invulnT>0)invulnT=Math.max(0,invulnT-dt);
     if(mistakes>0&&stumble<=0&&dist>0&&Math.floor(dist)%450===0){mistakes=Math.max(0,mistakes-1);}
-    if(countryTimer>=26&&(routeMode==='auto'||routeMode==='fever'||routeMode==='biome_rush')&&!turnJunction.active&&!capture&&!(COUNTRIES[countryIdx]&&COUNTRIES[countryIdx].id==='italy'&&!save.worldTourUnlocked&&!italyFinalCleared)){
+    if(countryTimer>=26&&(routeMode==='auto'||routeMode==='fever'||routeMode==='biome_rush')&&!turnJunction.active&&!capture&&(biomeRushActive||!(COUNTRIES[countryIdx]&&COUNTRIES[countryIdx].id==='italy'&&!save.worldTourUnlocked&&!italyFinalCleared)){
       countryTimer=0;
       const nextIdx=biomeRushActive?Math.floor(Math.random()*COUNTRIES.length):(countryIdx+1)%COUNTRIES.length;
       const nc=COUNTRIES[nextIdx];
@@ -8168,6 +8185,7 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
     const infoRow=RTW_INFO_ROWS[save.lang]||RTW_INFO_ROWS.en;
     const infoOverview=document.getElementById('info-overview');if(infoOverview)infoOverview.textContent=infoRow[0];
     const infoModes=document.getElementById('info-modes');if(infoModes)infoModes.textContent=infoRow[1];
+    const infoExtra=document.getElementById('info-extra');if(infoExtra){infoExtra.textContent=save.lang==='tr'?'İPUCU: Bariyerlerin altından kay, trenlerin üzerinden atla. Board çarpışmada kırılabilir. Free Mode’da ülkeleri keşfet, Blade Pit’te bariyerleri parçala. Biome Rush uzay, lav, kristal, su altı ve neon dünyaları arasında sürekli değişir.':'TIP: Slide under barriers and jump over trains. Boards can break on impact. Explore countries in Free Mode and smash targets in Blade Pit. Biome Rush keeps shifting through space, lava, crystal, underwater and neon worlds.';}
     const qualityRow=RTW_QUALITY_ROWS[save.lang]||RTW_QUALITY_ROWS.en;
     const qualityLabel=document.getElementById('rtw-quality-label');if(qualityLabel)qualityLabel.textContent=qualityRow[0];
     const qualitySel=document.getElementById('rtw-quality-select');if(qualitySel){const opts=qualitySel.options;for(let qi=0;qi<opts.length;qi++)opts[qi].textContent=qualityRow[qi+1];}
@@ -8997,7 +9015,7 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
 <script id="rtw-touch-layout-editor">
 (function(){
   'use strict';
-  var ids=['pad-left','pad-right','pad-jump','pad-slide','fp-inspect-btn','fp-slash-btn','fm-up','fm-down','fm-left','fm-right'];
+  var ids=['pad-left','pad-right','pad-jump','pad-slide','fp-inspect-btn','fp-slash-btn','fm-up','fm-down','fm-left','fm-right','fm-jump','fm-slash','fm-drive','fm-blade-pit'];
   var active=false, drag=null, savedKey='rtw_touch_positions_v1';
   function nodes(){return ids.map(function(id){return document.getElementById(id)}).filter(Boolean);}
   function restore(){
