@@ -808,7 +808,7 @@ window.addEventListener('error', function(e) {
     <div style="display:flex;flex-direction:column;gap:6px">
       <div class="hud-glass" style="padding:7px 14px;display:flex;align-items:center;gap:8px">
         <span class="display" style="font-size:15px;color:#ffd426">FREE MODE</span>
-        <span id="free-land-badge" style="font-size:11px;font-weight:900;color:#67e8f9">🌍 HUB</span><span id="free-discovery" class="hud-glass" style="font-size:10px;font-weight:900;color:#ffd426;padding:3px 7px">🧭 0/25</span>
+        <span id="free-land-badge" style="font-size:11px;font-weight:900;color:#67e8f9">🌍 HUB</span><span id="free-discovery" class="hud-glass" style="font-size:10px;font-weight:900;color:#ffd426;padding:3px 7px">🧭 0/29</span>
       </div>
       <div id="free-hint" class="hud-glass" style="padding:4px 10px;font-size:10.5px;font-weight:800;color:#e2e8f0">
         W/S: Walk • A/D or Drag: Look • Locked FP • Walk into portals!
@@ -837,6 +837,8 @@ window.addEventListener('error', function(e) {
       <div style="display:flex;gap:6px">
         <button id="fm-inspect" class="btn-comic" style="background:#0284c7;padding:8px 12px;font-size:11px">🔍 INSPECT</button>
         <button id="fm-slash" class="btn-comic" style="background:#9333ea;padding:8px 12px;font-size:11px">⚔️ SLASH</button>
+        <button id="fm-drive" class="btn-comic" style="background:#0f766e;padding:8px 10px;font-size:11px">🚗 DRIVE</button>
+        <button id="fm-blade-pit" class="btn-comic" style="background:#b45309;padding:8px 10px;font-size:11px">🧱 BLADE PIT</button>
       </div>
     </div>
   </div>
@@ -5571,6 +5573,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   scene.add(freeGroup);
   const freePortals = [];
   const freePads = [];
+  const freeBarriers = [];
+  let freeCar = null, freeDriving = false, freePitActive = false;
   let freeWaveT = 0, freeRoarT = 0, freeYaw = 0;
   const freeInput = { up:false, down:false, left:false, right:false };
   let freePos = { x:0, z:12 };
@@ -5580,10 +5584,12 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     while (freeGroup.children.length) freeGroup.remove(freeGroup.children.pop());
     freePortals.length = 0;
     freePads.length = 0;
+    freeBarriers.length = 0;
+    freeDriving = false; freePitActive = false; freeCar = null;
 
     // Plaza floor
     const plaza = new THREE.Mesh(
-      new THREE.CylinderGeometry(36, 38, 1.2, 48),
+      new THREE.CylinderGeometry(82, 84, 1.2, 64),
       new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.55, metalness: 0.35 })
     );
     plaza.position.y = -0.6;
@@ -5635,17 +5641,16 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     freeGroup.add(cageGroup);
 
     // Interactive Country Portals in a wide ring outside the Kong cage (no portals near/inside cage)
-    const portalIndices = [1, 2, 3, 4, 5, 7, 8, 20, 24]; // 9 spacious landmark gateways; avoids a crowded portal wall
+    const portalIndices = COUNTRIES.map((_, idx) => idx); // Every destination has a portal.
     portalIndices.forEach((ci, idx) => {
       const c = COUNTRIES[ci];
-      const ang = Math.PI * 0.08 + (idx / (portalIndices.length - 1)) * Math.PI * 0.84;
-      const px = Math.cos(ang) * 27;
-      const pz = -Math.sin(ang) * 18 + 24;
-      // Keep well clear of Kong cage at (0, -14)
-      if (Math.abs(px) < 9.5 && pz < -3) return;
+      const ang = (idx / portalIndices.length) * Math.PI * 2 - Math.PI / 2;
+      const px = Math.cos(ang) * 59;
+      const pz = Math.sin(ang) * 59;
+      // Portals are positioned beyond the central Kong exhibit.
       const pg = new THREE.Group();
       pg.position.set(px, 0, pz);
-      pg.lookAt(0, 0, 12);
+      pg.lookAt(0, 0, 0);
       const ring = new THREE.Mesh(
         new THREE.TorusGeometry(2.8, 0.28, 12, 32),
         new THREE.MeshBasicMaterial({ color: c.glow || 0x38bdf8 })
@@ -5673,6 +5678,28 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       freePortals.push({ group: pg, ring, badge, countryIdx: ci, x: px, z: pz, cool: 0 });
     });
 
+    // Driving lane with road markings and a low-poly sports coupe.
+    const roadMat=new THREE.MeshStandardMaterial({color:0x252d38,roughness:.96}),curbMat=new THREE.MeshStandardMaterial({color:0xcbd5e1,roughness:.88});
+    const road=new THREE.Mesh(new THREE.BoxGeometry(18,.18,94),roadMat);road.position.set(-28,.03,18);freeGroup.add(road);
+    [-9.25,9.25].forEach(x=>{const curb=new THREE.Mesh(new THREE.BoxGeometry(.42,.32,94),curbMat);curb.position.set(-28+x,.14,18);freeGroup.add(curb);});
+    for(let z=-25;z<66;z+=9){const dash=new THREE.Mesh(new THREE.BoxGeometry(.22,.035,4.2),new THREE.MeshBasicMaterial({color:0xf8fafc}));dash.position.set(-28,.14,z);freeGroup.add(dash);}
+    const car=new THREE.Group(),carBodyMat=new THREE.MeshStandardMaterial({color:0x0f766e,metalness:.65,roughness:.27}),glassMat=new THREE.MeshStandardMaterial({color:0x9ad8e8,metalness:.45,roughness:.15,transparent:true,opacity:.84}),tireMat=new THREE.MeshStandardMaterial({color:0x101820,roughness:.95}),rimMat=new THREE.MeshStandardMaterial({color:0xcbd5e1,metalness:.92,roughness:.2});
+    const chassis=new THREE.Mesh(new THREE.BoxGeometry(3.1,.82,6.3),carBodyMat);chassis.position.y=.94;car.add(chassis);
+    const hood=new THREE.Mesh(new THREE.BoxGeometry(2.9,.34,1.7),carBodyMat);hood.position.set(0,1.42,-2.05);car.add(hood);
+    const cabin=new THREE.Mesh(new THREE.BoxGeometry(2.35,.9,2.75),glassMat);cabin.position.set(0,1.95,.22);car.add(cabin);
+    const roof=new THREE.Mesh(new THREE.BoxGeometry(2.25,.18,1.55),carBodyMat);roof.position.set(0,2.43,.32);car.add(roof);
+    for(const x of [-1.55,1.55])for(const z of [-2.05,2.05]){const tire=new THREE.Mesh(new THREE.CylinderGeometry(.58,.58,.34,16),tireMat);tire.rotation.z=Math.PI/2;tire.position.set(x,.63,z);car.add(tire);const rim=new THREE.Mesh(new THREE.CylinderGeometry(.30,.30,.37,12),rimMat);rim.rotation.z=Math.PI/2;rim.position.set(x*1.01,.63,z);car.add(rim);}
+    [-1,1].forEach(x=>{const h=new THREE.Mesh(new THREE.BoxGeometry(.58,.18,.08),new THREE.MeshBasicMaterial({color:0xfff1b5}));h.position.set(x*.98,1.16,-3.18);car.add(h);const t=new THREE.Mesh(new THREE.BoxGeometry(.55,.18,.08),new THREE.MeshBasicMaterial({color:0xef4444}));t.position.set(x*.98,1.16,3.18);car.add(t);});
+    car.position.set(-28,0,18);car.visible=true;freeCar=car;freeGroup.add(car);
+
+    // Blade practice arena and breakable training obstacles.
+    const pitFloor=new THREE.Mesh(new THREE.BoxGeometry(28,.24,58),new THREE.MeshStandardMaterial({color:0x343941,roughness:.98}));pitFloor.position.set(28,-.04,10);freeGroup.add(pitFloor);
+    const pitFenceMat=new THREE.MeshStandardMaterial({color:0x64748b,metalness:.65,roughness:.45});
+    for(const x of [14,42]){const fence=new THREE.Mesh(new THREE.BoxGeometry(.28,3,60),pitFenceMat);fence.position.set(x,1.5,10);freeGroup.add(fence);}
+    for(const z of [-20,40]){const fence=new THREE.Mesh(new THREE.BoxGeometry(28,3,.28),pitFenceMat);fence.position.set(28,1.5,z);freeGroup.add(fence);}
+    const blockMats=[0x8b5e3c,0x64748b,0xb45309,0x7c3aed].map(color=>new THREE.MeshStandardMaterial({color,roughness:.92}));
+    for(let i=0;i<8;i++){const target=new THREE.Group(),w=1.8+(i%3)*.4,h=1.45+(i%2)*.55;const block=new THREE.Mesh(new THREE.BoxGeometry(w,h,1.25),blockMats[i%blockMats.length]);block.position.y=h/2;target.add(block);const stripe=new THREE.Mesh(new THREE.BoxGeometry(w+.04,.16,1.29),new THREE.MeshBasicMaterial({color:i%2?0xffd426:0x38bdf8}));stripe.position.y=h*.65;target.add(stripe);target.position.set(20+(i%4)*5.3,.1,-14-Math.floor(i/4)*17);freeGroup.add(target);freeBarriers.push({mesh:target,broken:false,respawnAt:0});}
+
     // Bouncy jump pads around the plaza
     [[-10, 6], [10, 6], [-11, -4], [11, -4]].forEach(([bx, bz]) => {
       const pad = new THREE.Mesh(
@@ -5690,7 +5717,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   scene.add(freeBiomeGroup);
   const freeDiscoveredCountries = new Set();
   try { JSON.parse(localStorage.getItem('rtw_free_discoveries_v1') || '[]').forEach(i => { if(Number.isInteger(i)&&i>=0&&i<COUNTRIES.length)freeDiscoveredCountries.add(i); }); } catch {}
-  function syncFreeDiscovery(){const el=document.getElementById('free-discovery');if(el)el.textContent='🧭 '+freeDiscoveredCountries.size+'/25';}
+  function syncFreeDiscovery(){const el=document.getElementById('free-discovery');if(el)el.textContent='🧭 '+freeDiscoveredCountries.size+'/'+COUNTRIES.length;}
   syncFreeDiscovery();
   function applyFreeBiomeWorld(ci) {
     while (freeBiomeGroup.children.length) {
@@ -5767,11 +5794,21 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         const riverBridge=new THREE.Mesh(new THREE.BoxGeometry(25,.8,5),new THREE.MeshStandardMaterial({color:0xb77b42,roughness:.8}));riverBridge.position.set(0,1,-15);oldQuarter.add(riverBridge);
         const river=new THREE.Mesh(new THREE.BoxGeometry(52,.12,12),new THREE.MeshStandardMaterial({color:0x147b91,metalness:.35,roughness:.22,transparent:true,opacity:.88}));river.position.set(0,.15,-22);oldQuarter.add(river);prop=oldQuarter;
       }
+      else if (c.theme === 'canada') {
+        const pine=new THREE.Group(),trunk=new THREE.Mesh(new THREE.CylinderGeometry(.28,.4,3.2,7),new THREE.MeshStandardMaterial({color:0x6b4a32}));trunk.position.y=1.6;pine.add(trunk);
+        for(let q=0;q<3;q++){const crown=new THREE.Mesh(new THREE.ConeGeometry(2.5-q*.48,4.4,7),new THREE.MeshStandardMaterial({color:0x174b38}));crown.position.y=3.2+q*2.1;pine.add(crown);}prop=pine;
+      } else if (c.theme === 'argentina') {
+        const obelisk=new THREE.Group(),stone=new THREE.MeshStandardMaterial({color:0xe9e0ce});const shaft=new THREE.Mesh(new THREE.BoxGeometry(4,18,4),stone);shaft.position.y=9;obelisk.add(shaft);const tip=new THREE.Mesh(new THREE.ConeGeometry(2.8,4.5,4),stone);tip.position.y=20.2;obelisk.add(tip);for(let side of [-1,1]){const block=new THREE.Mesh(new THREE.BoxGeometry(8,10,7),new THREE.MeshStandardMaterial({color:side>0?0xd7ad80:0x9c786b}));block.position.set(side*8,5,5);obelisk.add(block);}prop=obelisk;
+      } else if (c.theme === 'south_africa') {
+        const cape=new THREE.Group(),rock=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshStandardMaterial({color:0x58685e}));rock.scale.set(13,8,8);rock.position.y=6;cape.add(rock);for(let side of [-1,1]){const tree=makeAcaciaTree(.55);tree.position.set(side*11,0,4);cape.add(tree);}prop=cape;
+      } else if (c.theme === 'indonesia') {
+        const temple=new THREE.Group(),stone=new THREE.MeshStandardMaterial({color:0x75604a}),gold=new THREE.MeshStandardMaterial({color:0xd6a64f});for(let q=0;q<3;q++){const base=new THREE.Mesh(new THREE.BoxGeometry(11-q*2.5,2.4,9-q*2),stone);base.position.y=q*3+1;temple.add(base);const roof=new THREE.Mesh(new THREE.ConeGeometry(7-q*1.3,3.4,4),gold);roof.rotation.y=Math.PI/4;roof.position.y=q*3+4;temple.add(roof);}prop=temple;
       else if (c.theme === 'savanna') prop = makeAcaciaTree(1.5);
       else if (c.theme === 'coast') prop = makeBrazilMountainForest(1.55);
       else if (c.theme === 'cappadocia') prop = makeFairyChimney(2.0);
       else prop = makeLitSkyscraper(11, 28 + (i % 4) * 12, 11, c.body || 0x1e3a8a, c.win);
       if (c.theme === 'mountains') prop.scale.setScalar(0.55);
+      if (['canada','argentina','south_africa','indonesia'].includes(c.theme)) prop.scale.setScalar(0.8);
       if (c.theme === 'canada') prop.scale.setScalar(0.72);
       if (c.theme === 'argentina' || c.theme === 'south_africa' || c.theme === 'indonesia') prop.scale.setScalar(0.82);
       if(['terracotta','italy','london','sydney','swiss','bangkok'].includes(c.theme))prop.scale.setScalar(i === 0 ? 0.88 : 0.22); else if(c.theme==='paris'&&i>0)prop.scale.setScalar(0.82);
@@ -5784,6 +5821,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     sfx.init();
     clearEntities();
     freeModeActive = true;
+    freeDriving = false; freePitActive = false;
     mode = 'freemode';
     firstPersonMode = true;
     syncFpButton();
@@ -5809,6 +5847,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
 
   function exitFreeMode() {
     freeModeActive = false;
+    freeDriving = false; freePitActive = false;
+    if (freeCar) freeCar.visible = false;
     freeGroup.visible = false;
     freeBiomeGroup.visible = false;
     envGroup.visible = true;
@@ -5848,11 +5888,32 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   };
   const _fmSlash = document.getElementById('fm-slash');
   if (_fmSlash) _fmSlash.onclick = () => {
+    freeDriving = false; if(freeCar) freeCar.visible = true;
     firstPersonMode = true;
     if (_btnFMFp) _btnFMFp.textContent = '👁️ FP';
-    fpSlashDur = 0.86; fpSlashT = fpSlashDur; fpSlashDir *= -1;
-    sfx.tone(980, 260, 0.14, 'sawtooth', 0.16);
+    if(typeof triggerFpSlash==='function') triggerFpSlash(); else { fpSlashDur=0.86;fpSlashT=fpSlashDur;fpSlashDir*=-1; }
+    if(freePitActive) breakNearestFreeBarrier();
+    sfx.tone(980,260,0.14,'sawtooth',0.16);
   };
+  const _fmDrive = document.getElementById('fm-drive');
+  if(_fmDrive) _fmDrive.onclick=()=>{
+    freeDriving=!freeDriving;freePitActive=false;
+    if(freeDriving){freePos={x:-28,z:18};freeYaw=0;firstPersonMode=false;_fmDrive.textContent='🚗 EXIT CAR';toast(save.lang==='tr'?'Araca bindin • W/S sürüş, A/D yön':'Driving • W/S accelerate, A/D steer');}
+    else{firstPersonMode=true;_fmDrive.textContent='🚗 DRIVE';toast(save.lang==='tr'?'Araçtan indin':'Exited vehicle');}
+    syncFpButton();
+  };
+  const _fmPit = document.getElementById('fm-blade-pit');
+  if(_fmPit) _fmPit.onclick=()=>{
+    freeDriving=false;if(freeCar)freeCar.visible=true;freePitActive=!freePitActive;firstPersonMode=true;freeYaw=0;
+    freePos=freePitActive?{x:28,z:3}:{x:0,z:12};_fmPit.textContent=freePitActive?'🧱 EXIT PIT':'🧱 BLADE PIT';
+    if(_btnFMFp)_btnFMFp.textContent='👁️ FP';toast(freePitActive?(save.lang==='tr'?'Bıçak alanı: bariyerleri parçala!':'Blade pit: slash the training blocks!'):(save.lang==='tr'?'Merkeze döndün':'Returned to plaza'));syncFpButton();
+  };
+  function breakNearestFreeBarrier(){
+    if(mode!=='freemode'||!freePitActive)return false;
+    let nearest=null,dist=Infinity;freeBarriers.forEach(b=>{if(b.broken)return;const d=Math.hypot(freePos.x-b.mesh.position.x,freePos.z-b.mesh.position.z);if(d<dist){dist=d;nearest=b;}});
+    if(!nearest||dist>10){toast(save.lang==='tr'?'Bariyere yaklaş!':'Move closer to a block!');return false;}
+    nearest.broken=true;nearest.respawnAt=performance.now()+7500;nearest.mesh.visible=false;spawnBurst(nearest.mesh.position.x,1.2,nearest.mesh.position.z,0xffa62b,24,1.6);floatText('🧱 SMASH!','#ffd426');sfx.shieldBreak();return true;
+  }
 
   [['fm-up','up'],['fm-down','down'],['fm-left','left'],['fm-right','right']].forEach(([id, key]) => {
     const b = document.getElementById(id);
@@ -6048,8 +6109,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     
     if (mode === 'freemode') {
       firstPersonMode = true;
-      const spd = 13.5;
-      const turnSpd = 2.4;
+      const spd = freeDriving ? 24 : 13.5;
+      const turnSpd = freeDriving ? 1.75 : 2.4;
       if (freeInput.left) freeYaw += turnSpd * dt;
       if (freeInput.right) freeYaw -= turnSpd * dt;
       let moveFwd = 0;
@@ -6060,8 +6121,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         const nextX = freePos.x - Math.sin(freeYaw) * moveFwd * spd * dt;
         const nextZ = freePos.z - Math.cos(freeYaw) * moveFwd * spd * dt;
         // Clamp to plaza radius
-        const clampedX = Math.max(-50, Math.min(50, nextX));
-        const clampedZ = Math.max(-50, Math.min(50, nextZ));
+        const clampedX = freeDriving ? Math.max(-39, Math.min(-17, nextX)) : Math.max(-72, Math.min(72, nextX));
+        const clampedZ = freeDriving ? Math.max(-28, Math.min(66, nextZ)) : Math.max(-72, Math.min(72, nextZ));
         // Gorilla cage collision box centered at (0, -14), outer bounds ±5.8
         const inCageX = Math.abs(clampedX) < 5.9;
         const inCageZ = Math.abs(clampedZ + 14) < 5.9;
@@ -6090,6 +6151,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
           spawnBurst(p.x, 0.5, p.z, 0x4ade80, 10, 1.1);
         }
       });
+      freeBarriers.forEach(b=>{if(b.broken&&performance.now()>=b.respawnAt){b.broken=false;b.mesh.visible=true;spawnBurst(b.mesh.position.x,1.2,b.mesh.position.z,0x38bdf8,8,.75);}});
       freePortals.forEach(fp => {
         fp.ring.rotation.z += dt * 2.2;
         if (fp.car1) { fp.car1.position.x = -1.6 + ((now * 0.0014 + fp.countryIdx) % 3.2); }
@@ -6119,6 +6181,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         gLA.rotation.x = Math.sin(now * 0.004) * 0.25;
         gRA.rotation.x = -Math.sin(now * 0.004) * 0.25;
       }
+      if (freeCar) { freeCar.position.set(freePos.x, 0, freePos.z); freeCar.rotation.y = freeYaw; freeCar.visible = true; }
       if (player.group) {
         player.group.position.set(freePos.x, player.y, freePos.z);
         player.group.rotation.y = freeYaw;
