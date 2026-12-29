@@ -6082,7 +6082,6 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
           crown.position.y=28+(i%4)*5;burj.add(crown);
         }
         prop=burj;
-      }
       } else if(c.theme==='bangkok'){
         const temple=new THREE.Group(),gold=new THREE.MeshStandardMaterial({color:0xfbbf24,metalness:.5,roughness:.35}),base=new THREE.Mesh(new THREE.BoxGeometry(10,5,8),new THREE.MeshStandardMaterial({color:0xb45309}));base.position.y=2.5;temple.add(base);for(let j=0;j<3;j++){const spire=new THREE.Mesh(new THREE.ConeGeometry(2.2-j*.35,7+j*1.7,6),gold);spire.position.set((j-1)*3,8+j*.3,0);temple.add(spire);}prop=temple;
       } else if(c.theme==='desert')prop=makePyramidLandmark(.85+(i%3)*.35);
