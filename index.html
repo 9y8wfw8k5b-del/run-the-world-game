@@ -5940,6 +5940,149 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         const bridge=new THREE.Group(),metal=new THREE.MeshStandardMaterial({color:0x64748b,metalness:.82,roughness:.28});const arc=new THREE.Mesh(new THREE.TorusGeometry(14,.45,8,40,Math.PI),metal);arc.rotation.z=Math.PI;arc.position.y=8;bridge.add(arc);for(let x=-13;x<=13;x+=4){const post=new THREE.Mesh(new THREE.BoxGeometry(.35,6,.35),metal);post.position.set(x,3,0);bridge.add(post);}prop=bridge;
       } else if(c.theme==='swiss'){
         const chalet=new THREE.Group(),wood=new THREE.MeshStandardMaterial({color:0x7c4a2a,roughness:.95}),snow=new THREE.MeshStandardMaterial({color:0xf8fafc});const home=new THREE.Mesh(new THREE.BoxGeometry(10,6,8),wood);home.position.y=3;chalet.add(home);const roof=new THREE.Mesh(new THREE.ConeGeometry(7.5,5,4),snow);roof.rotation.y=Math.PI/4;roof.position.y=8;chalet.add(roof);prop=chalet;
+      } else if(c.theme==='skyline') {
+        const city=new THREE.Group();
+        const glass=new THREE.MeshStandardMaterial({color:0x486b88,metalness:.58,roughness:.25});
+        const steel=new THREE.MeshStandardMaterial({color:0x9aa9b8,metalness:.78,roughness:.28});
+        const lit=new THREE.MeshBasicMaterial({color:0xffd98b});
+        const heights=[20+(i%4)*4,30+(i%3)*5,16+(i%5)*3,24+(i%2)*8];
+        for(let j=0;j<4;j++){
+          const w=3.2+(j%2)*1.3,h=heights[j];
+          const tower=new THREE.Mesh(new THREE.BoxGeometry(w,h,3.5),j%2?glass:steel);
+          tower.position.set((j-1.5)*4,h/2,0);city.add(tower);
+          for(let floor=2;floor<h-2;floor+=4){
+            const strip=new THREE.Mesh(new THREE.BoxGeometry(w+.05,.22,3.56),lit);
+            strip.position.set((j-1.5)*4,floor,0);city.add(strip);
+          }
+        }
+        if(i===0){
+          const crown=new THREE.Mesh(new THREE.ConeGeometry(1.5,7,8),steel);
+          crown.position.set(0,heights[1]+3,0);city.add(crown);
+        }
+        prop=city;
+      } else if(c.theme==='seoul') {
+        const hanok=new THREE.Group();
+        const wood=new THREE.MeshStandardMaterial({color:0x65452f,roughness:.92});
+        const plaster=new THREE.MeshStandardMaterial({color:0xe8dfcc,roughness:.9});
+        const tile=new THREE.MeshStandardMaterial({color:0x263c53,roughness:.85});
+        const base=new THREE.Mesh(new THREE.BoxGeometry(9,5.2,7),plaster);base.position.y=2.6;hanok.add(base);
+        for(const x of [-3.3,3.3])for(const z of [-2.3,2.3]){
+          const post=new THREE.Mesh(new THREE.CylinderGeometry(.18,.2,5.7,8),wood);
+          post.position.set(x,2.85,z);hanok.add(post);
+        }
+        const roof=new THREE.Mesh(new THREE.ConeGeometry(7.4,3.5,4),tile);
+        roof.rotation.y=Math.PI/4;roof.position.y=6.6;hanok.add(roof);
+        for(const side of [-1,1]){
+          const wing=new THREE.Mesh(new THREE.BoxGeometry(2.1,.45,.65),tile);
+          wing.position.set(side*4,6,0);wing.rotation.z=side*.16;hanok.add(wing);
+        }
+        prop=hanok;
+      } else if(c.theme==='russia') {
+        const basil=new THREE.Group();
+        const brick=new THREE.MeshStandardMaterial({color:0xb94b37,roughness:.88});
+        const cream=new THREE.MeshStandardMaterial({color:0xf4e4c6,roughness:.84});
+        const domeMat=new THREE.MeshStandardMaterial({color:[0x16a6a0,0x1e3a8a,0xd97706][i%3],metalness:.22,roughness:.3});
+        const base=new THREE.Mesh(new THREE.BoxGeometry(9,8,8),brick);base.position.y=4;basil.add(base);
+        for(let j=0;j<5;j++){
+          const x=(j%3-1)*3.4,z=j>2?2.2:-2.2,h=13+(j%2)*3;
+          const tower=new THREE.Mesh(new THREE.BoxGeometry(2.3,h,2.3),j%2?cream:brick);
+          tower.position.set(x,h/2+7,z);basil.add(tower);
+          const dome=new THREE.Mesh(new THREE.SphereGeometry(1.55,12,10),domeMat);
+          dome.scale.y=1.25;dome.position.set(x,h+7.6,z);basil.add(dome);
+          const tip=new THREE.Mesh(new THREE.ConeGeometry(.55,2.8,8),domeMat);
+          tip.position.set(x,h+10,z);basil.add(tip);
+        }
+        prop=basil;
+      } else if(c.theme==='greece') {
+        const santorini=new THREE.Group();
+        const white=new THREE.MeshStandardMaterial({color:0xf5f4ec,roughness:.88});
+        const blue=new THREE.MeshStandardMaterial({color:0x1677b9,roughness:.56});
+        for(let j=0;j<3;j++){
+          const house=new THREE.Mesh(new THREE.BoxGeometry(5.8,5.5+(j%2)*2.2,5.2),white);
+          house.position.set((j-1)*3.8,2.8+(j%2)*1.5,0);santorini.add(house);
+          const dome=new THREE.Mesh(new THREE.SphereGeometry(1.7,14,10),blue);
+          dome.scale.y=.72;dome.position.set((j-1)*3.8,6.1+(j%2)*2.2,0);santorini.add(dome);
+        }
+        const stairs=new THREE.Mesh(new THREE.BoxGeometry(15,.8,3),white);
+        stairs.position.set(0,.4,4.1);santorini.add(stairs);prop=santorini;
+      } else if(c.theme==='mexico') {
+        const pyramid=new THREE.Group();
+        const stone=new THREE.MeshStandardMaterial({color:0xb87945,roughness:.96});
+        const sunStone=new THREE.MeshStandardMaterial({color:0xe3b66f,roughness:.88});
+        for(let j=0;j<5;j++){
+          const side=12-j*1.85,step=new THREE.Mesh(new THREE.BoxGeometry(side,2.3,side),j%2?stone:sunStone);
+          step.position.y=j*2.3+1.15;pyramid.add(step);
+        }
+        const temple=new THREE.Mesh(new THREE.BoxGeometry(3.5,3,3.5),stone);
+        temple.position.y=13.2;pyramid.add(temple);
+        const stair=new THREE.Mesh(new THREE.BoxGeometry(3.2,1,13),sunStone);
+        stair.position.set(0,5.2,7);stair.rotation.x=-.18;pyramid.add(stair);prop=pyramid;
+      } else if(c.theme==='peru') {
+        const inca=new THREE.Group();
+        const stone=new THREE.MeshStandardMaterial({color:0x8b8878,roughness:1});
+        const grass=new THREE.MeshStandardMaterial({color:0x587d50,roughness:.98});
+        for(let row=0;row<4;row++){
+          const wall=new THREE.Mesh(new THREE.BoxGeometry(13-row*1.5,1.8,3),stone);
+          wall.position.set(0,row*2.15+1,-row*1.5);inca.add(wall);
+          for(let col=0;col<3;col++){
+            const hut=new THREE.Mesh(new THREE.BoxGeometry(3.2,3.5,3),col%2?stone:grass);
+            hut.position.set((col-1)*4.3,row*2.15+3.5,-row*1.5);inca.add(hut);
+          }
+        }
+        const peak=new THREE.Mesh(new THREE.ConeGeometry(8,19,7),grass);
+        peak.position.set(0,9,-12);inca.add(peak);prop=inca;
+      } else if(c.theme==='india') {
+        const taj=new THREE.Group();
+        const marble=new THREE.MeshStandardMaterial({color:0xf2eadb,roughness:.62});
+        const inlay=new THREE.MeshStandardMaterial({color:0x8ea0aa,metalness:.28,roughness:.32});
+        const base=new THREE.Mesh(new THREE.BoxGeometry(13,2,11),marble);base.position.y=1;taj.add(base);
+        const hall=new THREE.Mesh(new THREE.BoxGeometry(9,9,8),marble);hall.position.y=6.5;taj.add(hall);
+        const dome=new THREE.Mesh(new THREE.SphereGeometry(3.5,18,14),marble);
+        dome.scale.y=1.15;dome.position.y=12.2;taj.add(dome);
+        const finial=new THREE.Mesh(new THREE.ConeGeometry(.38,2.6,8),inlay);finial.position.y=16.2;taj.add(finial);
+        for(const x of [-6.2,6.2])for(const z of [-4.5,4.5]){
+          const minaret=new THREE.Mesh(new THREE.CylinderGeometry(.55,.85,14,10),marble);
+          minaret.position.set(x,7,z);taj.add(minaret);
+          const cap=new THREE.Mesh(new THREE.ConeGeometry(.85,2.6,8),inlay);
+          cap.position.set(x,15.2,z);taj.add(cap);
+        }
+        prop=taj;
+      } else if(c.theme==='morocco') {
+        const kasbah=new THREE.Group();
+        const clay=new THREE.MeshStandardMaterial({color:0xb75f3e,roughness:.96});
+        const sand=new THREE.MeshStandardMaterial({color:0xe7bd87,roughness:.92});
+        const dark=new THREE.MeshStandardMaterial({color:0x3d2c28,roughness:.85});
+        const body=new THREE.Mesh(new THREE.BoxGeometry(11,13,8),clay);body.position.y=6.5;kasbah.add(body);
+        for(const side of [-1,1]){
+          const tower=new THREE.Mesh(new THREE.BoxGeometry(2.8,18,3),sand);
+          tower.position.set(side*5,9,0);kasbah.add(tower);
+          const cap=new THREE.Mesh(new THREE.ConeGeometry(2.2,3.8,4),clay);
+          cap.rotation.y=Math.PI/4;cap.position.set(side*5,19.4,0);kasbah.add(cap);
+        }
+        const door=new THREE.Mesh(new THREE.TorusGeometry(1.6,.22,8,20,Math.PI),dark);
+        door.position.set(0,2,4.05);door.rotation.z=Math.PI;kasbah.add(door);
+        const lattice=new THREE.Mesh(new THREE.BoxGeometry(4.4,.22,.22),sand);
+        lattice.position.set(0,8,4.1);kasbah.add(lattice);prop=kasbah;
+      } else if(c.theme==='dubai') {
+        const burj=new THREE.Group();
+        const glass=new THREE.MeshStandardMaterial({color:0x9cc6d8,metalness:.65,roughness:.2});
+        const steel=new THREE.MeshStandardMaterial({color:0xcbd5e1,metalness:.85,roughness:.25});
+        if(i===0){
+          for(let tier=0;tier<7;tier++){
+            const side=8-tier*.85,h=7.5+(6-tier)*2.5;
+            const level=new THREE.Mesh(new THREE.BoxGeometry(side,h,side),glass);
+            level.position.y=tier*7.5+h/2;burj.add(level);
+          }
+          const spire=new THREE.Mesh(new THREE.ConeGeometry(.42,17,8),steel);
+          spire.position.y=78;burj.add(spire);
+        } else {
+          const tower=new THREE.Mesh(new THREE.BoxGeometry(7,26+(i%4)*5,7),glass);
+          tower.position.y=13+(i%4)*2.5;burj.add(tower);
+          const crown=new THREE.Mesh(new THREE.ConeGeometry(2.4,5,4),steel);
+          crown.position.y=28+(i%4)*5;burj.add(crown);
+        }
+        prop=burj;
+      }
       } else if(c.theme==='bangkok'){
         const temple=new THREE.Group(),gold=new THREE.MeshStandardMaterial({color:0xfbbf24,metalness:.5,roughness:.35}),base=new THREE.Mesh(new THREE.BoxGeometry(10,5,8),new THREE.MeshStandardMaterial({color:0xb45309}));base.position.y=2.5;temple.add(base);for(let j=0;j<3;j++){const spire=new THREE.Mesh(new THREE.ConeGeometry(2.2-j*.35,7+j*1.7,6),gold);spire.position.set((j-1)*3,8+j*.3,0);temple.add(spire);}prop=temple;
       } else if(c.theme==='desert')prop=makePyramidLandmark(.85+(i%3)*.35);
