@@ -1222,6 +1222,8 @@ window.addEventListener('error', function(e) {
         return idx;
       };
       data.unlockedCountries = [...new Set(data.unlockedCountries.map(remap).filter(v => v >= 0 && v < 29))];
+      const migratedLastCountry=remap(data.lastCountryIdx);
+      data.lastCountryIdx=migratedLastCountry>=0&&migratedLastCountry<29?migratedLastCountry:0;
       if (!data.unlockedCountries.includes(0)) data.unlockedCountries.unshift(0);
       if (Array.isArray(data.stats.countries)) data.stats.countries = [...new Set(data.stats.countries.map(remap).filter(v => v >= 0 && v < 29))];
       if (sourceCountryVersion < 5) {
