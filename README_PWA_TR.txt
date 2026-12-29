@@ -1,28 +1,39 @@
-RUN THE WORLD — GOLD PWA PACKAGE v27.10
+RUN THE WORLD — GOLD PWA PACKAGE v27.11
 
 PAKET İÇERİĞİ
-- index.html: v27.10 GOLD oyun sürümü
-- manifest.webmanifest: PWA adı, bağımsız ekran modu ve PNG ikonları
-- sw.js: v27.10 çevrimdışı önbellek
+- index.html: v27.11 GOLD oyun sürümü
+- manifest.webmanifest: PWA adı, ekran modu ve 180/192/512 PNG ikonları
+- sw.js: v27.11 çevrimdışı önbellek sürümü
 - gorilla-icon.svg / gorilla-icon-180.png / gorilla-icon-192.png / gorilla-icon-512.png: uygulama ikonları
 
-v27.10 GOLD — YENİLİKLER
-- Free Mode portal kalabalığı azaltıldı: 25 ayrı portal yerine 9 geniş aralıklı, belirgin ülke kapısı var.
-- İlk ülke keşfi ödülü 75 coin'den 20 coin'e indirildi; Free Mode coin ekonomisi daha yavaş.
-- FP bıçak ve el grubu ekranın sağ kenarından merkeze doğru alındı; normal FP ve Free Mode aynı kamera yerleşimini kullanır.
-- Menüde ülke isimleri yerine iki harfli ülke kodları gösterilir: BR, TR, VN, PH, ES, FR, US, JP, EG, IS, KR, KE, RU, GR, MX, PE, IN, NO, MA, AU, TH, GB, AE, CH, IT.
-- Türkiye adı İngilizce dahil tüm dillerde “Türkiye” olarak gösterilir.
-- Vietnam Free Mode çevresine Eski Şehir dükkân cepheleri, tenteler, pencereler, fenerler, ağaçlar ve nehir köprüsü eklendi. Diğer ülke temalarının mevcut özel yapıları korundu.
+v27.11 GOLD — YENİLİKLER
+- iPhone için doğrudan apple-touch-icon bağlantısı eklendi; Safari ana ekran ikonu goril PNG dosyasını kullanır.
+- 25 ülkeli sıra, Kanada, Arjantin, Güney Afrika ve Endonezya ile 29 ülkeye genişletildi. İtalya son ülke ve final aşamasıdır.
+- Eski kayıtlar ve Free Mode keşif listesi yeni 29 ülke sırasına taşınır; daha önce açılan ülkeler korunur.
+- Kanada, Arjantin, Güney Afrika ve Endonezya için kendilerine özgü atmosfer/landmark öğeleri eklendi.
+- Free Mode'da 29 ülke portalı, sürülebilir spor otomobil ve yol, ayrıca kırılabilir antrenman bariyerleri bulunan Blade Pit eklendi.
+- Free Mode Fransa görünümü tek Eyfel Kulesi ve farklı Paris apartman cepheleri kullanır.
+- Biome Rush; uzay, lav, kristal, su altı ve neon biyomları arasında rastgele geçişler sunar.
+- Deniz karakterine dalga halkaları, Nova karakterine hareketli ateş aurası eklendi.
+- Hoverboard düşük yer bariyerlerini aşar; Fever göstergesi oyun sırasında görünür kalır ve tekrar dolabilir.
+- Bıçak slash animasyonları yavaşlatıldı; board şekilleri ve ayrıntıları birbirinden farklılaştırıldı.
+- Günlük görevler her gün, başarımlar her hafta yeni hedeflerle yenilenir.
+- Mağaza ve yükseltme fiyatları artırıldı; günlük/keşif ödülleri ve koşu kilometre bonusları azaltıldı.
+- Move Controls düzenleme modu sabit dokunmatik buton konumlarını bozmadan çalışır.
+- Ayarlara High / Medium / Low grafik kalitesi eklendi.
+- Info ekranı 20 dilde oyunu, modları ve temel kontrolleri açıklar.
+- Türkiye menüde her zaman “TÜRKİYE” olarak gösterilir.
+- World Tour, İtalya Finali'nde 650 metre hayatta kalındıktan sonra açılır.
 
 KURULUM
 1. ZIP dosyasını açıp tüm dosyaları aynı web klasörüne yükleyin.
 2. Siteyi HTTPS üzerinden açın.
-3. iPhone: Safari > Paylaş > Ana Ekrana Ekle.
+3. iPhone: Eski RUN THE WORLD ana ekran simgesini kaldırın. Safari'de siteyi yeniden açın, sayfayı yenileyin; ardından Paylaş > Ana Ekrana Ekle.
 4. Android/Chrome: Menü > Uygulamayı yükle / Ana ekrana ekle.
-5. Güncellemeden sonra eski ana ekran kısayolunu kaldırıp sayfayı yeniden açın ve yeniden ekleyin. Gerekirse site önbelleğini temizleyin.
+5. Güncelleme sonrasında Service Worker yeni v27.11 önbelleğini kullanır.
 
 ÖNEMLİ
 - Service Worker HTTPS veya localhost gerektirir.
-- index.html, manifest.webmanifest, sw.js ve ikonlar aynı klasörde kalmalıdır.
-- iPhone ana ekran ikonu gorilla-icon-180.png üzerinden tanımlıdır.
-- Gerçek iPhone/Android cihaz testi yapılmadı.
+- index.html, manifest.webmanifest, sw.js ve ikonlar aynı web klasöründe kalmalıdır.
+- iPhone ana ekran ikonu apple-touch-icon üzerinden gorilla-icon-180.png dosyasına bağlanır.
+- Bu sürümün JavaScript sözdizimi ve HTML kimlik kontrolü yapıldı; gerçek iPhone/Android cihazında fiziksel test yapılmadı.
