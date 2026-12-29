@@ -32,7 +32,10 @@
   .sticker-tag { display:inline-block; transform:rotate(-2.5deg); background:var(--pink); color:#fff; border:2px solid #fff; box-shadow:3px 3px 0 #04060c; padding:2px 10px; border-radius:999px; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.14em; }
   .route-btn { background:rgba(15,23,42,.85); border:2px solid rgba(255,255,255,.35); border-radius:13px; padding:6px 4px; font-size:10px; font-weight:900; color:#e2e8f0; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:1px; }
   .route-btn.active { background:linear-gradient(180deg,#ffe95e,#ff8800); color:#090d16; border-color:#fff; box-shadow:0 3px 0 #04060c; transform:translateY(-2px); }
-  .scroll-y { overflow-y:auto; touch-action:pan-y; -webkit-overflow-scrolling:touch; }
+  .scroll-y { overflow-y:auto; touch-action:pan-y !important; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; scrollbar-width:thin; }
+  #shop-list { touch-action:pan-y !important; overscroll-behavior-y:contain; padding-bottom:18px !important; }
+  #shop-list > * { touch-action:pan-y !important; }
+  @media (pointer:coarse) { #shop-list { max-height:44vh !important; } }
   .rarity-common{border-color:#94a3b8!important}.rarity-rare{border-color:#38bdf8!important}.rarity-epic{border-color:#e879f9!important}.rarity-legendary{border-color:#ffd426!important}
   #preview-canvas { width:100%; height:210px; border-radius:20px; display:block; cursor:grab; border:2.5px solid rgba(255,255,255,.45); background:radial-gradient(circle at 50% 35%,rgba(255,212,38,.25),rgba(24,210,255,.14) 55%,rgba(8,12,24,.95) 100%); }
   @keyframes bannerSlam { 0%{transform:translate(-50%,-40px) scale(.75) rotate(-3deg);opacity:0} 16%{transform:translate(-50%,0) scale(1.06) rotate(1deg);opacity:1} 82%{transform:translate(-50%,0) scale(1) rotate(0deg);opacity:1} 100%{transform:translate(-50%,-26px) scale(.92);opacity:0} }
@@ -1275,7 +1278,7 @@ window.addEventListener('error', function(e) {
     document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (dict[k]) el.textContent = dict[k]; });
     document.getElementById('btn-lang').textContent = save.lang.toUpperCase();
     const routeCodes=['BR','TR','VN','PH','ES','FR','US','JP','EG','IS','KR','KE','RU','GR','MX','PE','IN','NO','MA','AU','TH','GB','AE','CH','CA','AR','ZA','ID','IT'];
-    document.querySelectorAll('#rtw-country-grid .route-country-btn').forEach(el=>{const i=Number(el.dataset.route);const name=el.querySelector('.route-country-name');const label=i===1?'TÜRKİYE':(routeCodes[i]||'--');if(name)name.textContent=label;el.setAttribute('aria-label',i===1?'TÜRKİYE':((COUNTRIES[i]&&COUNTRIES[i].name&&COUNTRIES[i].name.en)||routeCodes[i]||'Country'));});
+    document.querySelectorAll('#rtw-country-grid .route-country-btn').forEach(el=>{const i=Number(el.dataset.route);const name=el.querySelector('.route-country-name');const label=routeCodes[i]||'--';if(name)name.textContent=label;el.setAttribute('aria-label',(COUNTRIES[i]&&COUNTRIES[i].name&&COUNTRIES[i].name.en)||routeCodes[i]||'Country');});
     if (typeof COUNTRIES !== 'undefined' && COUNTRIES[countryIdx]) {
       const c = COUNTRIES[countryIdx];
       const lbl = rtwCountryName(c, countryIdx);
@@ -5034,7 +5037,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       return;
     }
     if(feverActive>0){score+=120;shake=0.25;spawnBurst(player.x,1.3,0,0xffd426,14,1.3);floatText('SMASH +120!','#ffd426');sfx.near();return;}
-    if(player.boardActive>0){player.boardActive=0;pwr.shield=0;stumble=3;mistakes++;queueKongReaction();shake=.65;hitStop=0.065;spawnBurst(player.x,1.2,0,0xa855f7,16,1.35);floatText('BOARD SAVE!','#e879f9');sfx.shieldBreak();callout('🛹 BOARD SAVED YOU!');return;}
+    if(player.boardActive>0){player.boardActive=0;pwr.shield=0;stumble=1.15;mistakes++;shake=.38;hitStop=0.035;spawnBurst(player.x,0.45,0,0xa855f7,22,1.65);floatText('BOARD BREAK!','#e879f9');sfx.shieldBreak();callout(save.lang==='tr'?'🛹 BOARD KIRILDI!':'🛹 BOARD BROKE!');return;}
     if(pwr.shield>0){pwr.shield=0;stumble=3;mistakes++;queueKongReaction();shake=.55;hitStop=0.055;spawnBurst(player.x,1.4,0,0x38bdf8,14,1.25);floatText('SHIELD BREAK!','#38bdf8');sfx.shieldBreak();callout('🛡️ SHIELD!');return;}
     if(invulnT>0)return;
     if(mistakes===0&&!capture){mistakes=1;stumble=3.6;invulnT=1.15;queueKongReaction();shake=.65;hitStop=0.07;comboMult=1;comboTimer=0;streak=0;spawnBurst(player.x,1.2,0,0xff2e88,12,1.1);floatText('STUMBLE!','#fb7185');sfx.hit();callout('🦍 STUMBLED!');return;}
@@ -6217,7 +6220,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     if(mode!=='freemode'||!freePitActive)return false;
     let nearest=null,dist=Infinity;freeBarriers.forEach(b=>{if(b.broken)return;const d=Math.hypot(freePos.x-b.mesh.position.x,freePos.z-b.mesh.position.z);if(d<dist){dist=d;nearest=b;}});
     if(!nearest||dist>10){toast(save.lang==='tr'?'Bariyere yaklaş!':'Move closer to a block!');return false;}
-    nearest.broken=true;nearest.respawnAt=performance.now()+7500;nearest.mesh.visible=false;spawnBurst(nearest.mesh.position.x,1.2,nearest.mesh.position.z,0xffa62b,24,1.6);floatText('🧱 SMASH!','#ffd426');sfx.shieldBreak();return true;
+    nearest.broken=true;nearest.respawnAt=performance.now()+1800;nearest.mesh.visible=false;spawnBurst(nearest.mesh.position.x,1.2,nearest.mesh.position.z,0xffa62b,24,1.6);floatText('🧱 SMASH!','#ffd426');sfx.shieldBreak();return true;
   }
 
   [['fm-up','up'],['fm-down','down'],['fm-left','left'],['fm-right','right']].forEach(([id, key]) => {
