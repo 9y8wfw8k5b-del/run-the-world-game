@@ -1173,8 +1173,11 @@ window.addEventListener('error', function(e) {
     const el = document.getElementById('boot'); el.style.opacity = '0';
     setTimeout(() => el.classList.add('hidden'), 320);
   }
-  setTimeout(() => bootSkip.classList.remove('hidden'), 400);
+  // BOOT FAILSAFE: never leave the game trapped on the loading overlay.
+  setTimeout(() => { if (!booted) { bootSkip.classList.remove('hidden'); bootStatus.textContent = 'Tap ENTER NOW to continue'; } }, 400);
   bootSkip.onclick = finishBoot;
+  // Independent watchdog in this early script; does not wait for game assets or GLB downloads.
+  setTimeout(() => { if (!booted) finishBoot(); }, 8000);
 
   const I18N = {
     en: { score:'SCORE', best:'BEST', route:'ROUTE', play:'RUN ▶', crew:'Crew', shop:'Shop', missions:'Missions', daily:'Daily', info:'Info', ctrl:'←/→ Lane • ↑/Space Jump • ↓ Slide • B/Double-Tap Hoverboard' },
