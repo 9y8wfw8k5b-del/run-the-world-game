@@ -1,7 +1,7 @@
 {
-  "name": "RUN THE WORLD — GOLD v27.10",
+  "name": "RUN THE WORLD — GOLD v27.11",
   "short_name": "RUN THE WORLD",
-  "description": "RUN THE WORLD Gold v27.10: 9 spaced Free Mode gateways, a centered first-person blade, concise country codes and richer Vietnam scenery.",
+  "description": "RUN THE WORLD Gold v27.11: 29 destinations, new Biome Rush worlds, Free Mode driving and blade pit, rotating challenges and improved character effects.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -9,7 +9,23 @@
   "background_color": "#070b14",
   "theme_color": "#07111f",
   "icons": [
-    { "src": "./gorilla-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./gorilla-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "./gorilla-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./gorilla-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./gorilla-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
