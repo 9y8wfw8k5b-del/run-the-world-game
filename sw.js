@@ -6,6 +6,7 @@ const CORE_ASSETS = [
   './sw.js',
   './gorilla-icon.svg',
   './gorilla-icon-180.png',
+  './gorilla-icon-home-v2714.png',
   './gorilla-icon-192.png',
   './gorilla-icon-512.png'
 ];
