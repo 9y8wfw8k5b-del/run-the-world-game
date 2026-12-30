@@ -7154,7 +7154,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
           spawnBurst(player.x, player.y, 0, 0x38bdf8, 6, 0.7);
         }
       }
-      if(player.y<=supportY && player.vy<=0){if(player.vy<-10){spawnBurst(player.x,supportY+0.12,0,0xe2e8f0,7,0.75);player.landRecoilT=0.34;player.landPoseT=0.30;player.landWasFlip=player.jumpFlip;if(player.jumpFlip){if(u.gltfModel)u.gltfModel.rotation.x=Math.atan2(Math.sin(u.gltfModel.rotation.x),Math.cos(u.gltfModel.rotation.x));u.pivot.rotation.x=Math.atan2(Math.sin(u.pivot.rotation.x),Math.cos(u.pivot.rotation.x));}player.squashY=0.90;player.squashXZ=1.11;shake=Math.max(shake,player.vy<-20?0.24:0.12);sfx.land();}player.y=supportY;player.jumpBaseY=supportY;player.vy=0;player.jump=false;player.jumpTime=0;player.jumpFlip=false;player.doubleJumpUsed=false;}
+      if(player.y<=supportY && player.vy<=0){if(player.vy<-10){spawnBurst(player.x,supportY+0.12,0,0xe2e8f0,7,0.75);player.landRecoilT=0.34;player.landPoseT=0.30;player.landWasFlip=player.jumpFlip;if(player.jumpFlip){if(u.gltfModel)u.gltfModel.rotation.x=Math.atan2(Math.sin(u.gltfModel.rotation.x),Math.cos(u.gltfModel.rotation.x));u.pivot.rotation.x=Math.atan2(Math.sin(u.pivot.rotation.x),Math.cos(u.pivot.rotation.x));}player.squashY=0.90;player.squashXZ=1.11;shake=Math.max(shake,player.vy<-20?0.24:0.12);sfx.land();}player.y=supportY;player.jumpBaseY=supportY;player.vy=0;player.jump=false;player.jumpTime=0;player.jumpFlip=false;player.doubleJumpUsed=supportY>=3.0;}
     } else if(player.y>supportY+.02){
       player.jump=true;player.vy=-8;
     } else {
