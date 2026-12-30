@@ -4058,8 +4058,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   const runnerKongRightLeg = runnerKongChaser.getObjectByName('kong-right-leg');
 
   // ENTITIES
-  const obstacles=[], oncomingTrains=[], coins=[], pickups=[];
-  let spawnCD=.65, trainCD=3.2;
+  const obstacles=[], oncomingTrains=[], coins=[], pickups=[], huntTokens=[];
+  let spawnCD=.65, trainCD=3.2, huntSpawnCD=12, huntCollected=0, huntSpawnIndex=0;
 
   // PHASE 3/4: grounded railway staff, cleaners and commuters with visible jobs.
   const streetNPCs = [];
@@ -4525,6 +4525,14 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     const m=new THREE.Mesh(coinGeo,coinMat);
     m.position.set(LANES[safeLane],1.0,z);scene.add(m);coins.push(m);
   }
+  function spawnHuntToken(){
+    const letters=['R','T','W'],letter=letters[huntSpawnIndex%3],lane=Math.floor(Math.random()*3),g=new THREE.Group();
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(.72,.13,10,24),new THREE.MeshStandardMaterial({color:0x38d9ff,emissive:0x0284c7,emissiveIntensity:.9,metalness:.55,roughness:.22}));g.add(ring);
+    const core=new THREE.Mesh(new THREE.SphereGeometry(.43,14,12),new THREE.MeshStandardMaterial({color:0xf8fafc,emissive:0x38bdf8,emissiveIntensity:.35,metalness:.25,roughness:.25}));g.add(core);
+    const cv=document.createElement('canvas');cv.width=128;cv.height=128;const cx=cv.getContext('2d');cx.clearRect(0,0,128,128);cx.fillStyle='#07111f';cx.beginPath();cx.arc(64,64,54,0,Math.PI*2);cx.fill();cx.strokeStyle='#ffd426';cx.lineWidth=8;cx.stroke();cx.fillStyle='#fff';cx.font='900 76px Arial';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(letter,64,67);
+    const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false}));sprite.scale.set(.88,.88,1);sprite.position.z=.52;g.add(sprite);
+    g.position.set(LANES[lane],1.8,-72);scene.add(g);huntTokens.push({mesh:g,ring,core,letter});huntSpawnIndex++;
+  }
 
   function spawnOncomingTrain(lane,kind='express') {
     const c = COUNTRIES[countryIdx], g = new THREE.Group();
@@ -4685,7 +4693,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     if(Math.random()<.045){spawnMysteryBox(free,z-14);}
   }
 
-  function clearEntities(){[obstacles,oncomingTrains,coins,pickups,particles,bossRocks,mysteryBoxes,meteors,zigzagBarriers].forEach(arr=>{arr.forEach(x=>scene.remove(x.mesh||x));arr.length=0;});}
+  function clearEntities(){[obstacles,oncomingTrains,coins,pickups,huntTokens,particles,bossRocks,mysteryBoxes,meteors,zigzagBarriers].forEach(arr=>{arr.forEach(x=>scene.remove(x.mesh||x));arr.length=0;});}
 
   let mode='menu', score=0, runCoins=0, dist=0, elapsed=0, speed=29, shake=0, stumble=0, invulnT=0, mistakes=0, streak=0, streakT=0, capture=false, captureT=0, captureDur=1.65, captureKind='slam', hudTick=0, stepTick=0, startPanicT=0;
   let kongPeekT = 0, kongPeekDur = 1.8, kongPeekStyle = 0, kongPeekSide = 1; // 0=flinch, 1=rear reveal, 2=side lunge
@@ -5013,7 +5021,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   function callout(txt){const el=document.getElementById('callout');el.textContent=txt;el.classList.remove('hidden');clearTimeout(callout._t);callout._t=setTimeout(()=>el.classList.add('hidden'),1000);}
   function startRun(){
     sfx.init(); clearEntities();
-    score=0;runCoins=0;dist=0;lastMilestone=0;elapsed=0;countryTimer=0;speed=29;shake=0;stumble=0;invulnT=0;mistakes=0;streak=0;comboMult=1;comboTimer=0;hitStop=0;djCharges=1;djCooldown=0;rockThrowCD=2.6;capture=false;captureKind='';kongPeekT=0;kongPeekStyle=0;fleeRunnerSpawnT=19+Math.random()*8;if(typeof runnerKongChaser!=='undefined')runnerKongChaser.visible=false;if(typeof runnerKongChaseState!=='undefined')runnerKongChaseState.active=false;if(typeof fleeingRunners!=='undefined')fleeingRunners.forEach(r=>{r.active=false;r.root.visible=false;r.chased=false;r.chaserActive=false;});
+    score=0;runCoins=0;dist=0;lastMilestone=0;elapsed=0;countryTimer=0;huntSpawnCD=12;huntCollected=0;huntSpawnIndex=0;speed=29;shake=0;stumble=0;invulnT=0;mistakes=0;streak=0;comboMult=1;comboTimer=0;hitStop=0;djCharges=1;djCooldown=0;rockThrowCD=2.6;capture=false;captureKind='';kongPeekT=0;kongPeekStyle=0;fleeRunnerSpawnT=19+Math.random()*8;if(typeof runnerKongChaser!=='undefined')runnerKongChaser.visible=false;if(typeof runnerKongChaseState!=='undefined')runnerKongChaseState.active=false;if(typeof fleeingRunners!=='undefined')fleeingRunners.forEach(r=>{r.active=false;r.root.visible=false;r.chased=false;r.chaserActive=false;});
     syncFpButton();
     biomeRushActive = routeMode === 'biome_rush' || routeMode === 'rift_fusion';
     italyFinalStarted = false; italyFinalCleared = false; italyFinalStartDist = 0;
@@ -7033,6 +7041,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       }
     }
     elapsed+=dt;countryTimer+=dt;
+    huntSpawnCD-=dt;if(huntSpawnCD<=0&&huntTokens.length<2&&mode==='playing'&&!capture){spawnHuntToken();huntSpawnCD=19+Math.random()*5;}
     if(invulnT>0)invulnT=Math.max(0,invulnT-dt);
     if(mistakes>0&&stumble<=0&&dist>0&&Math.floor(dist)%450===0){mistakes=Math.max(0,mistakes-1);}
     if(countryTimer>=(routeMode==='rift_fusion'?72:48)&&(routeMode==='auto'||routeMode==='fever'||routeMode==='biome_rush'||routeMode==='rift_fusion')&&!turnJunction.active&&!capture&&(biomeRushActive||!(COUNTRIES[countryIdx]&&COUNTRIES[countryIdx].id==='italy'&&!save.worldTourUnlocked&&!italyFinalCleared))){
@@ -7558,6 +7567,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];o.mesh.position.z+=speed*dt;const oz=o.mesh.position.z,ox=o.mesh.position.x;const nearGap=Math.abs(player.x-ox)-o.box.w/2;const clearedLow=o.box.yMax<=1.35&&player.y>o.box.yMax+.12;const clearedHigh=player.slide&&o.box.yMin>=1.2;const verticalNear=(clearedLow||clearedHigh)&&Math.abs(player.x-ox)<o.box.w/2+.82;if(!o.near&&player.boardActive<=0&&pwr.jetpack<=0&&oz>o.box.d/2+.18&&oz<o.box.d/2+1.35&&((nearGap>.10&&nearGap<.88)||verticalNear)){o.near=true;save.stats.dodges=(save.stats.dodges||0)+1;score+=50*mult;bumpCombo(1);spawnBurst(player.x,1.5,-0.5,0x4ade80,8,0.9);floatText('NEAR MISS +'+(50*mult),'#4ade80');sfx.near();addFever(3.2);advanceMiniQuest('dodge');callout('NEAR MISS +50');}const obstacleDepthHit=Math.abs(oz)<o.box.d/2+.35, obstacleLaneHit=Math.abs(player.x-ox)<o.box.w/2+.3;const overheadSlidePass=!!o.box.isOverhead&&player.slide&&player.y<=.45;const overheadHit=!!o.box.isOverhead&&obstacleDepthHit&&obstacleLaneHit&&!overheadSlidePass&&player.y<o.box.yMax-.12&&pTop>o.box.yMin+.12;const boardGroundPass=player.boardActive>0&&!o.box.isOverhead&&!o.box.isRamp&&o.box.yMax<=1.55;const collisionTop=player.boardActive>0?player.y+1.65:pTop;const regularHit=!boardGroundPass&&!o.box.isRamp&&!o.box.isOverhead&&obstacleDepthHit&&obstacleLaneHit&&collisionTop>o.box.yMin+.12&&player.y<o.box.yMax-.72;if(overheadHit||regularHit){scene.remove(o.mesh);obstacles.splice(i,1);crashOrStumble();if(capture)return;continue;}const cullZ = o.box.isRamp ? (24 + (o.box.deckHalf||0)*2) : 20; if(oz>cullZ){scene.remove(o.mesh);obstacles.splice(i,1);}}
     for(let i=oncomingTrains.length-1;i>=0;i--){const tr=oncomingTrains[i];tr.mesh.position.z+=(speed+tr.speed)*dt;const tz=tr.mesh.position.z,tx=tr.mesh.position.x;const trainGap=Math.abs(player.x-tx)-1.45;if(!tr.near&&player.boardActive<=0&&pwr.jetpack<=0&&tz>tr.halfLen+.22&&tz<tr.halfLen+3.4&&trainGap>.10&&trainGap<.86){tr.near=true;save.stats.dodges=(save.stats.dodges||0)+1;score+=100*mult;bumpCombo(2);spawnBurst(player.x,1.6,-1,0x38bdf8,10,1.0);floatText('TRAIN NEAR MISS +'+(100*mult),'#38bdf8');sfx.near();addFever(3.8);advanceMiniQuest('dodge');callout('🚄 TRAIN NEAR MISS +100');}if(Math.abs(tz)<tr.halfLen+.4&&Math.abs(player.x-tx)<1.45&&(player.y<tr.height-.6||!player.doubleJumpUsed)){scene.remove(tr.mesh);oncomingTrains.splice(i,1);crashOrStumble();if(capture)return;continue;}if(tz>35){scene.remove(tr.mesh);oncomingTrains.splice(i,1);}}
     for(let i=coins.length-1;i>=0;i--){const c=coins[i];c.position.y=1.0;c.position.z+=speed*dt;c.rotation.y+=dt*4.5;if(pwr.magnet>0){const dx=player.x-c.position.x,dz=-c.position.z;if(Math.hypot(dx,dz)<9.5){const cap=Math.min(1,dt*10);c.position.x+=dx*cap;c.position.z+=dz*cap;}}if(Math.abs(c.position.z)<1.2&&Math.abs(c.position.x-player.x)<1.15&&Math.abs(c.position.y-(player.y+1.1))<1.35 && (player.y < 1.8 || c.position.y > 1.5 || pwr.magnet > 0)){runCoins++;streak++;streakT=1.6;bumpCombo(1);score+=Math.min(18,(6+Math.min(8,streak))*Math.min(2.5,mult));spawnBurst(c.position.x,c.position.y,c.position.z,0xffd426,5,0.65);if(streak>0&&streak%10===0)floatText('🔥 x'+comboMult+' COMBO!','#ff2e88');addFever(0.42);advanceMiniQuest('coin');sfx.coin(streak);scene.remove(c);coins.splice(i,1);continue;}if(c.position.z>18){scene.remove(c);coins.splice(i,1);}}
+    for(let i=huntTokens.length-1;i>=0;i--){const t=huntTokens[i];t.mesh.position.z+=speed*dt;t.mesh.rotation.y+=dt*1.8;t.ring.rotation.z+=dt*1.6;t.core.rotation.x+=dt*2.2;if(Math.abs(t.mesh.position.z)<1.45&&Math.abs(t.mesh.position.x-player.x)<1.35){runCoins+=150;huntCollected++;spawnBurst(t.mesh.position.x,1.8,t.mesh.position.z,0x38d9ff,18,1.1);floatText('WORLD HUNT '+huntCollected+'/3','#38d9ff');if(huntCollected>=3){runCoins+=600;score+=1200;huntCollected=0;floatText('WORLD HUNT COMPLETE +600 🪙','#ffd426');callout('🌐 WORLD HUNT COMPLETE!');}sfx.power();scene.remove(t.mesh);huntTokens.splice(i,1);continue;}if(t.mesh.position.z>18){scene.remove(t.mesh);huntTokens.splice(i,1);}}
     for(let i=pickups.length-1;i>=0;i--){const p=pickups[i];p.mesh.position.z+=speed*dt;p.mesh.position.y=1.45+Math.sin(now*0.006+i)*0.22;if(p.core)p.core.rotation.y+=dt*3.4;if(p.halo){p.halo.rotation.x+=dt*2.2;p.halo.rotation.y-=dt*2.6;}if(Math.abs(p.mesh.position.z)<1.35&&Math.abs(p.mesh.position.x-player.x)<1.25){const dur=8+((save.upgrades[p.type]||1)-1)*2;pwr[p.type]=dur;save.stats.powerups++;spawnBurst(p.mesh.position.x,p.mesh.position.y,p.mesh.position.z,0x18d2ff,12,1.1);floatText(p.type.toUpperCase()+'!','#18d2ff');sfx.power();callout(p.type.toUpperCase()+'!');scene.remove(p.mesh);pickups.splice(i,1);continue;}if(p.mesh.position.z>18){scene.remove(p.mesh);pickups.splice(i,1);}}
 
     if(streakT>0){streakT-=dt;if(streakT<=0)streak=0;} if(comboTimer>0){comboTimer=Math.max(0,comboTimer-dt);if(comboTimer===0)comboMult=1;}
