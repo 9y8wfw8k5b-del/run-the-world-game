@@ -6791,6 +6791,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         turnJunction.turned = true;
         buildCountry(turnJunction.targetCountry, true);
         if (biomeRushActive) applyBiomeRushOverlay();
+        if(routeMode==='rift_fusion'){const bn=document.getElementById('country-banner'),bt=document.getElementById('banner-title'),names={space:'SPACE',lava:'LAVA',crystal:'CRYSTAL CAVES',underwater:'UNDERWATER',neon:'NEON CITY'};if(bt)bt.textContent=names[biomeRushType]||'RIFT FUSION';if(bn){bn.classList.remove('hidden');clearTimeout(window._rtwRiftStopTimer);window._rtwRiftStopTimer=setTimeout(()=>bn.classList.add('hidden'),1450);}}
         spawnBurst(player.x, player.y + 1.8, -2, 0x38bdf8, 18, 1.4);
       }
       if (turnJunction.timer <= 0) {
