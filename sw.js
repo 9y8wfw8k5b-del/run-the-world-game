@@ -1,4 +1,4 @@
-const CACHE_NAME = 'run-the-world-gold-v27-19-precision-update';
+const CACHE_NAME = 'run-the-world-gold-v27-20-time-attack-chase';
 const CORE_ASSETS = [
   './',
   './index.html',
