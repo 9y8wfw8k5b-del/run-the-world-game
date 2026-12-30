@@ -6750,7 +6750,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       const p = Math.max(0, Math.min(1, 1 - (turnJunction.timer / turnJunction.dur)));
       warpPortal.visible = true;
       junctionCurve = 0;
-      warpPortal.position.z = -150 + p * 168;
+      warpPortal.position.z = -95 + p * 112;
       warpPortal.position.x = (turnJunction.dir || 1) * 2.2;
       warpPortal.position.y = 4.4;
       wpRingOuter.rotation.z += dt * 4.5;
