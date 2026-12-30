@@ -1,5 +1,5 @@
 {
-  "name": "RUN THE WORLD — GOLD v27.18 WORLD EVOLUTION",
+  "name": "RUN THE WORLD — GOLD v27.19 PRECISION UPDATE",
   "short_name": "RUN THE WORLD",
   "id": "./",
   "description": "RUN THE WORLD Gold v27.18 WORLD EVOLUTION",
@@ -17,13 +17,13 @@
       "purpose": "any"
     },
     {
-      "src": "./gorilla-icon-192.png?v=27.16",
+      "src": "./gorilla-icon-192.png?v=27.19",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./gorilla-icon-512.png?v=27.16",
+      "src": "./gorilla-icon-512.png?v=27.19",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
