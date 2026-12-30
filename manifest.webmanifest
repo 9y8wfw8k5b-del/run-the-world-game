@@ -2,7 +2,7 @@
   "name": "RUN THE WORLD — GOLD v27.16",
   "short_name": "RUN THE WORLD",
   "id": "./",
-  "description": "RUN THE WORLD Gold v27.16: Rift Fusion mode, longer country journeys, restored Info guide, Free Mode upgrades and stability fixes.",
+  "description": "RUN THE WORLD Gold v27.16: Rift Fusion biome preview, RUN letter hunt, jetpack model, expanded Free Mode cities, train double-jump challenge and gameplay polish.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
