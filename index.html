@@ -5079,7 +5079,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     startPanicT=2.4;
     sfx.roar();
     sfx.startMusic();
-    callout(save.lang==='tr'?'🦍 GORİL GELDİ! KAÇ!':'🦍 KONG ROARS! RUN!');
+    callout(routeMode==='blade_rush'?(save.lang==='tr'?'⚔️ BIÇAKLA BARİYERLERİ PARÇALA!':'⚔️ SLASH TO SHATTER BARRIERS!'):routeMode==='zero_g'?(save.lang==='tr'?'🪐 YERÇEKİMİ AZ! HAVADA KAL!':'🪐 LOW GRAVITY! STAY AIRBORNE!'):(save.lang==='tr'?'🦍 GORİL GELDİ! KAÇ!':'🦍 KONG ROARS! RUN!'));
     ['menu-main','menu-pause','menu-gameover'].forEach(id=>document.getElementById(id).classList.add('hidden'));
     document.getElementById('hud').classList.remove('hidden');
   }
