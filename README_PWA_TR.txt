@@ -1,11 +1,25 @@
-RUN THE WORLD — GOLD PWA PACKAGE v27.15 FUSION UPDATE
+RUN THE WORLD — GOLD PWA PACKAGE v27.16 FUSION UPDATE
 
 PAKET İÇERİĞİ
-- index.html: v27.15 FUSION UPDATE oyun sürümü
+- index.html: v27.16 FUSION UPDATE oyun sürümü
 - manifest.webmanifest: PWA adı, ekran modu ve 180/192/512 PNG ikonları
 - gorilla-icon-home-v2714.png: iPhone ana ekranı için yenilenmiş 180×180 ikon dosyası
-- sw.js: v27.15 çevrimdışı önbellek sürümü
+- sw.js: v27.16 çevrimdışı önbellek sürümü
 - gorilla-icon.svg / gorilla-icon-180.png / gorilla-icon-192.png / gorilla-icon-512.png: uygulama ikonları
+
+v27.16 WORLD EXPANSION — YENİLİKLER
+- Rift Fusion ilk portal geçişi artık run başında birikmiş eski sayaçla tetiklenmez; ilk geçiş 72 saniyeden önce gelmez.
+- Rift Fusion HUD etiketi artık BIOME RUSH değil RIFT FUSION gösterir.
+- UP NEXT tabelası portalın son yaklaşma bölümünde gizlenir; NEXT STOP ile çakışmaz.
+- Jetpack aktifken karakterin sırtında iki motorlu, alev animasyonlu jetpack modeli görünür.
+- Kaçan NPC'nin arkasındaki Kong daha geriden başlar ve ölçek animasyonuyla yumuşak şekilde sahneye girer.
+- Free Mode'da her ülkeye ek şehir blokları, ışıklı pencereler ve sokak lambaları eklendi; Almanya bölgesindeki boş/eksik landmark grubu düzeltildi.
+- Free Mode otomobilinin spoilerı gövdeye bağlanan ayaklarla yeniden konumlandırıldı.
+- Tren üstüne çıkmak için çift zıplama gerekir; tek zıplamayla tren çatısına konma engellendi.
+- Gölge çözünürlüğü ve bias ayarları iyileştirildi.
+- Daily Reward: 7 günlük ödül dizisi 120 / 220 / 360 / 550 / 800 / 1.200 / 1.800 coin olarak yükseltildi.
+- Yeni Subway-runner tarzı RUN THE WORLD HUNT: R, T, W harflerini topla; üç harfi tamamlayınca ekstra 600 coin ve skor kazan.
+- Dokunmatik kontrol düzenleme panelinin butonları ve açıklama alanı daha okunaklı hale getirildi.
 
 v27.14 GOLD — ÖNCEKİ YENİLİKLER
 - iPhone için doğrudan apple-touch-icon bağlantısı eklendi; Safari ana ekran ikonu goril PNG dosyasını kullanır.
@@ -40,12 +54,12 @@ v27.14 FINAL — ÖNCEKİ DÜZELTMELER
 - Görev ve haftalık başarı hedefleri zorlaştırıldı; ABD ve Güney Kore Free Mode dekorları ile Gear modelleri detaylandırıldı.
 - Info ekranı yalnızca sürüm adını gösterir; bildirimler ekranın alt tarafına taşındı.
 
-v27.15 FUSION UPDATE — YENİLİKLER
+v27.16 FUSION UPDATE — YENİLİKLER
 - Mirror shifting göstergesi Fever barından ayrılarak ekranın alt orta bölümüne taşındı.
 - Normal zıplama ve takla zıplaması aynı dikey hız, yükseklik ve iniş pozunu kullanır.
 - Mirror modundan Free Mode'a giriş/çıkışta ters ekran filtresi ve Mirror durumu temizlenir.
 - Ülkeler arası geçiş aralığı 48 saniyeye çıkarıldı; anlık geçiş kaldırıldı. Yaklaşan ülke adı “UP NEXT” olarak önceden görünür, varışta “NEXT STOP” aynı şekilde gösterilir.
-- Info ekranında oyunun açıklaması, oyun modları ve ipuçları geri getirildi; v27.15 sürüm adı ve Made by Metho alt satırı korunur.
+- Info ekranında oyunun açıklaması, oyun modları ve ipuçları geri getirildi; v27.16 sürüm adı ve Made by Metho alt satırı korunur.
 - K tuşuyla gizli Kong Easter Egg: özel efekt, Fever artışı ve bonus coin yağmuru.
 - Free Mode otomobili daha güçlü hızlanma, yüksek son hız, dönen tekerlekler, tampon, spoiler, yan aynalar ve egzoz ayrıntıları kazandı.
 - Free Mode antrenman bariyerleri ana oyundaki sarı-siyah şeritli bariyer modeline yaklaştırıldı; ülke portallarının içi ve yaklaşma alanı temizlendi.
@@ -59,7 +73,7 @@ KURULUM
 2. Siteyi HTTPS üzerinden açın.
 3. iPhone: Eski RUN THE WORLD ana ekran simgesini kaldırın. Safari'de siteyi yeniden açın, sayfayı yenileyin; ardından Paylaş > Ana Ekrana Ekle. Simge eski görünürse Safari sekmesini kapatıp siteyi yeniden açın ve ana ekrana tekrar ekleyin.
 4. Android/Chrome: Menü > Uygulamayı yükle / Ana ekrana ekle.
-5. Güncelleme sonrasında Service Worker yeni v27.15 önbelleğini kullanır.
+5. Güncelleme sonrasında Service Worker yeni v27.16 önbelleğini kullanır.
 
 ÖNEMLİ
 - Service Worker HTTPS veya localhost gerektirir.
