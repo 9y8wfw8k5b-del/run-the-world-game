@@ -1654,7 +1654,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, isMobileUA ? 1.25 : 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = isMobileUA ? 0.96 : 0.99;
+  renderer.toneMappingExposure = isMobileUA ? 1.00 : 1.04;
   if ('outputEncoding' in renderer && THREE.sRGBEncoding !== undefined) renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1666,15 +1666,15 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   const camera = new THREE.PerspectiveCamera(62, window.innerWidth/window.innerHeight, 0.05, 420);
   camera.position.set(0, 5.6, 11.4);
 
-  const hemi = new THREE.HemisphereLight(0xffffff, 0x475569, 1.16);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x475569, 1.20);
   const sun = new THREE.DirectionalLight(0xfff3dd, 1.32);
   sun.position.set(22, 42, 18); sun.castShadow = true; sun.shadow.bias = -0.00015; sun.shadow.normalBias = 0.045;
   sun.shadow.mapSize.set(isMobileUA ? 512 : 1024, isMobileUA ? 512 : 1024);
   sun.shadow.camera.near = 5; sun.shadow.camera.far = 140;
   const d = 32; sun.shadow.camera.left = -d; sun.shadow.camera.right = d; sun.shadow.camera.top = d; sun.shadow.camera.bottom = -d; sun.shadow.camera.updateProjectionMatrix();
-  const fill = new THREE.DirectionalLight(0x38bdf8, 0.34);
+  const fill = new THREE.DirectionalLight(0x38bdf8, 0.38);
   fill.position.set(-22, 16, -14);
-  const rim = new THREE.DirectionalLight(0xffb703, 0.24);
+  const rim = new THREE.DirectionalLight(0xffb703, 0.28);
   rim.position.set(0, 14, -36);
   scene.add(hemi, sun, fill, rim);
   function applyGraphicsQuality(level) {
