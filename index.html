@@ -5045,7 +5045,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       spawnBladeGate();
       callout('⚔️ BLADE RUSH • F/SLASH GATES!');
     }
-    worldTourActive=(routeMode==='world_tour'); worldTourTrophies=0; worldTourBottles=0; worldPortalCD=12.0; worldTourSpawnCD=3.8; wtTrophies.forEach(x=>scene.remove(x.mesh)); wtTrophies.length=0; wtBottles.forEach(x=>scene.remove(x.mesh)); wtBottles.length=0; WT_WORLD_GROUP.visible=worldTourActive; if(worldTourActive)buildWorldMapBase(); const startIdx=routeMode==='auto'?Math.max(0,Math.min(COUNTRIES.length-1,Number(save.lastCountryIdx)||0)):(routeMode==='fever'||routeMode==='mirror'||routeMode==='zigzag'||routeMode==='world_tour'||routeMode==='biome_rush')?0:routeMode==='random'?Math.floor(Math.random()*COUNTRIES.length):Number(routeMode);
+    worldTourActive=(routeMode==='world_tour'); worldTourTrophies=0; worldTourBottles=0; worldPortalCD=12.0; worldTourSpawnCD=3.8; wtTrophies.forEach(x=>scene.remove(x.mesh)); wtTrophies.length=0; wtBottles.forEach(x=>scene.remove(x.mesh)); wtBottles.length=0; WT_WORLD_GROUP.visible=worldTourActive; if(worldTourActive)buildWorldMapBase(); const startIdx=routeMode==='auto'?Math.max(0,Math.min(COUNTRIES.length-1,Number(save.lastCountryIdx)||0)):(routeMode==='fever'||routeMode==='mirror'||routeMode==='zigzag'||routeMode==='world_tour'||routeMode==='biome_rush'||routeMode==='rift_fusion')?0:routeMode==='random'?Math.floor(Math.random()*COUNTRIES.length):Number(routeMode);
     if(feverModeSelected){feverActive=999999;fever=100;const _fv=document.getElementById('fever-vignette');if(_fv)_fv.classList.add('on');}
     buildCountry(startIdx,true);
     if (biomeRushActive) applyBiomeRushOverlay();
@@ -6523,7 +6523,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     
     if (mode === 'freemode') {
       if (!freeDriving) firstPersonMode = true;
-      if(freeDriving){const accel=freeInput.up?30:(freeInput.down?-38:0);freeCarVelocity+=accel*dt;freeCarVelocity*=Math.pow((freeInput.up||freeInput.down)?0.995:0.91,dt*60);freeCarVelocity=Math.max(-12,Math.min(34,freeCarVelocity));}else freeCarVelocity=0;
+      if(freeDriving){const accel=freeInput.up?36:(freeInput.down?-42:0);freeCarVelocity+=accel*dt;freeCarVelocity*=Math.pow((freeInput.up||freeInput.down)?0.995:0.91,dt*60);freeCarVelocity=Math.max(-14,Math.min(42,freeCarVelocity));}else freeCarVelocity=0;
       const spd = freeDriving ? freeCarVelocity : 13.5;
       const turnSpd = freeDriving ? (0.55+Math.min(1.25,Math.abs(freeCarVelocity)/22))*Math.min(1,Math.abs(freeCarVelocity)/3) : 2.4;
       if (freeInput.left) freeYaw += turnSpd * dt;
