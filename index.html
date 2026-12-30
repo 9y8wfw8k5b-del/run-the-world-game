@@ -5095,7 +5095,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     if(routeMode==='zero_g')callout('🪐 ZERO-G FLIP • BOUNCE & FLIP!');
     if(routeMode==='blade_rush')callout('⚔️ BLADE BREAKER • SLASH BARRIERS!');
     mode='playing';
-    if(!biomeRushActive)save.stats.countryVisits=(save.stats.countryVisits||0)+1;
+    if(routeMode==='auto'&&!biomeRushActive&&!save.unlockedCountries.includes(countryIdx)){save.unlockedCountries.push(countryIdx);toast('🌍 Unlocked: '+(COUNTRIES[countryIdx].name.en||COUNTRIES[countryIdx].id));syncRouteButtons();}
+    if(!biomeRushActive&&routeMode==='auto')save.stats.countryVisits=(save.stats.countryVisits||0)+1;
     persist();
     syncFpButton();
     startPanicT=2.4;
