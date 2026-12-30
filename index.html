@@ -1120,10 +1120,10 @@ window.addEventListener('error', function(e) {
       <div class="display" style="font-size:20px;color:#ffd426">INFO</div>
       <button data-close="modal-info" class="btn-comic" style="background:#ef4444;width:34px;height:34px;font-size:14px">✕</button>
     </div>
-    <div id="info-overview" style="font-size:13px;font-weight:750;line-height:1.6;color:#e2e8f0">RUN THE WORLD is a 3D endless runner. Dodge trains and barriers, jump, slide, collect coins and escape Kong.</div>
+    <div id="info-overview" style="font-size:13px;font-weight:750;line-height:1.6;color:#e2e8f0;white-space:pre-line">RUN THE WORLD is a 3D endless runner. Dodge trains and barriers, jump, slide, collect coins and escape Kong.</div>
     <div style="height:1px;background:rgba(255,255,255,.16)"></div>
-    <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.65;color:#cbd5e1">World Tour, Free Mode, Biome Rush, Fever, Mirror and Zigzag modes.</div>
-    <div id="info-extra" style="font-size:11px;font-weight:650;line-height:1.65;color:#94a3b8;padding:10px;border-radius:12px;background:rgba(15,23,42,.65)">Game tips and mode guide.</div>
+    <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.72;color:#cbd5e1;white-space:pre-line">World Tour, Free Mode, Biome Rush, Fever, Mirror and Zigzag modes.</div>
+    <div id="info-extra" style="font-size:11px;font-weight:650;line-height:1.72;color:#cbd5e1;padding:12px;border-radius:12px;background:rgba(15,23,42,.65);white-space:pre-line">Game tips and mode guide.</div>
     <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.16 WORLD EXPANSION</div>
     <div style="font-size:10px;color:#94a3b8;font-weight:800;text-align:center">Made by Metho</div>
   </div>
@@ -5468,7 +5468,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     if(r!=='auto'&&r!=='random'&&r!=='fever'&&r!=='mirror'&&r!=='zigzag'&&r!=='biome_rush'&&r!=='rift_fusion'&&r!=='zero_g'&&r!=='blade_rush'&&r!=='world_tour'&&!isCountryUnlocked(Number(r))){toast('Locked! Unlock by playing.',false);return;}
     document.querySelectorAll('.route-btn').forEach(x=>x.classList.remove('active'));
     b.classList.add('active');routeMode=r;
-    if(routeMode==='world_tour'){buildWorldMapBase();WT_WORLD_GROUP.visible=true;toast('🌐 World Tour ready! Random portals active.');}else{WT_WORLD_GROUP.visible=false;if(routeMode!=='auto'&&routeMode!=='random'&&routeMode!=='fever'&&routeMode!=='mirror'&&routeMode!=='zigzag'&&routeMode!=='biome_rush'&&routeMode!=='rift_fusion')buildCountry(Number(routeMode),false);}
+    if(routeMode==='world_tour'){buildWorldMapBase();WT_WORLD_GROUP.visible=true;toast('🌐 World Tour ready! Random portals active.');}else{WT_WORLD_GROUP.visible=false;if(routeMode!=='auto'&&routeMode!=='random'&&routeMode!=='fever'&&routeMode!=='mirror'&&routeMode!=='zigzag'&&routeMode!=='biome_rush'&&routeMode!=='rift_fusion'&&routeMode!=='zero_g'&&routeMode!=='blade_rush')buildCountry(Number(routeMode),false);}
   });
   document.getElementById('btn-crew').onclick=()=>{document.getElementById('modal-crew').classList.remove('hidden');const r=pCanvas.getBoundingClientRect();if(pRen){pRen.setSize(r.width||320,210,false);}pCam.aspect=(r.width||320)/210;pCam.updateProjectionMatrix();refreshPreview(save.selectedChar);renderCrew();};
   document.getElementById('btn-prev-skin').onclick=()=>{save.altSkins[prevId]=!save.altSkins[prevId];persist();rebuildHero();refreshPreview(prevId);};
@@ -8327,8 +8327,8 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
     const infoTitle=document.querySelector('#modal-info .display');if(infoTitle)infoTitle.textContent=rtwT('info');
     const infoRow=RTW_INFO_ROWS[save.lang]||RTW_INFO_ROWS.en;
     const infoOverview=document.getElementById('info-overview');if(infoOverview)infoOverview.textContent=infoRow[0];
-    const infoModes=document.getElementById('info-modes');if(infoModes)infoModes.textContent=infoRow[1];
-    const infoExtra=document.getElementById('info-extra');if(infoExtra){infoExtra.textContent=infoRow[2]||'';}
+    const infoModes=document.getElementById('info-modes');if(infoModes)infoModes.textContent=infoRow[1].replace(/ (COUNTRY|MIX|FEVER|MIRROR|ZIGZAG|BIOME RUSH|RIFT FUSION|ZERO-G FLIP|BLADE BREAKER|WORLD TOUR|FREE MODE|ÜLKE SEÇİMİ):/g,'\n$1:').replace(/ — /g,'\n\n— ');
+    const infoExtra=document.getElementById('info-extra');if(infoExtra){infoExtra.textContent=(infoRow[2]||'').replace(/ (CONTROLS|KONTROLLER):/g,'\n\n$1:').replace(/ — /g,'\n\n— ');}
     const qualityRow=RTW_QUALITY_ROWS[save.lang]||RTW_QUALITY_ROWS.en;
     const qualityLabel=document.getElementById('rtw-quality-label');if(qualityLabel)qualityLabel.textContent=qualityRow[0];
     const qualitySel=document.getElementById('rtw-quality-select');if(qualitySel){const opts=qualitySel.options;for(let qi=0;qi<opts.length;qi++)opts[qi].textContent=qualityRow[qi+1];}
