@@ -3465,7 +3465,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
 
     const torso = new THREE.Mesh(new THREE.BoxGeometry(.78,1.14,.46),hoodM); torso.position.y=1.54; torso.castShadow = false; pivot.add(torso);
     const chestTrim = new THREE.Mesh(new THREE.BoxGeometry(.99,.16,.61),accM); chestTrim.position.y=1.85; pivot.add(chestTrim);
-    const backPanel = new THREE.Mesh(new THREE.BoxGeometry(.30,.34,.07),new THREE.MeshStandardMaterial({color:0x334155,metalness:.28,roughness:.62})); backPanel.position.set(0,1.52,.285); backPanel.visible = gearId !== 'none'; pivot.add(backPanel);
+    const backPanel = new THREE.Mesh(new THREE.BoxGeometry(.30,.34,.07),new THREE.MeshStandardMaterial({color:0x334155,metalness:.28,roughness:.62})); backPanel.position.set(0,1.52,.285); backPanel.visible = false; pivot.add(backPanel);
     const head = new THREE.Mesh(new THREE.SphereGeometry(.41,16,16),skinM); head.position.y=2.3; head.castShadow = false; pivot.add(head);
 
     if (ch.gear==='cap'){const c=new THREE.Mesh(new THREE.CylinderGeometry(.42,.43,.24,16),accM);c.position.y=2.52;pivot.add(c);}
@@ -3523,7 +3523,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       const f2=f1.clone(); f2.position.x=0.20;
       gearAnchor.add(t1,t2,f1,f2);
     }
-    if(gearId!=='none'){
+    if(false && gearId!=='none'){
       const gearShellColor=gearId==='rainbow'?0x312e81:gearId==='wings'?0x0e7490:gearId==='solar'?0x92400e:gearId==='halo'?0x6d28d9:0x334155; const shellMat=new THREE.MeshStandardMaterial({color:gearShellColor,metalness:.52,roughness:.36,emissive:gearId==='rainbow'?0x7e22ce:0x0f172a,emissiveIntensity:.12});
       const shell=new THREE.Mesh(new THREE.BoxGeometry(.62,.72,.20),shellMat);shell.position.set(0,1.48,.42);gearAnchor.add(shell);
       const spine=new THREE.Mesh(new THREE.BoxGeometry(.12,.78,.24),new THREE.MeshStandardMaterial({color:gearId==='rainbow'?0xffd426:0x94a3b8,metalness:.88,roughness:.2}));spine.position.set(0,1.48,.55);gearAnchor.add(spine);
@@ -8324,7 +8324,7 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
     tr:[
       "RUN THE WORLD, 3D bir sonsuz koşu oyunudur. Şerit değiştir, zıpla, kay, trenlerden ve bariyerlerden kaç, coin topla ve Kong'dan kurtul. Her ülke; kendine özgü manzara, mimari, ışık, hava ve müzik atmosferiyle tasarlandı. Koşucunu, board'unu, bıçağını ve gear ekipmanlarını geliştir.",
       "OYUN MODLARI — ALL: Kayıtlı/son ülkenden başlar. Portal geçişleriyle ülkeden ülkeye ilerlersin ve ulaştığın ülkeler açılır. ÜLKE SEÇİMİ: Tek bir ülke seçersen sadece o ülkede koşarsın; otomatik ülke değişimi olmaz. MIX: Her koşuda rastgele bir başlangıç ülkesi. FEVER: Daha hızlı, çılgın ve puan bonuslu koşu. MIRROR: Görüntü yönü ters çevrilir. ZIGZAG: Ani şerit değiştiren bariyerlerle refleks modu. BIOME RUSH: Uzay, lav, kristal, su altı ve neon gibi fantastik biyomlara geçiş. RIFT FUSION: Daha uzun aralıklarla zincirleme biyom geçişleri; HUD'da sürekli RIFT FUSION yazar. ZERO-G FLIP: Düşük yerçekimi, daha uzun havada kalma ve otomatik yükselme darbeleri. BLADE BREAKER: Birinci şahıs bıçak modu; normal bariyerleri keserek parçalayabilir, puan kazanırsın. Trenler ASLA kırılamaz. WORLD TOUR: Italy Final'i geçince açılır; dünya portallarında kupa ve şişe topla. FREE MODE: Ülke merkezini keşfet, araba sür, portalları kullan ve bıçak antrenmanı yap.",
-      "ÜLKELER VE KİLİTLER — Yeni kayıtta Brezilya dahil bütün ülke kutuları kilitli görünür. İlk koşunu ALL ile başlat; başlangıç ülkesine ulaştığında o ülke açılır. Sonra Brezilya'yı seçersen yalnızca Brezilya'da oynarsın. ALL, portal geçişleriyle ülkeler arasında ilerlediğin ana rotadır. MIX rastgele ülke seçer. Free Mode portalları açık merkezde istediğin ülkeyi keşfetmeni sağlar; ziyaret ettiğin ülke burada da açılabilir. ALL ise koşu sırasında portal geçişleriyle otomatik olarak ülkeden ülkeye ilerleyen ana rotadır. KONTROLLER — ←/→ veya A/D: şerit değiştir. ↑/Space/W: zıpla (tekrar basarak çift zıpla). ↓/S: kay. V: birinci/üçüncü şahıs. B veya çift dokunma: hoverboard. F / Slash: Blade Breaker'da bıçak saldırısı. Mobilde ekrandaki tuşları ve Touch Control ayarını kullan."
+      "ÜLKELER VE KİLİTLER — Yeni kayıtta Brezilya dahil bütün ülke kutuları kilitli görünür. İlk koşunu ALL ile başlat; başlangıç ülkesine ulaştığında o ülke açılır. Sonra Brezilya'yı seçersen yalnızca Brezilya'da oynarsın. ALL, portal geçişleriyle ülkeler arasında ilerlediğin ana rotadır. MIX rastgele ülke seçer. Free Mode portalları açık merkezde istediğin ülkeyi keşfetmeni sağlar; ziyaret ettiğin ülke burada da açılabilir. ALL ise koşu sırasında portal geçişleriyle otomatik olarak ülkeden ülkeye ilerleyen ana rotadır. EKİPMAN VE GELİŞİM: Crew ve Shop'tan karakter, board, bıçak ve kozmetik gear seç; power-up geliştirmeleriyle koşunu güçlendir. HAVA VE GÖRSELLER: Ülkeye ve biyoma göre yağmur, kar, toz, gece ışıkları, sis ve özel şehir simgeleri değişir. KONTROLLER — ←/→ veya A/D: şerit değiştir. ↑/Space/W: zıpla (tekrar basarak çift zıpla). ↓/S: kay. V: birinci/üçüncü şahıs. B veya çift dokunma: hoverboard. F / Slash: Blade Breaker'da bıçak saldırısı. Mobilde ekrandaki tuşları ve Touch Control ayarını kullan."
     ]
   };
   function rtwApplyExtraLanguageUI(){
@@ -8333,7 +8333,7 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
     const infoRow=RTW_INFO_ROWS[save.lang]||RTW_INFO_ROWS.en;
     const infoOverview=document.getElementById('info-overview');if(infoOverview)infoOverview.textContent=infoRow[0];
     const infoModes=document.getElementById('info-modes');if(infoModes)infoModes.textContent=infoRow[1].replace(/ (COUNTRY|MIX|FEVER|MIRROR|ZIGZAG|BIOME RUSH|RIFT FUSION|ZERO-G FLIP|BLADE BREAKER|WORLD TOUR|FREE MODE|ÜLKE SEÇİMİ):/g,'\n$1:').replace(/ — /g,'\n\n— ');
-    const infoExtra=document.getElementById('info-extra');if(infoExtra){infoExtra.textContent=(infoRow[2]||'').replace(/ (CONTROLS|KONTROLLER):/g,'\n\n$1:').replace(/ — /g,'\n\n— ');}
+    const infoExtra=document.getElementById('info-extra');if(infoExtra){infoExtra.textContent=(infoRow[2]||'').replace(/ (GEAR & PROGRESSION|WEATHER & VISUALS|CONTROLS|EKİPMAN VE GELİŞİM|HAVA VE GÖRSELLER|KONTROLLER):/g,'\n\n$1:').replace(/ — /g,'\n\n— ');}
     const qualityRow=RTW_QUALITY_ROWS[save.lang]||RTW_QUALITY_ROWS.en;
     const qualityLabel=document.getElementById('rtw-quality-label');if(qualityLabel)qualityLabel.textContent=qualityRow[0];
     const qualitySel=document.getElementById('rtw-quality-select');if(qualitySel){const opts=qualitySel.options;for(let qi=0;qi<opts.length;qi++)opts[qi].textContent=qualityRow[qi+1];}
