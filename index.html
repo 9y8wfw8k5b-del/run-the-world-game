@@ -1733,13 +1733,16 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
 
   function setAtmosphereWeather(theme) {
     if (!atmosphereFx) return;
-    const cold = theme === 'arctic' || theme === 'mountains' || theme === 'russia' || theme === 'norway';
-    const wet = theme === 'philippines' || theme === 'vietnam' || theme === 'coast' || theme === 'greece';
-    const dry = theme === 'desert' || theme === 'savanna' || theme === 'morocco' || theme === 'cappadocia';
+    const cold = ['arctic','mountains','russia','norway','canada','swiss'].includes(theme);
+    const wet = ['philippines','vietnam','coast','greece','indonesia','bangkok','terracotta','italy'].includes(theme);
+    const dry = ['desert','savanna','morocco','cappadocia','peru','south_africa'].includes(theme);
     atmosphereFx.kind = cold ? 'snow' : (wet ? 'rain' : (dry ? 'dust' : 'clear'));
     atmosphereFx.rain.visible = atmosphereFx.kind === 'rain';
     atmosphereFx.snow.points.visible = atmosphereFx.kind === 'snow';
     atmosphereFx.dust.points.visible = atmosphereFx.kind === 'dust';
+    if(atmosphereFx.kind==='rain'){atmosphereFx.rain.material.color.setHex(theme==='bangkok'||theme==='indonesia'?0x7dd3fc:0xb8e8ff);atmosphereFx.rain.material.opacity=theme==='vietnam'||theme==='philippines'||theme==='bangkok'?.38:.27;}
+    if(atmosphereFx.kind==='snow'){atmosphereFx.snow.points.material.color.setHex(theme==='arctic'?0xe0f2fe:0xffffff);atmosphereFx.snow.points.material.opacity=.82;}
+    if(atmosphereFx.kind==='dust'){atmosphereFx.dust.points.material.color.setHex(theme==='morocco'||theme==='cappadocia'?0xfbbf24:0xd6a46b);atmosphereFx.dust.points.material.opacity=.48;}
   }
 
   function updateAtmosphereWeather(dt, now) {
@@ -3717,6 +3720,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     const model = cloneSkinned(gltf.scene);
     const tint = chMeta ? new THREE.Color(chMeta.hoodie) : null;
     model.traverse(o=>{
+      const nodeName=String(o.name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+      if(nodeName.includes('jetpack')||nodeName.includes('backpack')||nodeName.includes('backpackprop')){o.visible=false;return;}
       if(o.isMesh){
         o.castShadow=false;
         o.receiveShadow=false;
