@@ -6862,6 +6862,35 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       el.style.background = 'linear-gradient(90deg, #ff004c, #ff8a00, #ffe600, #00e676, #00b0ff, #b388ff)';
     });
     const u=player.group.userData;
+    // Physical twin-engine jetpack rig: appears only while the jetpack power-up is active.
+    let jetpackModel=u.rtwJetpackModel;
+    if(pwr.jetpack>0){
+      if(!jetpackModel){
+        jetpackModel=new THREE.Group();
+        const jpShell=new THREE.MeshStandardMaterial({color:0x334155,metalness:.78,roughness:.28});
+        const jpEdge=new THREE.MeshStandardMaterial({color:0x94a3b8,metalness:.88,roughness:.2});
+        const jpGlow=new THREE.MeshStandardMaterial({color:0xf97316,emissive:0xea580c,emissiveIntensity:1.2,metalness:.18,roughness:.28});
+        const jpFlame=new THREE.MeshBasicMaterial({color:0xffb347,transparent:true,opacity:.82,depthWrite:false});
+        const plate=new THREE.Mesh(new THREE.BoxGeometry(.82,.86,.18),jpShell);plate.position.set(0,1.16,.36);jetpackModel.add(plate);
+        const strap=new THREE.Mesh(new THREE.BoxGeometry(.94,.13,.22),jpEdge);strap.position.set(0,1.46,.25);jetpackModel.add(strap);
+        for(const side of [-1,1]){
+          const pod=new THREE.Mesh(new THREE.CylinderGeometry(.22,.25,1.12,12),jpShell);pod.position.set(side*.34,1.12,.42);jetpackModel.add(pod);
+          const cap=new THREE.Mesh(new THREE.SphereGeometry(.23,12,8),jpEdge);cap.scale.y=.35;cap.position.set(side*.34,1.70,.42);jetpackModel.add(cap);
+          const nozzle=new THREE.Mesh(new THREE.CylinderGeometry(.15,.19,.28,12),jpEdge);nozzle.position.set(side*.34,.53,.42);jetpackModel.add(nozzle);
+          const flame=new THREE.Mesh(new THREE.ConeGeometry(.17,.62,12),jpFlame);flame.rotation.x=Math.PI;flame.position.set(side*.34,.12,.42);jetpackModel.add(flame);
+          const glow=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8),jpGlow);glow.position.set(side*.34,.40,.42);jetpackModel.add(glow);
+        }
+        jetpackModel.userData.flames=jetpackModel.children.filter(o=>o.geometry&&o.geometry.type==='ConeGeometry');
+        jetpackModel.userData.glows=jetpackModel.children.filter(o=>o.material===jpGlow);
+        jetpackModel.userData.flameMaterial=jpFlame;
+        jetpackModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+        u.rtwJetpackModel=jetpackModel;player.group.add(jetpackModel);
+      }
+      jetpackModel.visible=true;
+      const pulse=.82+Math.sin(now*.025)*.18;
+      (jetpackModel.userData.flames||[]).forEach(fl=>{fl.scale.set(1,pulse,1);});
+      if(jetpackModel.userData.flameMaterial)jetpackModel.userData.flameMaterial.opacity=.62+Math.sin(now*.03)*.18;
+    } else if(jetpackModel) jetpackModel.visible=false;
     if(mode==='menu'){
       player.phase+=dt*10;u.la.rotation.x=Math.sin(player.phase)*.7;u.ra.rotation.x=-Math.sin(player.phase)*.7;u.ll.rotation.x=-Math.sin(player.phase)*.85;u.rl.rotation.x=Math.sin(player.phase)*.85;
       const a=now*.0004;camera.position.set(Math.sin(a)*6.8,4.9,11.2);camera.lookAt(0,1.7,-12);
