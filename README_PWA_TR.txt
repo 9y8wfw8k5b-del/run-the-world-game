@@ -1,13 +1,13 @@
-RUN THE WORLD — GOLD PWA PACKAGE v27.16 FUSION UPDATE
+RUN THE WORLD — GOLD PWA PACKAGE v27.17 FUSION UPDATE
 
 PAKET İÇERİĞİ
-- index.html: v27.16 FUSION UPDATE oyun sürümü
+- index.html: v27.17 FUSION UPDATE oyun sürümü
 - manifest.webmanifest: PWA adı, ekran modu ve 180/192/512 PNG ikonları
 - gorilla-icon-home-v2714.png: iPhone ana ekranı için yenilenmiş 180×180 ikon dosyası
-- sw.js: v27.16 çevrimdışı önbellek sürümü
+- sw.js: v27.17 çevrimdışı önbellek sürümü
 - gorilla-icon.svg / gorilla-icon-180.png / gorilla-icon-192.png / gorilla-icon-512.png: uygulama ikonları
 
-v27.16 WORLD EXPANSION — YENİLİKLER
+v27.17 WORLD EXPANSION — YENİLİKLER
 - Rift Fusion ilk portal geçişi artık run başında birikmiş eski sayaçla tetiklenmez; ilk geçiş 72 saniyeden önce gelmez.
 - Rift Fusion HUD etiketi artık BIOME RUSH değil RIFT FUSION gösterir.
 - Rift Fusion portalı yaklaşırken bir sonraki biyom önceden seçilir ve UP NEXT tabelasında doğru isim gösterilir; varışta kısa NEXT STOP kartı görünür.
@@ -55,12 +55,12 @@ v27.14 FINAL — ÖNCEKİ DÜZELTMELER
 - Görev ve haftalık başarı hedefleri zorlaştırıldı; ABD ve Güney Kore Free Mode dekorları ile Gear modelleri detaylandırıldı.
 - Info ekranı yalnızca sürüm adını gösterir; bildirimler ekranın alt tarafına taşındı.
 
-v27.16 FUSION UPDATE — YENİLİKLER
+v27.17 FUSION UPDATE — YENİLİKLER
 - Mirror shifting göstergesi Fever barından ayrılarak ekranın alt orta bölümüne taşındı.
 - Normal zıplama ve takla zıplaması aynı dikey hız, yükseklik ve iniş pozunu kullanır.
 - Mirror modundan Free Mode'a giriş/çıkışta ters ekran filtresi ve Mirror durumu temizlenir.
 - Ülkeler arası geçiş aralığı 48 saniyeye çıkarıldı; anlık geçiş kaldırıldı. Yaklaşan ülke adı “UP NEXT” olarak önceden görünür, varışta “NEXT STOP” aynı şekilde gösterilir.
-- Info ekranında oyunun açıklaması, oyun modları ve ipuçları geri getirildi; v27.16 sürüm adı ve Made by Metho alt satırı korunur.
+- Info ekranında oyunun açıklaması, oyun modları ve ipuçları geri getirildi; v27.17 sürüm adı ve Made by Metho alt satırı korunur.
 - K tuşuyla gizli Kong Easter Egg: özel efekt, Fever artışı ve bonus coin yağmuru.
 - Free Mode otomobili daha güçlü hızlanma, yüksek son hız, dönen tekerlekler, tampon, spoiler, yan aynalar ve egzoz ayrıntıları kazandı.
 - Free Mode antrenman bariyerleri ana oyundaki sarı-siyah şeritli bariyer modeline yaklaştırıldı; ülke portallarının içi ve yaklaşma alanı temizlendi.
@@ -69,12 +69,25 @@ v27.16 FUSION UPDATE — YENİLİKLER
 - Gölge bias/normalBias, gölge kamera alanı ve mobil gölge çözünürlüğü ayarlandı; mobil render ölçeği iyileştirildi.
 - Yeni RIFT FUSION modu: Biome Rush biyomları, Zigzag engelleri ve düzenli meteor yağmurunu bir araya getirir.
 
+v27.17 RIFT & ARCADE — YENİLİKLER
+- Yeni profilde Brezilya dahil bütün ülke kutuları kilitli başlar. ALL ile ilk koşuya girince ulaşılan ülke açılır.
+- Ülke seçimi tek ülkeye sabitlenir: Brezilya seçilirse yalnızca Brezilya'da oynanır. ALL ülke portal geçişleriyle sıradaki ülkeye ilerler; MIX rastgele başlangıç ülkesi seçer. Free Mode portalları keşif içindir.
+- ZERO-G FLIP modu: düşük yerçekimi, daha uzun sıçrama ve otomatik havada yükselme darbeleri.
+- BLADE BREAKER modu: birinci şahıs bıçak saldırısıyla normal bariyerleri parçala, bonus puan ve parçacık efektleri kazan. Trenler kırılamaz.
+- Bazı tren dalgaları artık iki ayrı şeritte eş zamanlı gelir; geçiş alanları yine kontrol edilir.
+- Rift Fusion'da biyom adı popup'ı kaldırıldı; HUD'da RIFT FUSION etiketi sabit kalır.
+- Kaçan NPC'nin arkasındaki Kong artık küçükten büyüyerek belirmez; tam boyutuyla, akıcı koşu animasyonuyla görünür.
+- Gear/karakter önizlemesinde gereksiz sırt çantası görünümü kaldırıldı; Soldier GLB içindeki jetpack/backpack adlı parçalar da preview'dan gizlenir.
+- Ülke hava durumu eşlemesi genişletildi: tropik ülkelerde yağmur, soğuk bölgelerde kar, kurak bölgelerde toz; renk/yoğunluk ülke temasına göre değişir.
+- Info ekranı artık oyunu, tüm modları, ülke kilitlerini, ALL/Brazil farkını, Free Mode portallarını ve kontrolleri ayrı bölümlerde satır satır açıklar.
+- Mod seçimindeki iki yeni modun başlangıç ülke seçimi ve Blade Breaker ilk şahıs ekipmanı bağlandı.
+
 KURULUM
 1. ZIP dosyasını açıp tüm dosyaları aynı web klasörüne yükleyin.
 2. Siteyi HTTPS üzerinden açın.
 3. iPhone: Eski RUN THE WORLD ana ekran simgesini kaldırın. Safari'de siteyi yeniden açın, sayfayı yenileyin; ardından Paylaş > Ana Ekrana Ekle. Simge eski görünürse Safari sekmesini kapatıp siteyi yeniden açın ve ana ekrana tekrar ekleyin.
 4. Android/Chrome: Menü > Uygulamayı yükle / Ana ekrana ekle.
-5. Güncelleme sonrasında Service Worker yeni v27.16 önbelleğini kullanır.
+5. Güncelleme sonrasında Service Worker yeni v27.17 önbelleğini kullanır.
 
 ÖNEMLİ
 - Service Worker HTTPS veya localhost gerektirir.
