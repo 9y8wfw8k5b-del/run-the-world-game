@@ -1227,7 +1227,7 @@ window.addEventListener('error', function(e) {
     ownedBlades:['karambit_neon'], selectedBlade:'karambit_neon',
     upgrades:{ magnet:1, jetpack:1, sneakers:1, shield:1, double:1, turbo:1 },
     claimedPacks:[], dailyStreak:0, lastDaily:'', cratePity:0, missionsDone:[], achievementsDone:[], missionDayKey:'', missionBase:null, achievementWeekKey:'', achievementBase:null,
-    stats:{ dist:0, coins:0, powerups:0, countries:[0], countryVisits:0, dodges:0, jumps:0, slides:0 }, unlockedCountries:[0], worldTourUnlocked:false, italyFinalCleared:false, trophies:0, bottles:0,
+    stats:{ dist:0, coins:0, powerups:0, countries:[0], countryVisits:0, dodges:0, jumps:0, slides:0 }, unlockedCountries:[], worldTourUnlocked:false, italyFinalCleared:false, trophies:0, bottles:0,
     sfx:0.42, music:0.26, curveTrack:false, zigzagMode:false, countryOrderVersion:COUNTRY_ORDER_VERSION
   };
   function loadSave() {
@@ -1242,7 +1242,7 @@ window.addEventListener('error', function(e) {
       ...fresh(), ...d,
       upgrades: { ...DEF.upgrades, ...(d.upgrades || {}) },
       stats: { ...DEF.stats, ...(d.stats || {}) },
-      unlockedCountries: Array.isArray(d.unlockedCountries) && d.unlockedCountries.length ? d.unlockedCountries.slice() : [0]
+      unlockedCountries: Array.isArray(d.unlockedCountries) ? d.unlockedCountries.slice() : []
     };
     // Preserve previously unlocked countries while appending four destinations; Italy remains last.
     const sourceCountryVersion = Number(d.countryOrderVersion) || 0;
@@ -1263,7 +1263,7 @@ window.addEventListener('error', function(e) {
       data.unlockedCountries = [...new Set(data.unlockedCountries.map(remap).filter(v => v >= 0 && v < 30))];
       const migratedLastCountry=remap(data.lastCountryIdx);
       data.lastCountryIdx=migratedLastCountry>=0&&migratedLastCountry<30?migratedLastCountry:0;
-      if (!data.unlockedCountries.includes(0)) data.unlockedCountries.unshift(0);
+      /* All countries, including Brazil, remain locked on a fresh profile. */
       if (Array.isArray(data.stats.countries)) data.stats.countries = [...new Set(data.stats.countries.map(remap).filter(v => v >= 0 && v < 29))];
       if (sourceCountryVersion < 5) {
         data.italyFinalCleared = Boolean(d.italyFinalCleared);
@@ -1282,13 +1282,12 @@ window.addEventListener('error', function(e) {
 
   
   function isCountryUnlocked(idx) {
-    if (idx === 0) return true;
     return Array.isArray(save.unlockedCountries) && save.unlockedCountries.includes(idx);
   }
   function syncRouteButtons() {
     document.querySelectorAll('.route-btn').forEach(b => {
       const r = b.dataset.route;
-      if (r === 'auto' || r === 'random' || r === 'fever' || r === 'mirror' || r === 'zigzag' || r === 'biome_rush' || r === 'rift_fusion') {
+      if (r === 'auto' || r === 'random' || r === 'fever' || r === 'mirror' || r === 'zigzag' || r === 'biome_rush' || r === 'rift_fusion' || r === 'zero_g' || r === 'blade_rush') {
         b.classList.remove('locked');
         b.style.opacity = '1';
         const oldBadge = b.querySelector('.lock-badge');
@@ -3441,6 +3440,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     }
     if (typeof bladeRushGates !== 'undefined' && bladeRushActive) {
       checkBladeRushSlash();
+      for(let oi=obstacles.length-1;oi>=0;oi--){const ob=obstacles[oi];if(ob.mesh&&['low','overhead','solid'].includes(ob.kind)&&Math.abs(ob.mesh.position.z)<5.2&&Math.abs(ob.mesh.position.x-player.x)<2.05){const x=ob.mesh.position.x,z=ob.mesh.position.z;scene.remove(ob.mesh);obstacles.splice(oi,1);spawnBurst(x,1.25,z,0x38d9ff,24,1.8);spawnBurst(x,1.65,z,0xffd426,14,1.2);score+=180;addFever(8);sfx.combo(2);floatText('⚔️ BARRIER SHATTER +180','#38d9ff');}}
     }
     const slashColors = [0xff2e88, 0x18d2ff, 0xffd426];
     const sCol = slashColors[fpSlashCombo % slashColors.length];
@@ -3462,7 +3462,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
 
     const torso = new THREE.Mesh(new THREE.BoxGeometry(.78,1.14,.46),hoodM); torso.position.y=1.54; torso.castShadow = false; pivot.add(torso);
     const chestTrim = new THREE.Mesh(new THREE.BoxGeometry(.99,.16,.61),accM); chestTrim.position.y=1.85; pivot.add(chestTrim);
-    const pack = new THREE.Mesh(new THREE.BoxGeometry(.72,.72,.34),accM); pack.position.set(0,1.5,.38); pivot.add(pack);
+    const backPanel = new THREE.Mesh(new THREE.BoxGeometry(.48,.62,.12),new THREE.MeshStandardMaterial({color:0x263449,metalness:.42,roughness:.48})); backPanel.position.set(0,1.52,.285); pivot.add(backPanel);
     const head = new THREE.Mesh(new THREE.SphereGeometry(.41,16,16),skinM); head.position.y=2.3; head.castShadow = false; pivot.add(head);
 
     if (ch.gear==='cap'){const c=new THREE.Mesh(new THREE.CylinderGeometry(.42,.43,.24,16),accM);c.position.y=2.52;pivot.add(c);}
@@ -4471,7 +4471,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
           runnerKongChaseState.side = runner.side;
           runnerKongChaseState.speed = runner.runSpeed + 2.8;
           runnerKongChaseState.age = 0;
-          runnerKongChaser.scale.setScalar(0.04);
+          runnerKongChaser.scale.setScalar(1.50);
         }
       }
 
@@ -4492,9 +4492,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         runnerKongChaser.visible = false;
       } else {
         const gait = Math.sin(now * 0.035 + state.age * 1.2);
-        const approach = THREE.MathUtils.smoothstep(state.age, 0, 2.45);
-        runnerKongChaser.scale.setScalar(0.04 + approach * 1.08);
-        runnerKongChaser.visible = state.age > 0.12;
+        runnerKongChaser.scale.setScalar(1.50);
+        runnerKongChaser.visible = true;
         runnerKongChaser.position.set(state.x, 0.03 + Math.abs(gait) * 0.12, state.z);
         runnerKongChaser.rotation.set(0.035 * gait, 0, state.side * 0.025);
         if (runnerKongLeftArm) runnerKongLeftArm.rotation.x = -1.10 + gait * 0.60;
@@ -4665,7 +4664,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         }
       }
       g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-      scene.add(g); obstacles.push({mesh:g,box,near:false});
+      scene.add(g); obstacles.push({mesh:g,box,near:false,kind});
     };
     for(let i=0;i<3;i++){
       if(i===free||laneHasLiveTrain(i)||Math.random()>=0.72)continue;
@@ -5028,7 +5027,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     syncFpButton();
     biomeRushActive = routeMode === 'biome_rush' || routeMode === 'rift_fusion'; pendingBiomeRushType=null;
     italyFinalStarted = false; italyFinalCleared = false; italyFinalStartDist = 0;
-    zeroGActive = false;
+    zeroGActive = routeMode === 'zero_g';
+    zeroGLiftCD = 0;
     fever=0;feverActive=0;coinRainT=0;newRecordCelebrated=false;feverHits=0;feverChromaBoost=0;mqProg=0;
     const _recordToast=document.getElementById('record-toast');
     if (_recordToast) { _recordToast._shown=false; _recordToast.classList.add('hidden'); _recordToast.textContent='🏁 Close to your best!'; }
@@ -5051,7 +5051,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     feverModeSelected = (routeMode === 'fever');
     mirrorModeSelected = (routeMode === 'mirror');
     zigzagModeActive = (routeMode === 'zigzag' || routeMode === 'rift_fusion');
-    bladeRushActive = false;
+    bladeRushActive = routeMode === 'blade_rush';
     clearBladeRushGates();
     if (bladeRushActive) {
       firstPersonMode = true;
@@ -5061,10 +5061,12 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       spawnBladeGate();
       callout('⚔️ BLADE RUSH • F/SLASH GATES!');
     }
-    worldTourActive=(routeMode==='world_tour'); worldTourTrophies=0; worldTourBottles=0; worldPortalCD=12.0; worldTourSpawnCD=3.8; wtTrophies.forEach(x=>scene.remove(x.mesh)); wtTrophies.length=0; wtBottles.forEach(x=>scene.remove(x.mesh)); wtBottles.length=0; WT_WORLD_GROUP.visible=worldTourActive; if(worldTourActive)buildWorldMapBase(); const startIdx=routeMode==='auto'?Math.max(0,Math.min(COUNTRIES.length-1,Number(save.lastCountryIdx)||0)):(routeMode==='fever'||routeMode==='mirror'||routeMode==='zigzag'||routeMode==='world_tour'||routeMode==='biome_rush'||routeMode==='rift_fusion')?0:routeMode==='random'?Math.floor(Math.random()*COUNTRIES.length):Number(routeMode);
+    worldTourActive=(routeMode==='world_tour'); worldTourTrophies=0; worldTourBottles=0; worldPortalCD=12.0; worldTourSpawnCD=3.8; wtTrophies.forEach(x=>scene.remove(x.mesh)); wtTrophies.length=0; wtBottles.forEach(x=>scene.remove(x.mesh)); wtBottles.length=0; WT_WORLD_GROUP.visible=worldTourActive; if(worldTourActive)buildWorldMapBase(); const startIdx=routeMode==='auto'?Math.max(0,Math.min(COUNTRIES.length-1,Number(save.lastCountryIdx)||0)):(routeMode==='fever'||routeMode==='mirror'||routeMode==='zigzag'||routeMode==='world_tour'||routeMode==='biome_rush'||routeMode==='rift_fusion'||routeMode==='zero_g'||routeMode==='blade_rush')?Math.max(0,Math.min(COUNTRIES.length-1,Number(save.lastCountryIdx)||0)):routeMode==='random'?Math.floor(Math.random()*COUNTRIES.length):Number(routeMode);
     if(feverModeSelected){feverActive=999999;fever=100;const _fv=document.getElementById('fever-vignette');if(_fv)_fv.classList.add('on');}
     buildCountry(startIdx,true);
     if (biomeRushActive) applyBiomeRushOverlay();
+    if(routeMode==='zero_g')callout('🪐 ZERO-G FLIP • BOUNCE & FLIP!');
+    if(routeMode==='blade_rush')callout('⚔️ BLADE BREAKER • SLASH BARRIERS!');
     mode='playing';
     if(!biomeRushActive)save.stats.countryVisits=(save.stats.countryVisits||0)+1;
     persist();
@@ -7565,7 +7567,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       const wo = document.getElementById('zigzag-whiteout');
       if (wo) wo.style.opacity = '0';
     }
-    trainCD-=dt;if(trainCD<=0){const l=Math.floor(Math.random()*3);if(l!==player.lane||Math.random()<(isItalyFinal?.75:.45))spawnOncomingTrain(l,Math.random()<.4?'cargo':'express');trainCD=isItalyFinal?Math.max(1.5,3.8-elapsed*.03):Math.max(2.6,6.2-elapsed*.035);}
+    trainCD-=dt;if(trainCD<=0){const l=Math.floor(Math.random()*3);if(l!==player.lane||Math.random()<(isItalyFinal?.75:.45)){spawnOncomingTrain(l,Math.random()<.4?'cargo':'express');if(Math.random()<.26)spawnOncomingTrain((l+1+Math.floor(Math.random()*2))%3,Math.random()<.38?'cargo':'express');}trainCD=isItalyFinal?Math.max(1.5,3.8-elapsed*.03):Math.max(2.6,6.2-elapsed*.035);}
 
     const pTop=player.y+(player.slide?1.05:2.25);
     for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];o.mesh.position.z+=speed*dt;const oz=o.mesh.position.z,ox=o.mesh.position.x;const nearGap=Math.abs(player.x-ox)-o.box.w/2;const clearedLow=o.box.yMax<=1.35&&player.y>o.box.yMax+.12;const clearedHigh=player.slide&&o.box.yMin>=1.2;const verticalNear=(clearedLow||clearedHigh)&&Math.abs(player.x-ox)<o.box.w/2+.82;if(!o.near&&player.boardActive<=0&&pwr.jetpack<=0&&oz>o.box.d/2+.18&&oz<o.box.d/2+1.35&&((nearGap>.10&&nearGap<.88)||verticalNear)){o.near=true;save.stats.dodges=(save.stats.dodges||0)+1;score+=50*mult;bumpCombo(1);spawnBurst(player.x,1.5,-0.5,0x4ade80,8,0.9);floatText('NEAR MISS +'+(50*mult),'#4ade80');sfx.near();addFever(3.2);advanceMiniQuest('dodge');callout('NEAR MISS +50');}const obstacleDepthHit=Math.abs(oz)<o.box.d/2+.35, obstacleLaneHit=Math.abs(player.x-ox)<o.box.w/2+.3;const overheadSlidePass=!!o.box.isOverhead&&player.slide&&player.y<=.45;const overheadHit=!!o.box.isOverhead&&obstacleDepthHit&&obstacleLaneHit&&!overheadSlidePass&&player.y<o.box.yMax-.12&&pTop>o.box.yMin+.12;const boardGroundPass=player.boardActive>0&&!o.box.isOverhead&&!o.box.isRamp&&o.box.yMax<=1.55;const collisionTop=player.boardActive>0?player.y+1.65:pTop;const regularHit=!boardGroundPass&&!o.box.isRamp&&!o.box.isOverhead&&obstacleDepthHit&&obstacleLaneHit&&collisionTop>o.box.yMin+.12&&player.y<o.box.yMax-.72;if(overheadHit||regularHit){scene.remove(o.mesh);obstacles.splice(i,1);crashOrStumble();if(capture)return;continue;}const cullZ = o.box.isRamp ? (24 + (o.box.deckHalf||0)*2) : 20; if(oz>cullZ){scene.remove(o.mesh);obstacles.splice(i,1);}}
