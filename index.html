@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./gorilla-icon-192.png?v=27.14">
 <link rel="icon" type="image/png" sizes="32x32" href="./gorilla-icon-home-v2714.png">
 <meta name="theme-color" content="#070b14">
-<title>RUN THE WORLD — v27.19 PRECISION UPDATE</title>
+<title>RUN THE WORLD — v27.20 TIME ATTACK & CHASE UPDATE</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -671,9 +671,17 @@
   #mirror-shatter-overlay.active { opacity: 1; }
 
 
-/* v27.19 compact mode grid and Info */
-#rtw-mode-grid .route-btn[data-route="biome_rush"],#rtw-mode-grid .route-btn[data-route="rift_fusion"],#rtw-mode-grid .route-btn[data-route="time_attack"]{grid-column:span 1!important}
-#rtw-mode-grid .route-btn[data-route="world_tour"]{grid-column:span 5!important}
+/* v27.20 balanced mode grid and Time Attack HUD */
+#rtw-mode-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#rtw-mode-grid .route-btn{grid-column:span 1!important;min-width:0!important;min-height:54px!important;padding:8px 5px!important}
+#rtw-mode-grid .route-btn[data-route="world_tour"]{grid-column:span 3!important}
+#time-attack-hud{position:absolute;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:40;width:min(150px,38vw);padding:7px 10px 8px;border:2px solid #fbbf24;border-radius:13px;background:rgba(8,13,27,.88);box-shadow:0 3px 0 #030712,0 0 18px rgba(251,191,36,.22);text-align:center;color:#fff;pointer-events:none}
+#time-attack-hud .ta-label{font-size:8px;font-weight:1000;letter-spacing:.16em;color:#fde68a}
+#time-attack-clock{font-size:25px;line-height:1.12;font-weight:1000;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 12px rgba(251,191,36,.4)}
+#time-attack-hud .ta-track{height:5px;margin-top:5px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden}
+#time-attack-fill{height:100%;width:100%;border-radius:9px;background:linear-gradient(90deg,#f59e0b,#fde047);transform-origin:left center}
+#time-attack-hud.urgent #time-attack-clock{color:#fb7185;animation:ta-pulse .55s infinite alternate}
+@keyframes ta-pulse{to{transform:scale(1.08);text-shadow:0 0 15px rgba(251,113,133,.8)}}
 #modal-info .comic-card{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;padding:15px!important;gap:8px!important}
 #info-overview{font-size:12px!important;line-height:1.45!important}
 #info-modes{font-size:11px!important;line-height:1.5!important}
@@ -795,6 +803,7 @@ window.addEventListener('error', function(e) {
 
 <div id="record-toast" class="hidden">🏁 Close to your best!</div>
 <div id="hud" class="hidden" style="position:fixed;inset:0;z-index:25;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between">
+  <div id="time-attack-hud" class="hidden" aria-live="off"><div class="ta-label">TIME ATTACK</div><div id="time-attack-clock">01:30</div><div class="ta-track"><div id="time-attack-fill"></div></div></div>
   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
     <div style="display:flex;flex-direction:column;gap:5px">
       <div id="hud-score-box" class="hud-glass">
@@ -946,7 +955,7 @@ window.addEventListener('error', function(e) {
 <button class="route-btn" data-route="zero_g" style="background:linear-gradient(135deg,rgba(14,165,233,.28),rgba(99,102,241,.30));border-color:#38bdf8"><span>🪐</span><span>ZERO-G FLIP</span></button>
 <button class="route-btn" data-route="blade_rush" style="background:linear-gradient(135deg,rgba(244,63,94,.28),rgba(245,158,11,.28));border-color:#fb7185"><span>⚔️</span><span>BLADE BREAKER</span></button>
 <button class="route-btn" data-route="biome_rush" style="background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(14,165,233,.3));border-color:#a78bfa"><span>🌀</span><span>BIOME RUSH</span></button>
-<button class="route-btn" data-route="rift_fusion" style="grid-column:span 2;background:linear-gradient(120deg,rgba(255,46,136,.30),rgba(124,58,237,.35),rgba(24,210,255,.30));border-color:#f0abfc"><span>🪐</span><span>RIFT FUSION</span></button>
+<button class="route-btn" data-route="rift_fusion" style="background:linear-gradient(120deg,rgba(255,46,136,.30),rgba(124,58,237,.35),rgba(24,210,255,.30));border-color:#f0abfc"><span>🪐</span><span>RIFT FUSION</span></button>
 <button class="route-btn" data-route="time_attack" style="background:linear-gradient(135deg,rgba(234,179,8,.28),rgba(249,115,22,.28));border-color:#fbbf24"><span>⏱️</span><span>TIME ATTACK</span></button>
 <button class="route-btn" data-route="world_tour" id="btn-route-world-tour" style="grid-column:span 5;background:linear-gradient(90deg,rgba(255,212,38,.25),rgba(255,46,136,.28),rgba(56,189,248,.25));border-color:#ffd426"><span>🌐 WORLD TOUR</span><span id="wt-trophy-badge" style="font-size:9px;color:#ffd426">🏆 0 • 🥤 0</span></button></div></div>
       </div>
@@ -1133,7 +1142,7 @@ window.addEventListener('error', function(e) {
     <div style="height:1px;background:rgba(255,255,255,.16)"></div>
     <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.72;color:#cbd5e1;white-space:pre-line">World Tour • Free Mode • Biome Rush • Rift Fusion • Zero-G Flip • Blade Breaker • Time Attack • Fever • Mirror • Zigzag</div>
     <div id="info-extra" class="hidden">Game tips and mode guide.</div>
-    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.19 PRECISION UPDATE</div>
+    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.20 TIME ATTACK & CHASE UPDATE</div>
     <div style="font-size:10px;color:#94a3b8;font-weight:800;text-align:center">Made by Metho</div>
   </div>
 </div>
@@ -3454,7 +3463,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     }
     if (typeof bladeRushGates !== 'undefined' && bladeRushActive) {
       checkBladeRushSlash();
-      for(let oi=obstacles.length-1;oi>=0;oi--){const ob=obstacles[oi];if(ob.mesh&&fpSlashT>0.08&&['low','overhead','solid'].includes(ob.kind)&&Math.abs(ob.mesh.position.z)<17.5&&Math.abs(ob.mesh.position.x-player.x)<2.35){const x=ob.mesh.position.x,z=ob.mesh.position.z;scene.remove(ob.mesh);obstacles.splice(oi,1);spawnBurst(x,.75,z,0x38d9ff,30,2.15);spawnBurst(x,1.55,z,0xffd426,22,1.8);spawnBurst(x,2.15,z,0xff2e88,12,1.3);score+=180;addFever(8);sfx.combo(2);floatText('⚔️ BARRIER SHATTER +180','#38d9ff');}}
+      for(let oi=obstacles.length-1;oi>=0;oi--){const ob=obstacles[oi];if(ob.mesh&&fpSlashT>0.08&&pwr.jetpack<=0&&player.y<0.55&&['low','overhead','solid'].includes(ob.kind)&&Math.abs(ob.mesh.position.z)<17.5&&Math.abs(ob.mesh.position.x-player.x)<2.35){const x=ob.mesh.position.x,z=ob.mesh.position.z;scene.remove(ob.mesh);obstacles.splice(oi,1);spawnBurst(x,.75,z,0x38d9ff,30,2.15);spawnBurst(x,1.55,z,0xffd426,22,1.8);spawnBurst(x,2.15,z,0xff2e88,12,1.3);score+=180;addFever(8);sfx.combo(2);floatText('⚔️ BARRIER SHATTER +180','#38d9ff');}}
     }
     const slashColors = [0xff2e88, 0x18d2ff, 0xffd426];
     const sCol = slashColors[fpSlashCombo % slashColors.length];
@@ -4413,7 +4422,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       runner.phase = Math.random() * 6.28;
       runner.root.position.set(runner.passX, 0, 4.8 + Math.random() * 1.1);
       runner.root.rotation.set(-0.035, 0, 0);
-      runner.root.scale.setScalar(1.30);
+      runner.root.scale.setScalar(1.0);
       runner.root.visible = true;
 
       // The next encounter waits until this one has fully left the screen.
@@ -4460,7 +4469,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       runner.root.rotation.x = runner.slideT > 0 ? 0.34 : (runner.jumpT > 0 ? -0.10 : -0.045 - Math.max(0, Math.sin(runner.phase)) * 0.025);
       runner.headGroup.position.y = runner.slideT > 0 ? 1.43 : 1.62;
       const distanceFade = THREE.MathUtils.clamp((-runner.root.position.z - 48) / 28, 0, 1);
-      runner.root.scale.setScalar(1.30 * (1 - distanceFade * 0.58));
+      runner.root.scale.setScalar(1.0 * (1 - distanceFade * 0.58));
 
       runner.phase += dt * 27.0;
       const stride = Math.sin(runner.phase);
@@ -4480,14 +4489,15 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
           runner.chaserActive = true;
           runner.chaserT = 0;
           // Kong begins behind the runner and uses almost exactly the same pace.
-          runner.chaserZ = runner.root.position.z + 26.0;
+          runner.chaserZ = runner.root.position.z + 66.0;
           runnerKongChaseState.active = true;
           runnerKongChaseState.x = runner.root.position.x;
           runnerKongChaseState.z = runner.chaserZ;
           runnerKongChaseState.side = runner.side;
           runnerKongChaseState.speed = runner.runSpeed + 2.8;
           runnerKongChaseState.age = 0;
-          runnerKongChaser.scale.setScalar(1.50);
+          runnerKongChaseState.targetZ = runner.root.position.z + 24.0;
+          runnerKongChaser.scale.setScalar(0.12);
         }
       }
 
@@ -4503,13 +4513,16 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       runnerKongChaseState.age += dt;
       runnerKongChaseState.z -= runnerKongChaseState.speed * dt;
       const state = runnerKongChaseState;
+      const chasedRunner=fleeingRunners.find(r=>r.chaserActive&&r.active);
+      if(chasedRunner)state.targetZ=chasedRunner.root.position.z+24.0;
+      state.z += (state.targetZ-state.z)*Math.min(1,dt*1.65);
       if (state.z < -160 || state.age > 8.0) {
         state.active = false;
         runnerKongChaser.visible = false;
       } else {
         const gait = Math.sin(now * 0.035 + state.age * 1.2);
-        runnerKongChaser.scale.setScalar(1.50);
-        runnerKongChaser.visible = true;
+        runnerKongChaser.scale.setScalar(1.12*Math.min(1,state.age/1.35));
+        runnerKongChaser.visible = state.age>0.08;
         runnerKongChaser.position.set(state.x, 0.03 + Math.abs(gait) * 0.12, state.z);
         runnerKongChaser.rotation.set(0.035 * gait, 0, state.side * 0.025);
         if (runnerKongLeftArm) runnerKongLeftArm.rotation.x = -1.10 + gait * 0.60;
@@ -5081,6 +5094,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     zigzagModeActive = (routeMode === 'zigzag' || routeMode === 'rift_fusion');
     bladeRushActive = routeMode === 'blade_rush';
     timeAttackActive = routeMode === 'time_attack'; timeAttackDuration = 90;
+    const taHud=document.getElementById('time-attack-hud');if(taHud){taHud.classList.toggle('hidden',!timeAttackActive);taHud.classList.remove('urgent');}
     clearBladeRushGates();
     if (bladeRushActive) {
       firstPersonMode = true;
@@ -5088,7 +5102,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       syncFpButton();
       callout(save.lang==='tr'?'⚔️ BIÇAK KIRICI • BARİYERLERİ PARÇALA!':'⚔️ BLADE BREAKER • SHATTER BARRIERS!');
     }
-    worldTourActive=(routeMode==='world_tour'); worldTourTrophies=0; worldTourBottles=0; worldPortalCD=12.0; worldTourSpawnCD=3.8; wtTrophies.forEach(x=>scene.remove(x.mesh)); wtTrophies.length=0; wtBottles.forEach(x=>scene.remove(x.mesh)); wtBottles.length=0; WT_WORLD_GROUP.visible=worldTourActive; if(worldTourActive)buildWorldMapBase(); const startIdx=routeMode==='auto'?Math.max(0,Math.min(COUNTRIES.length-1,Number(save.lastCountryIdx)||0)):(routeMode==='fever'||routeMode==='mirror'||routeMode==='zigzag'||routeMode==='world_tour'||routeMode==='biome_rush'||routeMode==='rift_fusion'||routeMode==='zero_g'||routeMode==='blade_rush'||routeMode==='time_attack')?Math.max(0,Math.min(COUNTRIES.length-1,Number(save.lastCountryIdx)||0)):routeMode==='random'?Math.floor(Math.random()*COUNTRIES.length):Number(routeMode);
+    worldTourActive=(routeMode==='world_tour'); worldTourTrophies=0; worldTourBottles=0; worldPortalCD=12.0; worldTourSpawnCD=3.8; wtTrophies.forEach(x=>scene.remove(x.mesh)); wtTrophies.length=0; wtBottles.forEach(x=>scene.remove(x.mesh)); wtBottles.length=0; WT_WORLD_GROUP.visible=worldTourActive; if(worldTourActive)buildWorldMapBase(); const startIdx=(routeMode==='random')?Math.floor(Math.random()*COUNTRIES.length):(['auto','fever','mirror','zigzag','world_tour','biome_rush','rift_fusion','zero_g','blade_rush','time_attack'].includes(routeMode)?0:Number(routeMode));
     if(feverModeSelected){feverActive=999999;fever=100;const _fv=document.getElementById('fever-vignette');if(_fv)_fv.classList.add('on');}
     buildCountry(startIdx,true);
     if (biomeRushActive) applyBiomeRushOverlay();
@@ -7079,7 +7093,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       }
     }
     elapsed+=dt;countryTimer+=dt;
-    if(timeAttackActive&&elapsed>=timeAttackDuration){finishGame();return;}
+    if(timeAttackActive){const left=Math.max(0,timeAttackDuration-elapsed);const clock=document.getElementById('time-attack-clock'),fill=document.getElementById('time-attack-fill'),panel=document.getElementById('time-attack-hud');if(clock)clock.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(Math.ceil(left%60)).padStart(2,'0');if(fill)fill.style.transform='scaleX('+Math.max(0,left/timeAttackDuration)+')';if(panel)panel.classList.toggle('urgent',left<=10);if(left<=0){finishGame();return;}}
     huntSpawnCD-=dt;if(huntSpawnCD<=0&&huntTokens.length<2&&mode==='playing'&&!capture){spawnHuntToken();huntSpawnCD=19+Math.random()*5;}
     if(invulnT>0)invulnT=Math.max(0,invulnT-dt);
     if(mistakes>0&&stumble<=0&&dist>0&&Math.floor(dist)%450===0){mistakes=Math.max(0,mistakes-1);}
@@ -7604,7 +7618,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
 
     const pTop=player.y+(player.slide?1.05:2.25);
     for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];o.mesh.position.z+=speed*dt;const oz=o.mesh.position.z,ox=o.mesh.position.x;const nearGap=Math.abs(player.x-ox)-o.box.w/2;const clearedLow=o.box.yMax<=1.35&&player.y>o.box.yMax+.12;const clearedHigh=player.slide&&o.box.yMin>=1.2;const verticalNear=(clearedLow||clearedHigh)&&Math.abs(player.x-ox)<o.box.w/2+.82;if(!o.near&&player.boardActive<=0&&pwr.jetpack<=0&&oz>o.box.d/2+.18&&oz<o.box.d/2+1.35&&((nearGap>.10&&nearGap<.88)||verticalNear)){o.near=true;save.stats.dodges=(save.stats.dodges||0)+1;score+=50*mult;bumpCombo(1);spawnBurst(player.x,1.5,-0.5,0x4ade80,8,0.9);floatText('NEAR MISS +'+(50*mult),'#4ade80');sfx.near();addFever(3.2);advanceMiniQuest('dodge');callout('NEAR MISS +50');}const obstacleDepthHit=Math.abs(oz)<o.box.d/2+.35, obstacleLaneHit=Math.abs(player.x-ox)<o.box.w/2+.3;
-      if(bladeRushActive&&o.breakable&&fpSlashT>0.08&&Math.abs(oz)<18&&Math.abs(player.x-ox)<o.box.w/2+1.05){scene.remove(o.mesh);obstacles.splice(i,1);spawnBurst(ox,1.0,oz,0x38d9ff,26,2.0);spawnBurst(ox,1.7,oz,0xffd426,18,1.6);score+=180;addFever(8);floatText('⚔️ BARRIER SHATTER +180','#38d9ff');continue;}const overheadSlidePass=!!o.box.isOverhead&&player.slide&&player.y<=.45;const overheadHit=!!o.box.isOverhead&&obstacleDepthHit&&obstacleLaneHit&&!overheadSlidePass&&player.y<o.box.yMax-.12&&pTop>o.box.yMin+.12;const boardGroundPass=player.boardActive>0&&!o.box.isOverhead&&!o.box.isRamp&&o.box.yMax<=1.55;const collisionTop=player.boardActive>0?player.y+1.65:pTop;const regularHit=!boardGroundPass&&!o.box.isRamp&&!o.box.isOverhead&&obstacleDepthHit&&obstacleLaneHit&&collisionTop>o.box.yMin+.12&&player.y<o.box.yMax-.72;if(overheadHit||regularHit){scene.remove(o.mesh);obstacles.splice(i,1);crashOrStumble();if(capture)return;continue;}const cullZ = o.box.isRamp ? (24 + (o.box.deckHalf||0)*2) : 20; if(oz>cullZ){scene.remove(o.mesh);obstacles.splice(i,1);}}
+      if(bladeRushActive&&o.breakable&&fpSlashT>0.08&&pwr.jetpack<=0&&player.y<0.55&&Math.abs(oz)<18&&Math.abs(player.x-ox)<o.box.w/2+1.05){scene.remove(o.mesh);obstacles.splice(i,1);spawnBurst(ox,1.0,oz,0x38d9ff,26,2.0);spawnBurst(ox,1.7,oz,0xffd426,18,1.6);score+=180;addFever(8);floatText('⚔️ BARRIER SHATTER +180','#38d9ff');continue;}const overheadSlidePass=!!o.box.isOverhead&&player.slide&&player.y<=.45;const overheadHit=!!o.box.isOverhead&&obstacleDepthHit&&obstacleLaneHit&&!overheadSlidePass&&player.y<o.box.yMax-.12&&pTop>o.box.yMin+.12;const boardGroundPass=player.boardActive>0&&!o.box.isOverhead&&!o.box.isRamp&&o.box.yMax<=1.55;const collisionTop=player.boardActive>0?player.y+1.65:pTop;const regularHit=!boardGroundPass&&!o.box.isRamp&&!o.box.isOverhead&&obstacleDepthHit&&obstacleLaneHit&&collisionTop>o.box.yMin+.12&&player.y<o.box.yMax-.72;if(overheadHit||regularHit){scene.remove(o.mesh);obstacles.splice(i,1);crashOrStumble();if(capture)return;continue;}const cullZ = o.box.isRamp ? (24 + (o.box.deckHalf||0)*2) : 20; if(oz>cullZ){scene.remove(o.mesh);obstacles.splice(i,1);}}
     for(let i=oncomingTrains.length-1;i>=0;i--){const tr=oncomingTrains[i];tr.mesh.position.z+=(speed+tr.speed)*dt;const tz=tr.mesh.position.z,tx=tr.mesh.position.x;const trainGap=Math.abs(player.x-tx)-1.45;if(!tr.near&&player.boardActive<=0&&pwr.jetpack<=0&&tz>tr.halfLen+.22&&tz<tr.halfLen+3.4&&trainGap>.10&&trainGap<.86){tr.near=true;save.stats.dodges=(save.stats.dodges||0)+1;score+=100*mult;bumpCombo(2);spawnBurst(player.x,1.6,-1,0x38bdf8,10,1.0);floatText('TRAIN NEAR MISS +'+(100*mult),'#38bdf8');sfx.near();addFever(3.8);advanceMiniQuest('dodge');callout('🚄 TRAIN NEAR MISS +100');}if(pwr.jetpack<=0&&Math.abs(tz)<tr.halfLen+.4&&Math.abs(player.x-tx)<1.45&&(player.y<tr.height-.6||!player.doubleJumpUsed)){scene.remove(tr.mesh);oncomingTrains.splice(i,1);crashOrStumble();if(capture)return;continue;}if(tz>35){scene.remove(tr.mesh);oncomingTrains.splice(i,1);}}
     for(let i=coins.length-1;i>=0;i--){const c=coins[i];c.position.y=1.0;c.position.z+=speed*dt;c.rotation.y+=dt*4.5;if(pwr.magnet>0){const dx=player.x-c.position.x,dz=-c.position.z;if(Math.hypot(dx,dz)<9.5){const cap=Math.min(1,dt*10);c.position.x+=dx*cap;c.position.z+=dz*cap;}}if(Math.abs(c.position.z)<1.2&&Math.abs(c.position.x-player.x)<1.15&&Math.abs(c.position.y-(player.y+1.1))<1.35 && (player.y < 1.8 || c.position.y > 1.5 || pwr.magnet > 0)){runCoins++;streak++;streakT=1.6;bumpCombo(1);score+=Math.min(18,(6+Math.min(8,streak))*Math.min(2.5,mult));spawnBurst(c.position.x,c.position.y,c.position.z,0xffd426,5,0.65);if(streak>0&&streak%10===0)floatText('🔥 x'+comboMult+' COMBO!','#ff2e88');addFever(0.42);advanceMiniQuest('coin');sfx.coin(streak);scene.remove(c);coins.splice(i,1);continue;}if(c.position.z>18){scene.remove(c);coins.splice(i,1);}}
     for(let i=huntTokens.length-1;i>=0;i--){const t=huntTokens[i];t.mesh.position.z+=speed*dt;t.mesh.rotation.y+=dt*1.8;t.ring.rotation.z+=dt*1.6;t.core.rotation.x+=dt*2.2;if(Math.abs(t.mesh.position.z)<1.45&&Math.abs(t.mesh.position.x-player.x)<1.35){runCoins+=150;huntCollected++;spawnBurst(t.mesh.position.x,1.8,t.mesh.position.z,0x38d9ff,18,1.1);floatText('WORLD HUNT '+huntCollected+'/3','#38d9ff');if(huntCollected>=3){runCoins+=600;score+=1200;huntCollected=0;floatText('WORLD HUNT COMPLETE +600 🪙','#ffd426');callout('🌐 WORLD HUNT COMPLETE!');}sfx.power();scene.remove(t.mesh);huntTokens.splice(i,1);continue;}if(t.mesh.position.z>18){scene.remove(t.mesh);huntTokens.splice(i,1);}}
