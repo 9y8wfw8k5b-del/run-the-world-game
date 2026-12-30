@@ -10,6 +10,7 @@ PAKET İÇERİĞİ
 v27.16 WORLD EXPANSION — YENİLİKLER
 - Rift Fusion ilk portal geçişi artık run başında birikmiş eski sayaçla tetiklenmez; ilk geçiş 72 saniyeden önce gelmez.
 - Rift Fusion HUD etiketi artık BIOME RUSH değil RIFT FUSION gösterir.
+- Rift Fusion portalı yaklaşırken bir sonraki biyom önceden seçilir ve UP NEXT tabelasında doğru isim gösterilir; varışta kısa NEXT STOP kartı görünür.
 - UP NEXT tabelası portalın son yaklaşma bölümünde gizlenir; NEXT STOP ile çakışmaz.
 - Jetpack aktifken karakterin sırtında iki motorlu, alev animasyonlu jetpack modeli görünür.
 - Kaçan NPC'nin arkasındaki Kong daha geriden başlar ve ölçek animasyonuyla yumuşak şekilde sahneye girer.
