@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./gorilla-icon-192.png?v=27.14">
 <link rel="icon" type="image/png" sizes="32x32" href="./gorilla-icon-home-v2714.png">
 <meta name="theme-color" content="#070b14">
-<title>RUN THE WORLD — v27.18 WORLD EVOLUTION</title>
+<title>RUN THE WORLD — v27.19 PRECISION UPDATE</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -938,7 +938,8 @@ window.addEventListener('error', function(e) {
 <button class="route-btn" data-route="zero_g" style="background:linear-gradient(135deg,rgba(14,165,233,.28),rgba(99,102,241,.30));border-color:#38bdf8"><span>🪐</span><span>ZERO-G FLIP</span></button>
 <button class="route-btn" data-route="blade_rush" style="background:linear-gradient(135deg,rgba(244,63,94,.28),rgba(245,158,11,.28));border-color:#fb7185"><span>⚔️</span><span>BLADE BREAKER</span></button>
 <button class="route-btn" data-route="biome_rush" style="background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(14,165,233,.3));border-color:#a78bfa"><span>🌀</span><span>BIOME RUSH</span></button>
-<button class="route-btn" data-route="rift_fusion" style="grid-column:span 3;background:linear-gradient(120deg,rgba(255,46,136,.30),rgba(124,58,237,.35),rgba(24,210,255,.30));border-color:#f0abfc"><span>🪐</span><span>RIFT FUSION</span></button>
+<button class="route-btn" data-route="rift_fusion" style="grid-column:span 2;background:linear-gradient(120deg,rgba(255,46,136,.30),rgba(124,58,237,.35),rgba(24,210,255,.30));border-color:#f0abfc"><span>🪐</span><span>RIFT FUSION</span></button>
+<button class="route-btn" data-route="time_attack" style="background:linear-gradient(135deg,rgba(234,179,8,.28),rgba(249,115,22,.28));border-color:#fbbf24"><span>⏱️</span><span>TIME ATTACK</span></button>
 <button class="route-btn" data-route="world_tour" id="btn-route-world-tour" style="grid-column:span 5;background:linear-gradient(90deg,rgba(255,212,38,.25),rgba(255,46,136,.28),rgba(56,189,248,.25));border-color:#ffd426"><span>🌐 WORLD TOUR</span><span id="wt-trophy-badge" style="font-size:9px;color:#ffd426">🏆 0 • 🥤 0</span></button></div></div>
       </div>
       <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px">
@@ -1124,7 +1125,7 @@ window.addEventListener('error', function(e) {
     <div style="height:1px;background:rgba(255,255,255,.16)"></div>
     <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.72;color:#cbd5e1;white-space:pre-line">World Tour, Free Mode, Biome Rush, Fever, Mirror and Zigzag modes.</div>
     <div id="info-extra" style="font-size:11px;font-weight:650;line-height:1.72;color:#cbd5e1;padding:12px;border-radius:12px;background:rgba(15,23,42,.65);white-space:pre-line">Game tips and mode guide.</div>
-    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.18 WORLD EVOLUTION</div>
+    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.19 PRECISION UPDATE</div>
     <div style="font-size:10px;color:#94a3b8;font-weight:800;text-align:center">Made by Metho</div>
   </div>
 </div>
@@ -1218,7 +1219,7 @@ window.addEventListener('error', function(e) {
 
   const SAVE_KEY = 'rtw_v26_65_save';
   const SAVE_BACKUP_KEY = SAVE_KEY + '_backup';
-  const COUNTRY_ORDER_VERSION = 6;
+  const COUNTRY_ORDER_VERSION = 7;
   const DEF = {
     lang:'en', lastCountryIdx:0, coins:0, highScore:0, xp:0, level:1, graphicsQuality:'medium',
     ownedChars:['kai'], selectedChar:'kai', altSkins:{},
@@ -1269,7 +1270,8 @@ window.addEventListener('error', function(e) {
         data.italyFinalCleared = Boolean(d.italyFinalCleared);
         data.worldTourUnlocked = data.italyFinalCleared;
       }
-      if (data.worldTourUnlocked && data.italyFinalCleared) data.unlockedCountries = Array.from({length:30}, (_, i) => i);
+      if (sourceCountryVersion < 7) { data.unlockedCountries = []; data.lastCountryIdx = 0; }
+      if (data.worldTourUnlocked && data.italyFinalCleared && sourceCountryVersion >= 7) data.unlockedCountries = Array.from({length:30}, (_, i) => i);
       data.countryOrderVersion = COUNTRY_ORDER_VERSION;
     }
     data.countryOrderVersion = COUNTRY_ORDER_VERSION;
@@ -1287,7 +1289,7 @@ window.addEventListener('error', function(e) {
   function syncRouteButtons() {
     document.querySelectorAll('.route-btn').forEach(b => {
       const r = b.dataset.route;
-      if (r === 'auto' || r === 'random' || r === 'fever' || r === 'mirror' || r === 'zigzag' || r === 'biome_rush' || r === 'rift_fusion' || r === 'zero_g' || r === 'blade_rush') {
+      if (r === 'auto' || r === 'random' || r === 'fever' || r === 'mirror' || r === 'zigzag' || r === 'biome_rush' || r === 'rift_fusion' || r === 'zero_g' || r === 'blade_rush' || r === 'time_attack') {
         b.classList.remove('locked');
         b.style.opacity = '1';
         const oldBadge = b.querySelector('.lock-badge');
@@ -2647,7 +2649,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   function buildCountry(idx, banner = true) {
     countryIdx = ((idx % COUNTRIES.length) + COUNTRIES.length) % COUNTRIES.length;
     const c = COUNTRIES[countryIdx];
-    if(!biomeRushActive&&mode==='playing')save.stats.countryVisits=(save.stats.countryVisits||0)+1;
+    if(!biomeRushActive&&mode==='playing'&&routeMode==='auto')save.stats.countryVisits=(save.stats.countryVisits||0)+1;
     setAtmosphereWeather(c.theme);
     scene.background = new THREE.Color(c.sky);
     scene.fog.color.setHex(c.fog);
@@ -3144,9 +3146,9 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         scene.remove(oncomingTrains[i].mesh); oncomingTrains.splice(i, 1);
       }
     }
-    if (!biomeRushActive && !save.stats.countries.includes(countryIdx)){save.stats.countries.push(countryIdx);}
-    if (!biomeRushActive && routeMode !== 'random' && !save.unlockedCountries.includes(countryIdx)){save.unlockedCountries.push(countryIdx);toast('🌍 Unlocked: ' + (c.name.en || c.id));}
-    if (!biomeRushActive && routeMode !== 'random') save.lastCountryIdx = countryIdx;
+    if (!biomeRushActive && mode === 'playing' && routeMode === 'auto' && !save.stats.countries.includes(countryIdx)){save.stats.countries.push(countryIdx);}
+    if (!biomeRushActive && mode === 'playing' && routeMode === 'auto' && !save.unlockedCountries.includes(countryIdx)){save.unlockedCountries.push(countryIdx);toast('🌍 Unlocked: ' + (c.name.en || c.id));}
+    if (!biomeRushActive && mode === 'playing' && routeMode === 'auto') save.lastCountryIdx = countryIdx;
     persist(); syncRouteButtons();
     document.getElementById('hud-flag').textContent = biomeRushActive ? '🌀' : c.flag;
     document.getElementById('hud-country').textContent = biomeRushActive ? (routeMode==='rift_fusion'?'RIFT FUSION':'BIOME RUSH') : rtwCountryName(c, countryIdx).toUpperCase();
@@ -3443,7 +3445,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     }
     if (typeof bladeRushGates !== 'undefined' && bladeRushActive) {
       checkBladeRushSlash();
-      for(let oi=obstacles.length-1;oi>=0;oi--){const ob=obstacles[oi];if(ob.mesh&&['low','overhead','solid'].includes(ob.kind)&&Math.abs(ob.mesh.position.z)<5.2&&Math.abs(ob.mesh.position.x-player.x)<2.05){const x=ob.mesh.position.x,z=ob.mesh.position.z;scene.remove(ob.mesh);obstacles.splice(oi,1);spawnBurst(x,1.25,z,0x38d9ff,24,1.8);spawnBurst(x,1.65,z,0xffd426,14,1.2);score+=180;addFever(8);sfx.combo(2);floatText('⚔️ BARRIER SHATTER +180','#38d9ff');}}
+      for(let oi=obstacles.length-1;oi>=0;oi--){const ob=obstacles[oi];if(ob.mesh&&['low','overhead','solid'].includes(ob.kind)&&Math.abs(ob.mesh.position.z)<17.5&&Math.abs(ob.mesh.position.x-player.x)<2.35){const x=ob.mesh.position.x,z=ob.mesh.position.z;scene.remove(ob.mesh);obstacles.splice(oi,1);spawnBurst(x,.75,z,0x38d9ff,30,2.15);spawnBurst(x,1.55,z,0xffd426,22,1.8);spawnBurst(x,2.15,z,0xff2e88,12,1.3);score+=180;addFever(8);sfx.combo(2);floatText('⚔️ BARRIER SHATTER +180','#38d9ff');}}
     }
     const slashColors = [0xff2e88, 0x18d2ff, 0xffd426];
     const sCol = slashColors[fpSlashCombo % slashColors.length];
@@ -4669,7 +4671,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         }
       }
       g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-      scene.add(g); obstacles.push({mesh:g,box,near:false,kind});
+      scene.add(g); obstacles.push({mesh:g,box,near:false,kind,breakable:['low','overhead','solid'].includes(kind)});
     };
     for(let i=0;i<3;i++){
       if(i===free||laneHasLiveTrain(i)||Math.random()>=0.72)continue;
@@ -4701,7 +4703,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
 
   function clearEntities(){[obstacles,oncomingTrains,coins,pickups,huntTokens,particles,bossRocks,mysteryBoxes,meteors,zigzagBarriers].forEach(arr=>{arr.forEach(x=>scene.remove(x.mesh||x));arr.length=0;});}
 
-  let mode='menu', score=0, runCoins=0, dist=0, elapsed=0, speed=29, shake=0, stumble=0, invulnT=0, mistakes=0, streak=0, streakT=0, capture=false, captureT=0, captureDur=1.65, captureKind='slam', hudTick=0, stepTick=0, startPanicT=0;
+  let mode='menu', score=0, runCoins=0, dist=0, elapsed=0, speed=29;
+  let timeAttackActive=false,timeAttackDuration=90; shake=0, stumble=0, invulnT=0, mistakes=0, streak=0, streakT=0, capture=false, captureT=0, captureDur=1.65, captureKind='slam', hudTick=0, stepTick=0, startPanicT=0;
   let kongPeekT = 0, kongPeekDur = 1.8, kongPeekStyle = 0, kongPeekSide = 1; // 0=flinch, 1=rear reveal, 2=side lunge
   function queueKongReaction() {
     // Different reactions: rear reveal, side glance, or a short impact flinch with no gorilla reveal.
@@ -5057,16 +5060,15 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     mirrorModeSelected = (routeMode === 'mirror');
     zigzagModeActive = (routeMode === 'zigzag' || routeMode === 'rift_fusion');
     bladeRushActive = routeMode === 'blade_rush';
+    timeAttackActive = routeMode === 'time_attack'; timeAttackDuration = 90;
     clearBladeRushGates();
     if (bladeRushActive) {
       firstPersonMode = true;
       buildFpWeapon();
       syncFpButton();
-      spawnBladeGate();
-      spawnBladeGate();
-      callout('⚔️ BLADE RUSH • F/SLASH GATES!');
+      callout(save.lang==='tr'?'⚔️ BIÇAK KIRICI • BARİYERLERİ PARÇALA!':'⚔️ BLADE BREAKER • SHATTER BARRIERS!');
     }
-    worldTourActive=(routeMode==='world_tour'); worldTourTrophies=0; worldTourBottles=0; worldPortalCD=12.0; worldTourSpawnCD=3.8; wtTrophies.forEach(x=>scene.remove(x.mesh)); wtTrophies.length=0; wtBottles.forEach(x=>scene.remove(x.mesh)); wtBottles.length=0; WT_WORLD_GROUP.visible=worldTourActive; if(worldTourActive)buildWorldMapBase(); const startIdx=routeMode==='auto'?Math.max(0,Math.min(COUNTRIES.length-1,Number(save.lastCountryIdx)||0)):(routeMode==='fever'||routeMode==='mirror'||routeMode==='zigzag'||routeMode==='world_tour'||routeMode==='biome_rush'||routeMode==='rift_fusion'||routeMode==='zero_g'||routeMode==='blade_rush')?Math.max(0,Math.min(COUNTRIES.length-1,Number(save.lastCountryIdx)||0)):routeMode==='random'?Math.floor(Math.random()*COUNTRIES.length):Number(routeMode);
+    worldTourActive=(routeMode==='world_tour'); worldTourTrophies=0; worldTourBottles=0; worldPortalCD=12.0; worldTourSpawnCD=3.8; wtTrophies.forEach(x=>scene.remove(x.mesh)); wtTrophies.length=0; wtBottles.forEach(x=>scene.remove(x.mesh)); wtBottles.length=0; WT_WORLD_GROUP.visible=worldTourActive; if(worldTourActive)buildWorldMapBase(); const startIdx=routeMode==='auto'?Math.max(0,Math.min(COUNTRIES.length-1,Number(save.lastCountryIdx)||0)):(routeMode==='fever'||routeMode==='mirror'||routeMode==='zigzag'||routeMode==='world_tour'||routeMode==='biome_rush'||routeMode==='rift_fusion'||routeMode==='zero_g'||routeMode==='blade_rush'||routeMode==='time_attack')?Math.max(0,Math.min(COUNTRIES.length-1,Number(save.lastCountryIdx)||0)):routeMode==='random'?Math.floor(Math.random()*COUNTRIES.length):Number(routeMode);
     if(feverModeSelected){feverActive=999999;fever=100;const _fv=document.getElementById('fever-vignette');if(_fv)_fv.classList.add('on');}
     buildCountry(startIdx,true);
     if (biomeRushActive) applyBiomeRushOverlay();
@@ -5470,10 +5472,10 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   document.querySelectorAll('.route-btn').forEach(b=>b.onclick=()=>{
     const r=b.dataset.route;
     if(r==='world_tour'&&!save.italyFinalCleared){toast('🔒 Beat Italy Final to unlock World Tour!',false);return;}
-    if(r!=='auto'&&r!=='random'&&r!=='fever'&&r!=='mirror'&&r!=='zigzag'&&r!=='biome_rush'&&r!=='rift_fusion'&&r!=='zero_g'&&r!=='blade_rush'&&r!=='world_tour'&&!isCountryUnlocked(Number(r))){toast('Locked! Unlock by playing.',false);return;}
+    if(r!=='auto'&&r!=='random'&&r!=='fever'&&r!=='mirror'&&r!=='zigzag'&&r!=='biome_rush'&&r!=='rift_fusion'&&r!=='zero_g'&&r!=='blade_rush'&&r!=='time_attack'&&r!=='world_tour'&&!isCountryUnlocked(Number(r))){toast('Locked! Unlock by playing.',false);return;}
     document.querySelectorAll('.route-btn').forEach(x=>x.classList.remove('active'));
     b.classList.add('active');routeMode=r;
-    if(routeMode==='world_tour'){buildWorldMapBase();WT_WORLD_GROUP.visible=true;toast('🌐 World Tour ready! Random portals active.');}else{WT_WORLD_GROUP.visible=false;if(routeMode!=='auto'&&routeMode!=='random'&&routeMode!=='fever'&&routeMode!=='mirror'&&routeMode!=='zigzag'&&routeMode!=='biome_rush'&&routeMode!=='rift_fusion'&&routeMode!=='zero_g'&&routeMode!=='blade_rush')buildCountry(Number(routeMode),false);}
+    if(routeMode==='world_tour'){buildWorldMapBase();WT_WORLD_GROUP.visible=true;toast('🌐 World Tour ready! Random portals active.');}else{WT_WORLD_GROUP.visible=false;if(routeMode!=='auto'&&routeMode!=='random'&&routeMode!=='fever'&&routeMode!=='mirror'&&routeMode!=='zigzag'&&routeMode!=='biome_rush'&&routeMode!=='rift_fusion'&&routeMode!=='zero_g'&&routeMode!=='blade_rush'&&routeMode!=='time_attack')buildCountry(Number(routeMode),false);}
   });
   document.getElementById('btn-crew').onclick=()=>{document.getElementById('modal-crew').classList.remove('hidden');const r=pCanvas.getBoundingClientRect();if(pRen){pRen.setSize(r.width||320,210,false);}pCam.aspect=(r.width||320)/210;pCam.updateProjectionMatrix();refreshPreview(save.selectedChar);renderCrew();};
   document.getElementById('btn-prev-skin').onclick=()=>{save.altSkins[prevId]=!save.altSkins[prevId];persist();rebuildHero();refreshPreview(prevId);};
@@ -7052,6 +7054,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       }
     }
     elapsed+=dt;countryTimer+=dt;
+    if(timeAttackActive&&elapsed>=timeAttackDuration){finishGame();return;}
     huntSpawnCD-=dt;if(huntSpawnCD<=0&&huntTokens.length<2&&mode==='playing'&&!capture){spawnHuntToken();huntSpawnCD=19+Math.random()*5;}
     if(invulnT>0)invulnT=Math.max(0,invulnT-dt);
     if(mistakes>0&&stumble<=0&&dist>0&&Math.floor(dist)%450===0){mistakes=Math.max(0,mistakes-1);}
@@ -7575,7 +7578,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     trainCD-=dt;if(trainCD<=0){const l=Math.floor(Math.random()*3);if(l!==player.lane||Math.random()<(isItalyFinal?.75:.45)){spawnOncomingTrain(l,Math.random()<.4?'cargo':'express');if(Math.random()<.36)spawnOncomingTrain((l+1+Math.floor(Math.random()*2))%3,Math.random()<.38?'cargo':'express');}trainCD=isItalyFinal?Math.max(1.5,3.8-elapsed*.03):Math.max(2.6,6.2-elapsed*.035);}
 
     const pTop=player.y+(player.slide?1.05:2.25);
-    for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];o.mesh.position.z+=speed*dt;const oz=o.mesh.position.z,ox=o.mesh.position.x;const nearGap=Math.abs(player.x-ox)-o.box.w/2;const clearedLow=o.box.yMax<=1.35&&player.y>o.box.yMax+.12;const clearedHigh=player.slide&&o.box.yMin>=1.2;const verticalNear=(clearedLow||clearedHigh)&&Math.abs(player.x-ox)<o.box.w/2+.82;if(!o.near&&player.boardActive<=0&&pwr.jetpack<=0&&oz>o.box.d/2+.18&&oz<o.box.d/2+1.35&&((nearGap>.10&&nearGap<.88)||verticalNear)){o.near=true;save.stats.dodges=(save.stats.dodges||0)+1;score+=50*mult;bumpCombo(1);spawnBurst(player.x,1.5,-0.5,0x4ade80,8,0.9);floatText('NEAR MISS +'+(50*mult),'#4ade80');sfx.near();addFever(3.2);advanceMiniQuest('dodge');callout('NEAR MISS +50');}const obstacleDepthHit=Math.abs(oz)<o.box.d/2+.35, obstacleLaneHit=Math.abs(player.x-ox)<o.box.w/2+.3;const overheadSlidePass=!!o.box.isOverhead&&player.slide&&player.y<=.45;const overheadHit=!!o.box.isOverhead&&obstacleDepthHit&&obstacleLaneHit&&!overheadSlidePass&&player.y<o.box.yMax-.12&&pTop>o.box.yMin+.12;const boardGroundPass=player.boardActive>0&&!o.box.isOverhead&&!o.box.isRamp&&o.box.yMax<=1.55;const collisionTop=player.boardActive>0?player.y+1.65:pTop;const regularHit=!boardGroundPass&&!o.box.isRamp&&!o.box.isOverhead&&obstacleDepthHit&&obstacleLaneHit&&collisionTop>o.box.yMin+.12&&player.y<o.box.yMax-.72;if(overheadHit||regularHit){scene.remove(o.mesh);obstacles.splice(i,1);crashOrStumble();if(capture)return;continue;}const cullZ = o.box.isRamp ? (24 + (o.box.deckHalf||0)*2) : 20; if(oz>cullZ){scene.remove(o.mesh);obstacles.splice(i,1);}}
+    for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];o.mesh.position.z+=speed*dt;const oz=o.mesh.position.z,ox=o.mesh.position.x;const nearGap=Math.abs(player.x-ox)-o.box.w/2;const clearedLow=o.box.yMax<=1.35&&player.y>o.box.yMax+.12;const clearedHigh=player.slide&&o.box.yMin>=1.2;const verticalNear=(clearedLow||clearedHigh)&&Math.abs(player.x-ox)<o.box.w/2+.82;if(!o.near&&player.boardActive<=0&&pwr.jetpack<=0&&oz>o.box.d/2+.18&&oz<o.box.d/2+1.35&&((nearGap>.10&&nearGap<.88)||verticalNear)){o.near=true;save.stats.dodges=(save.stats.dodges||0)+1;score+=50*mult;bumpCombo(1);spawnBurst(player.x,1.5,-0.5,0x4ade80,8,0.9);floatText('NEAR MISS +'+(50*mult),'#4ade80');sfx.near();addFever(3.2);advanceMiniQuest('dodge');callout('NEAR MISS +50');}const obstacleDepthHit=Math.abs(oz)<o.box.d/2+.35, obstacleLaneHit=Math.abs(player.x-ox)<o.box.w/2+.3;
+      if(bladeRushActive&&o.breakable&&fpSlashT>0.08&&Math.abs(oz)<18&&Math.abs(player.x-ox)<o.box.w/2+1.05){scene.remove(o.mesh);obstacles.splice(i,1);spawnBurst(ox,1.0,oz,0x38d9ff,26,2.0);spawnBurst(ox,1.7,oz,0xffd426,18,1.6);score+=180;addFever(8);floatText('⚔️ BARRIER SHATTER +180','#38d9ff');continue;}const overheadSlidePass=!!o.box.isOverhead&&player.slide&&player.y<=.45;const overheadHit=!!o.box.isOverhead&&obstacleDepthHit&&obstacleLaneHit&&!overheadSlidePass&&player.y<o.box.yMax-.12&&pTop>o.box.yMin+.12;const boardGroundPass=player.boardActive>0&&!o.box.isOverhead&&!o.box.isRamp&&o.box.yMax<=1.55;const collisionTop=player.boardActive>0?player.y+1.65:pTop;const regularHit=!boardGroundPass&&!o.box.isRamp&&!o.box.isOverhead&&obstacleDepthHit&&obstacleLaneHit&&collisionTop>o.box.yMin+.12&&player.y<o.box.yMax-.72;if(overheadHit||regularHit){scene.remove(o.mesh);obstacles.splice(i,1);crashOrStumble();if(capture)return;continue;}const cullZ = o.box.isRamp ? (24 + (o.box.deckHalf||0)*2) : 20; if(oz>cullZ){scene.remove(o.mesh);obstacles.splice(i,1);}}
     for(let i=oncomingTrains.length-1;i>=0;i--){const tr=oncomingTrains[i];tr.mesh.position.z+=(speed+tr.speed)*dt;const tz=tr.mesh.position.z,tx=tr.mesh.position.x;const trainGap=Math.abs(player.x-tx)-1.45;if(!tr.near&&player.boardActive<=0&&pwr.jetpack<=0&&tz>tr.halfLen+.22&&tz<tr.halfLen+3.4&&trainGap>.10&&trainGap<.86){tr.near=true;save.stats.dodges=(save.stats.dodges||0)+1;score+=100*mult;bumpCombo(2);spawnBurst(player.x,1.6,-1,0x38bdf8,10,1.0);floatText('TRAIN NEAR MISS +'+(100*mult),'#38bdf8');sfx.near();addFever(3.8);advanceMiniQuest('dodge');callout('🚄 TRAIN NEAR MISS +100');}if(pwr.jetpack<=0&&Math.abs(tz)<tr.halfLen+.4&&Math.abs(player.x-tx)<1.45&&(player.y<tr.height-.6||!player.doubleJumpUsed)){scene.remove(tr.mesh);oncomingTrains.splice(i,1);crashOrStumble();if(capture)return;continue;}if(tz>35){scene.remove(tr.mesh);oncomingTrains.splice(i,1);}}
     for(let i=coins.length-1;i>=0;i--){const c=coins[i];c.position.y=1.0;c.position.z+=speed*dt;c.rotation.y+=dt*4.5;if(pwr.magnet>0){const dx=player.x-c.position.x,dz=-c.position.z;if(Math.hypot(dx,dz)<9.5){const cap=Math.min(1,dt*10);c.position.x+=dx*cap;c.position.z+=dz*cap;}}if(Math.abs(c.position.z)<1.2&&Math.abs(c.position.x-player.x)<1.15&&Math.abs(c.position.y-(player.y+1.1))<1.35 && (player.y < 1.8 || c.position.y > 1.5 || pwr.magnet > 0)){runCoins++;streak++;streakT=1.6;bumpCombo(1);score+=Math.min(18,(6+Math.min(8,streak))*Math.min(2.5,mult));spawnBurst(c.position.x,c.position.y,c.position.z,0xffd426,5,0.65);if(streak>0&&streak%10===0)floatText('🔥 x'+comboMult+' COMBO!','#ff2e88');addFever(0.42);advanceMiniQuest('coin');sfx.coin(streak);scene.remove(c);coins.splice(i,1);continue;}if(c.position.z>18){scene.remove(c);coins.splice(i,1);}}
     for(let i=huntTokens.length-1;i>=0;i--){const t=huntTokens[i];t.mesh.position.z+=speed*dt;t.mesh.rotation.y+=dt*1.8;t.ring.rotation.z+=dt*1.6;t.core.rotation.x+=dt*2.2;if(Math.abs(t.mesh.position.z)<1.45&&Math.abs(t.mesh.position.x-player.x)<1.35){runCoins+=150;huntCollected++;spawnBurst(t.mesh.position.x,1.8,t.mesh.position.z,0x38d9ff,18,1.1);floatText('WORLD HUNT '+huntCollected+'/3','#38d9ff');if(huntCollected>=3){runCoins+=600;score+=1200;huntCollected=0;floatText('WORLD HUNT COMPLETE +600 🪙','#ffd426');callout('🌐 WORLD HUNT COMPLETE!');}sfx.power();scene.remove(t.mesh);huntTokens.splice(i,1);continue;}if(t.mesh.position.z>18){scene.remove(t.mesh);huntTokens.splice(i,1);}}
