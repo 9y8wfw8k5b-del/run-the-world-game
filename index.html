@@ -670,6 +670,14 @@
   }
   #mirror-shatter-overlay.active { opacity: 1; }
 
+
+/* v27.19 compact mode grid and Info */
+#rtw-mode-grid .route-btn[data-route="biome_rush"],#rtw-mode-grid .route-btn[data-route="rift_fusion"],#rtw-mode-grid .route-btn[data-route="time_attack"]{grid-column:span 1!important}
+#rtw-mode-grid .route-btn[data-route="world_tour"]{grid-column:span 5!important}
+#modal-info .comic-card{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;padding:15px!important;gap:8px!important}
+#info-overview{font-size:12px!important;line-height:1.45!important}
+#info-modes{font-size:11px!important;line-height:1.5!important}
+#info-version{font-size:13px!important}
 </style>
 
 
@@ -1123,8 +1131,8 @@ window.addEventListener('error', function(e) {
     </div>
     <div id="info-overview" style="font-size:13px;font-weight:750;line-height:1.6;color:#e2e8f0;white-space:pre-line">RUN THE WORLD is a 3D endless runner. Dodge trains and barriers, jump, slide, collect coins and escape Kong.</div>
     <div style="height:1px;background:rgba(255,255,255,.16)"></div>
-    <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.72;color:#cbd5e1;white-space:pre-line">World Tour, Free Mode, Biome Rush, Fever, Mirror and Zigzag modes.</div>
-    <div id="info-extra" style="font-size:11px;font-weight:650;line-height:1.72;color:#cbd5e1;padding:12px;border-radius:12px;background:rgba(15,23,42,.65);white-space:pre-line">Game tips and mode guide.</div>
+    <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.72;color:#cbd5e1;white-space:pre-line">World Tour • Free Mode • Biome Rush • Rift Fusion • Zero-G Flip • Blade Breaker • Time Attack • Fever • Mirror • Zigzag</div>
+    <div id="info-extra" class="hidden">Game tips and mode guide.</div>
     <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.19 PRECISION UPDATE</div>
     <div style="font-size:10px;color:#94a3b8;font-weight:800;text-align:center">Made by Metho</div>
   </div>
@@ -1139,6 +1147,7 @@ window.addEventListener('error', function(e) {
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;gap:12px"><span data-i18n="sfx">SFX Volume</span><input id="rng-sfx" type="range" min="0" max="100" value="42" style="width:190px;max-width:58%"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;gap:12px"><span data-i18n="music">Music Volume</span><input id="rng-mus" type="range" min="0" max="100" value="26" style="width:190px;max-width:58%"></div>
     <div class="rtw-setting-row"><label for="rtw-quality-select" id="rtw-quality-label">Graphics Quality</label><select id="rtw-quality-select" aria-label="Graphics quality"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800"><span>🎓 Tutorial on first run</span><input id="chk-tutorial" type="checkbox" style="width:22px;height:22px;cursor:pointer;accent-color:#ffd426"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800"><span data-i18n="zigzag">Zigzag Mode</span><input id="chk-zigzag" type="checkbox" style="width:22px;height:22px;cursor:pointer;accent-color:#ffd426"></div>
     <div style="border-top:1px solid rgba(255,255,255,.16);padding-top:10px;display:flex;flex-direction:column;gap:8px">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;gap:8px"><span>Soldier Character Model</span><span id="soldier-model-status" style="font-size:10px;color:#94a3b8;font-weight:700;text-align:right">Auto-loading…</span></div>
@@ -5029,8 +5038,19 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   const pwr={magnet:0,jetpack:0,sneakers:0,shield:0,double:0,turbo:0};
 
   function callout(txt){const el=document.getElementById('callout');el.textContent=txt;el.classList.remove('hidden');clearTimeout(callout._t);callout._t=setTimeout(()=>el.classList.add('hidden'),1000);}
+  function showFirstRunTutorial(){
+    if(save.tutorialEnabled===false||save.tutorialCompleted)return;
+    let panel=document.getElementById('rtw-first-tutorial');
+    if(!panel){panel=document.createElement('div');panel.id='rtw-first-tutorial';panel.style.cssText='position:fixed;z-index:120;left:50%;top:24%;transform:translateX(-50%);width:min(88vw,360px);padding:16px 18px;border:2px solid #ffd426;border-radius:18px;background:linear-gradient(150deg,rgba(15,23,42,.97),rgba(30,41,59,.97));box-shadow:0 10px 34px rgba(0,0,0,.55);text-align:center;color:#fff;pointer-events:auto;font-family:Outfit,system-ui,sans-serif';document.body.appendChild(panel);}
+    panel.innerHTML='<div style="font-weight:1000;color:#ffd426;font-size:20px;margin-bottom:8px">🎓 '+(save.lang==='tr'?'İLK KOŞU REHBERİ':'FIRST RUN TUTORIAL')+'</div><div style="font-size:13px;line-height:1.6;color:#e2e8f0">'+(save.lang==='tr'?'← → Şerit değiştir<br>↑ Zıpla • ↓ Kay<br>Coin topla, trenlerden kaç ve bıçak/board güçlerini doğru zamanda kullan.':'← → Change lanes<br>↑ Jump • ↓ Slide<br>Collect coins, dodge trains and use your blade/board at the right moment.')+'</div><button id="rtw-tutorial-ok" style="margin-top:12px;padding:9px 20px;border:0;border-radius:10px;background:linear-gradient(90deg,#facc15,#f97316);font-weight:1000;color:#111">'+(save.lang==='tr'?'BAŞLAYALIM':'LET’S GO')+'</button>';
+    panel.classList.remove('hidden');
+    const done=()=>{panel.classList.add('hidden');save.tutorialCompleted=true;persist();};
+    const btn=document.getElementById('rtw-tutorial-ok');if(btn)btn.onclick=done;
+    clearTimeout(showFirstRunTutorial._timer);showFirstRunTutorial._timer=setTimeout(done,9000);
+  }
   function startRun(){
     sfx.init(); clearEntities();
+    showFirstRunTutorial();
     score=0;runCoins=0;dist=0;lastMilestone=0;elapsed=0;countryTimer=0;huntSpawnCD=12;huntCollected=0;huntSpawnIndex=0;speed=29;shake=0;stumble=0;invulnT=0;mistakes=0;streak=0;comboMult=1;comboTimer=0;hitStop=0;djCharges=1;djCooldown=0;rockThrowCD=2.6;capture=false;captureKind='';kongPeekT=0;kongPeekStyle=0;fleeRunnerSpawnT=19+Math.random()*8;if(typeof runnerKongChaser!=='undefined')runnerKongChaser.visible=false;if(typeof runnerKongChaseState!=='undefined')runnerKongChaseState.active=false;if(typeof fleeingRunners!=='undefined')fleeingRunners.forEach(r=>{r.active=false;r.root.visible=false;r.chased=false;r.chaserActive=false;});
     syncFpButton();
     biomeRushActive = routeMode === 'biome_rush' || routeMode === 'rift_fusion'; pendingBiomeRushType=null;
@@ -5513,6 +5533,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   document.getElementById('rng-mus').oninput=e=>{save.music=e.target.value/100;persist();};
   const qualitySelect=document.getElementById('rtw-quality-select');if(qualitySelect)qualitySelect.onchange=e=>{save.graphicsQuality=applyGraphicsQuality(e.target.value);persist();toast('Graphics: '+save.graphicsQuality.toUpperCase());};
   function syncDevBar() { /* Developer tools removed from the player build. */ }
+  const chkTutorial = document.getElementById('chk-tutorial');
+  if(chkTutorial){chkTutorial.checked=save.tutorialEnabled!==false;chkTutorial.onchange=e=>{save.tutorialEnabled=e.target.checked;persist();toast(save.lang==='tr'?'🎓 Öğretici '+(save.tutorialEnabled?'Açık':'Kapalı'):'🎓 Tutorial '+(save.tutorialEnabled?'On':'Off'));};}
   const chkZigzag = document.getElementById('chk-zigzag');
   if (chkZigzag) {
     chkZigzag.checked = Boolean(save.zigzagMode);
@@ -6986,13 +7008,13 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       const prog = Math.max(0, Math.min(1, 1 - (captureT / captureDur)));
       gorilla.group.visible = true;
       gorilla.group.traverse(o => { o.visible = true; });
-      gorilla.z += (4.8 - gorilla.z) * Math.min(1, dt * 10);
-      gorilla.group.scale.setScalar(0.84);
+      gorilla.z += (4.2 - gorilla.z) * Math.min(1, dt * 12);
+      gorilla.group.scale.setScalar(1.16);
       gorilla.x += (player.x - gorilla.x) * Math.min(1, dt * 14);
       eyeM.color.setHex(0xff1e42);
       gBrow.rotation.x = 0.38;
       gJaw.position.y = 2.90 + Math.sin(now * 0.045) * 0.16;
-      const swing = prog < 0.36 ? -1.65 : (1.35 + Math.sin(prog * Math.PI * 2) * 0.25);
+      const swing = prog < 0.40 ? -1.95 : (prog < 0.68 ? 0.95 + Math.sin(now*0.018)*0.18 : 1.55 + Math.sin(prog * Math.PI * 2) * 0.22);
       gLA.rotation.x += (swing - gLA.rotation.x) * Math.min(1, dt * 18);
       gRA.rotation.x += (-swing * 0.85 - gRA.rotation.x) * Math.min(1, dt * 18);
       const gShakeX = (Math.random() - 0.5) * 0.14;
@@ -7004,25 +7026,27 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         if (player.group.userData && player.group.userData.pivot) {
           player.group.userData.pivot.visible = !player.group.userData.gltfModel;
         }
-        if (prog < 0.35) {
-          const t = prog / 0.35;
-          player.group.position.set(gorilla.x, 1.45 + t * 2.9, gorilla.z - 3.0);
-          player.group.rotation.set(-0.25 * t, 0, 0.18 * Math.sin(t * Math.PI * 2));
+        if (prog < 0.40) {
+          const t=prog/0.40;
+          player.group.position.set(gorilla.x,0.9+t*2.1,gorilla.z-2.0);
+          player.group.rotation.set(-0.12*t,0,0.16*Math.sin(t*Math.PI*2));
+        } else if(prog<0.68) {
+          const t=(prog-0.40)/0.28;
+          player.group.position.set(gorilla.x+Math.sin(t*Math.PI)*0.38,3.0+Math.sin(t*Math.PI)*0.22,gorilla.z-2.15);
+          player.group.rotation.set(0.10,0,0.10*Math.sin(now*0.02));
         } else {
-          const t = (prog - 0.35) / 0.65;
-          const tossDir = (captureKind === 'slam') ? -1 : 1;
-          const arcY = 4.35 + Math.sin(t * Math.PI) * 8.4 - t * 4.4;
-          const launchZ = gorilla.z - 3.0 - t * 22.0;
-          const launchX = gorilla.x + tossDir * (t * 4.8);
-          player.group.position.set(launchX, Math.max(0.55, arcY), launchZ);
-          player.group.rotation.set(-0.5 + t * 4.2, t * 3.1, tossDir * t * 2.4);
+          const t=(prog-0.68)/0.32;
+          const tossDir=(captureKind==='slam')?-1:1;
+          const arcY=3.0+Math.sin(t*Math.PI)*7.2-t*2.2;
+          const launchZ=gorilla.z-2.1-t*19.0;
+          const launchX=gorilla.x+tossDir*(t*4.2);
+          player.group.position.set(launchX,Math.max(.55,arcY),launchZ);
+          player.group.rotation.set(-.25+t*4.0,t*2.8,tossDir*t*2.1);
         }
       }
-      const targetCam = prog < 0.38
-        ? new THREE.Vector3(gorilla.x + 2.7, 4.8, 10.8)
-        : new THREE.Vector3(gorilla.x + 3.6, 7.0, 14.0);
+      const targetCam = prog < 0.68 ? new THREE.Vector3(gorilla.x+4.0,5.2,11.5) : new THREE.Vector3(gorilla.x+4.8,7.1,14.8);
       camera.position.lerp(targetCam, Math.min(1, dt * 6.5));
-      camera.lookAt(gorilla.x, prog < 0.38 ? 2.8 : 5.2, gorilla.z - 6.0);
+      camera.lookAt(gorilla.x,prog<0.68?2.8:5.1,gorilla.z-5.0);
       if (captureT <= 0) {
         eyeM.color.setHex(0xffb703);
         gBrow.rotation.x = 0;
