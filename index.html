@@ -1672,7 +1672,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,ratio));
     renderer.shadowMap.enabled=q!=='low';renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     sun.castShadow=q!=='low';
-    const size=q==='high'?(mobile?1024:1536):q==='medium'?(mobile?768:1024):384;
+    const size=q==='high'?(mobile?1536:2048):q==='medium'?(mobile?1024:1280):512;
     sun.shadow.mapSize.set(q==='high'?(mobile?1280:2048):size,q==='high'?(mobile?1280:2048):size);sun.shadow.bias=-0.00012;sun.shadow.normalBias=0.035;sun.shadow.camera.updateProjectionMatrix();sun.shadow.needsUpdate=true;
     renderer.setSize(window.innerWidth,window.innerHeight,false);
     save.graphicsQuality=q;return q;
