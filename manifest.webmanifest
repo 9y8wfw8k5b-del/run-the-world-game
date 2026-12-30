@@ -1,8 +1,8 @@
 {
-  "name": "RUN THE WORLD — GOLD v27.14",
+  "name": "RUN THE WORLD — GOLD v27.15",
   "short_name": "RUN THE WORLD",
   "id": "./",
-  "description": "RUN THE WORLD Gold v27.14: 30 destinations, expanded Free Mode driving area, updated world routes and startup stability fix.",
+  "description": "RUN THE WORLD Gold v27.15: Rift Fusion mode, longer country journeys, restored Info guide, Free Mode upgrades and stability fixes.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
