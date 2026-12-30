@@ -1799,7 +1799,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   };
   Object.values(trackDetail).forEach(v => { if (v && v.isBufferGeometry) v.userData.shared = true; });
   let countryIdx = 0, countryTimer = 0, routeMode = 'auto';
-  let biomeRushActive = false, biomeRushType = 'space', biomeRushGroup = null;
+  let biomeRushActive = false, biomeRushType = 'space', pendingBiomeRushType = null, biomeRushGroup = null;
   let italyFinalStarted = false, italyFinalCleared = false, italyFinalStartDist = 0;
 
   function clearEnv() {
@@ -4879,7 +4879,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   function applyBiomeRushOverlay() {
     if (biomeRushGroup && biomeRushGroup.parent) biomeRushGroup.parent.remove(biomeRushGroup);
     biomeRushGroup = new THREE.Group();
-    biomeRushType = ['space','lava','crystal','underwater','neon'][Math.floor(Math.random()*5)];
+    biomeRushType = pendingBiomeRushType || ['space','lava','crystal','underwater','neon'][Math.floor(Math.random()*5)]; pendingBiomeRushType = null;
     const type = biomeRushType;
     const sky = type==='space'?0x080d27:type==='lava'?0x401214:type==='crystal'?0x17254a:type==='underwater'?0x063b58:0x11143a;
     const fog = type==='space'?0x18224a:type==='lava'?0x9b341e:type==='crystal'?0x6b8bd4:type==='underwater'?0x0e7490:0x6d28d9;
@@ -4945,12 +4945,13 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     turnJunction.turned = false;
     turnJunction.dir = Math.random() < 0.5 ? -1 : 1;
     turnJunction.targetCountry = targetIdx;
+    if(biomeRushActive){const choices=['space','lava','crystal','underwater','neon'].filter(t=>t!==biomeRushType);pendingBiomeRushType=choices[Math.floor(Math.random()*choices.length)];}
     const nc = COUNTRIES[targetIdx];
     const sign = document.getElementById('country-turn-sign');
     if (sign) {
       document.getElementById('turn-sign-flag').textContent = biomeRushActive ? '🌀' : nc.flag;
       const biomeSignNames={space:'SPACE',lava:'LAVA',crystal:'CRYSTAL CAVES',underwater:'UNDERWATER',neon:'NEON CITY'};
-      document.getElementById('turn-sign-name').textContent = biomeRushActive ? (biomeSignNames[biomeRushType]||'NEW BIOME') : ((nc.name && (nc.name[save.lang] || nc.name.en)) || nc.id).toUpperCase();
+      document.getElementById('turn-sign-name').textContent = biomeRushActive ? (biomeSignNames[pendingBiomeRushType||biomeRushType]||'NEW BIOME') : ((nc.name && (nc.name[save.lang] || nc.name.en)) || nc.id).toUpperCase();
       sign.classList.remove('hidden');
     }
   }
@@ -5023,7 +5024,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     sfx.init(); clearEntities();
     score=0;runCoins=0;dist=0;lastMilestone=0;elapsed=0;countryTimer=0;huntSpawnCD=12;huntCollected=0;huntSpawnIndex=0;speed=29;shake=0;stumble=0;invulnT=0;mistakes=0;streak=0;comboMult=1;comboTimer=0;hitStop=0;djCharges=1;djCooldown=0;rockThrowCD=2.6;capture=false;captureKind='';kongPeekT=0;kongPeekStyle=0;fleeRunnerSpawnT=19+Math.random()*8;if(typeof runnerKongChaser!=='undefined')runnerKongChaser.visible=false;if(typeof runnerKongChaseState!=='undefined')runnerKongChaseState.active=false;if(typeof fleeingRunners!=='undefined')fleeingRunners.forEach(r=>{r.active=false;r.root.visible=false;r.chased=false;r.chaserActive=false;});
     syncFpButton();
-    biomeRushActive = routeMode === 'biome_rush' || routeMode === 'rift_fusion';
+    biomeRushActive = routeMode === 'biome_rush' || routeMode === 'rift_fusion'; pendingBiomeRushType=null;
     italyFinalStarted = false; italyFinalCleared = false; italyFinalStartDist = 0;
     zeroGActive = false;
     fever=0;feverActive=0;coinRainT=0;newRecordCelebrated=false;feverHits=0;feverChromaBoost=0;mqProg=0;
