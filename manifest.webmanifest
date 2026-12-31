@@ -1,8 +1,8 @@
 {
-  "name": "RUN THE WORLD — GOLD v27.23 SETTINGS, FIRE & VIETNAM FIX",
+  "name": "RUN THE WORLD — GOLD v27.24 PORTALS, CITY & TOUCH FIX",
   "short_name": "RUN THE WORLD",
   "id": "./",
-  "description": "RUN THE WORLD Gold v27.23 in-game Settings touch layout editor, layered Nova fire aura, clearer Vietnam portal sightline and uniform country portals",
+  "description": "RUN THE WORLD Gold v27.24 pause-screen touch editor, smooth country warp transition, animated Deniz wave ribbons, expanded Free Mode city hub and saved All-route starting country",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
