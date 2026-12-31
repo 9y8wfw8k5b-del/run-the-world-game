@@ -1,4 +1,4 @@
-const CACHE_NAME = 'run-the-world-gold-v27-21-time-attack-blade-fix';
+const CACHE_NAME = 'run-the-world-gold-v27-22-portal-controls-polish';
 const CORE_ASSETS = [
   './',
   './index.html',
