@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./gorilla-icon-192.png?v=27.14">
 <link rel="icon" type="image/png" sizes="32x32" href="./gorilla-icon-home-v2714.png">
 <meta name="theme-color" content="#070b14">
-<title>RUN THE WORLD — v27.29 ORIGINAL GRAPHICS & FEVER RESTORED</title>
+<title>RUN THE WORLD — v27.30 TURKEY HORIZON CLEAR</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1174,7 +1174,7 @@ window.addEventListener('error', function(e) {
     <div style="height:1px;background:rgba(255,255,255,.16)"></div>
     <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.72;color:#cbd5e1;white-space:pre-line">World Tour • Free Mode • Biome Rush • Rift Fusion • Zero-G Flip • Blade Breaker • Time Attack • Fever • Mirror • Zigzag</div>
     <div id="info-extra" class="hidden">Game tips and mode guide.</div>
-    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.29 ORIGINAL GRAPHICS & FEVER RESTORED</div>
+    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.30 TURKEY HORIZON CLEAR</div>
     <div style="font-size:10px;color:#94a3b8;font-weight:800;text-align:center">Made by Metho</div>
   </div>
 </div>
@@ -2810,13 +2810,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         g.position.set((i%2===0?-1:1)*(18+(i%5)*11),11+(i%5)*6,-i*17-12);
         g.userData.bob = i*.85; envGroup.add(g); biomeProps.push({mesh:g,sp:.3,wrapZ:306});
       }
-      // Cappadocia/Anatolia backdrop: soft Erciyes ridge and low stone-town silhouettes.
-      const erciyes = new THREE.Group();
-      const erciyesBase = new THREE.Mesh(new THREE.SphereGeometry(1, 26, 18), new THREE.MeshStandardMaterial({ color:0x8c5b43, roughness:0.96 }));
-      erciyesBase.scale.set(54, 22, 15); erciyesBase.position.set(0, 2, 0); erciyes.add(erciyesBase);
-      const erciyesSnow = new THREE.Mesh(new THREE.SphereGeometry(1, 22, 16), new THREE.MeshStandardMaterial({ color:0xe8dfd0, roughness:0.92 }));
-      erciyesSnow.scale.set(16, 12, 8); erciyesSnow.position.set(3, 18, -1); erciyes.add(erciyesSnow);
-      erciyes.position.set(0, -13.8, -330); envGroup.add(erciyes); biomeProps.push({mesh:erciyes,sp:.12,wrapZ:520});
+      // Removed the oversized distant Erciyes sphere/snow-cap backdrop that looked like a giant circular mountain on the Turkey-to-Vietnam route.
       for (let i=0;i<9;i++) {
         const town = makeLitSkyscraper(5.5 + (i%3)*1.2, 8 + (i%4)*2.2, 5.5, i%2 ? 0xb66b43 : 0x8e5033, '#f7d9a5');
         town.position.set((i%2===0?-1:1)*(20 + (i%4)*7), -7.5, -i*23-62);
