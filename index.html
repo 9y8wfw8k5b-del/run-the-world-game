@@ -5517,7 +5517,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     document.getElementById('hud').classList.remove('hidden');
     callout('⚡ SECOND CHANCE!');
   };
-  document.getElementById('btn-home-g').onclick=()=>{mode='menu';clearEntities();document.getElementById('menu-gameover').classList.add('hidden');document.getElementById('menu-main').classList.remove('hidden');};
+  document.getElementById('btn-home-g').onclick=()=>{mode='menu';const _taHome=document.getElementById('time-attack-hud');if(_taHome)_taHome.style.display='none';timeAttackActive=false;routeMode='auto';document.querySelectorAll('.route-btn').forEach(x=>x.classList.toggle('active',x.dataset.route==='auto'));clearEntities();document.getElementById('menu-gameover').classList.add('hidden');document.getElementById('menu-main').classList.remove('hidden');};
   document.getElementById('btn-mute').onclick=e=>{sfx.muted=!sfx.muted;e.currentTarget.textContent=sfx.muted?'🔇':'🔊';};
   document.getElementById('btn-lang').onclick=()=>{save.lang=save.lang==='en'?'tr':'en';persist();applyLang();};
   document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.close).classList.add('hidden'));
