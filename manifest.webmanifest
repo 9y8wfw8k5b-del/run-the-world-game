@@ -1,8 +1,8 @@
 {
-  "name": "RUN THE WORLD — GOLD v27.20 TIME ATTACK & CHASE UPDATE",
+  "name": "RUN THE WORLD — GOLD v27.21 TIME ATTACK & CHASE UPDATE",
   "short_name": "RUN THE WORLD",
   "id": "./",
-  "description": "RUN THE WORLD Gold v27.20 Time Attack countdown, smoother Kong chase, fixed country starts and grounded Blade Breaker",
+  "description": "RUN THE WORLD Gold v27.21 Time Attack countdown, smoother Kong chase, fixed country starts and grounded Blade Breaker",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
