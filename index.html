@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./gorilla-icon-192.png?v=27.14">
 <link rel="icon" type="image/png" sizes="32x32" href="./gorilla-icon-home-v2714.png">
 <meta name="theme-color" content="#070b14">
-<title>RUN THE WORLD — v27.20 TIME ATTACK & CHASE UPDATE</title>
+<title>RUN THE WORLD — v27.21 TIME ATTACK & BLADE FIX</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -675,7 +675,7 @@
 #rtw-mode-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
 #rtw-mode-grid .route-btn{grid-column:span 1!important;min-width:0!important;min-height:54px!important;padding:8px 5px!important}
 #rtw-mode-grid .route-btn[data-route="world_tour"]{grid-column:span 3!important}
-#time-attack-hud{position:absolute;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:40;width:min(150px,38vw);padding:7px 10px 8px;border:2px solid #fbbf24;border-radius:13px;background:rgba(8,13,27,.88);box-shadow:0 3px 0 #030712,0 0 18px rgba(251,191,36,.22);text-align:center;color:#fff;pointer-events:none}
+#time-attack-hud{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:140;width:min(158px,42vw);padding:8px 12px;border:2px solid #fbbf24;border-radius:14px;background:rgba(8,13,27,.94);box-shadow:0 4px 0 #030712,0 0 22px rgba(251,191,36,.30);text-align:center;color:#fff;pointer-events:none}
 #time-attack-hud .ta-label{font-size:8px;font-weight:1000;letter-spacing:.16em;color:#fde68a}
 #time-attack-clock{font-size:25px;line-height:1.12;font-weight:1000;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 12px rgba(251,191,36,.4)}
 #time-attack-hud .ta-track{height:5px;margin-top:5px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden}
@@ -802,8 +802,8 @@ window.addEventListener('error', function(e) {
 </div>
 
 <div id="record-toast" class="hidden">🏁 Close to your best!</div>
+<div id="time-attack-hud" aria-live="off" style="display:none;position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:140;width:min(158px,42vw);padding:8px 12px;border:2px solid #fbbf24;border-radius:14px;background:rgba(8,13,27,.94);box-shadow:0 4px 0 #030712,0 0 22px rgba(251,191,36,.30);text-align:center;color:#fff;pointer-events:none"><div class="ta-label">TIME ATTACK</div><div id="time-attack-clock">01:30</div><div class="ta-track"><div id="time-attack-fill"></div></div></div>
 <div id="hud" class="hidden" style="position:fixed;inset:0;z-index:25;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between">
-  <div id="time-attack-hud" class="hidden" aria-live="off"><div class="ta-label">TIME ATTACK</div><div id="time-attack-clock">01:30</div><div class="ta-track"><div id="time-attack-fill"></div></div></div>
   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
     <div style="display:flex;flex-direction:column;gap:5px">
       <div id="hud-score-box" class="hud-glass">
@@ -1142,7 +1142,7 @@ window.addEventListener('error', function(e) {
     <div style="height:1px;background:rgba(255,255,255,.16)"></div>
     <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.72;color:#cbd5e1;white-space:pre-line">World Tour • Free Mode • Biome Rush • Rift Fusion • Zero-G Flip • Blade Breaker • Time Attack • Fever • Mirror • Zigzag</div>
     <div id="info-extra" class="hidden">Game tips and mode guide.</div>
-    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.20 TIME ATTACK & CHASE UPDATE</div>
+    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.21 TIME ATTACK & BLADE FIX</div>
     <div style="font-size:10px;color:#94a3b8;font-weight:800;text-align:center">Made by Metho</div>
   </div>
 </div>
@@ -3461,9 +3461,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       clearTimeout(badge._t);
       badge._t = setTimeout(() => badge.classList.add('hidden'), 850);
     }
-    if (typeof bladeRushGates !== 'undefined' && bladeRushActive) {
-      checkBladeRushSlash();
-      for(let oi=obstacles.length-1;oi>=0;oi--){const ob=obstacles[oi];if(ob.mesh&&fpSlashT>0.08&&pwr.jetpack<=0&&player.y<0.55&&['low','overhead','solid'].includes(ob.kind)&&Math.abs(ob.mesh.position.z)<17.5&&Math.abs(ob.mesh.position.x-player.x)<2.35){const x=ob.mesh.position.x,z=ob.mesh.position.z;scene.remove(ob.mesh);obstacles.splice(oi,1);spawnBurst(x,.75,z,0x38d9ff,30,2.15);spawnBurst(x,1.55,z,0xffd426,22,1.8);spawnBurst(x,2.15,z,0xff2e88,12,1.3);score+=180;addFever(8);sfx.combo(2);floatText('⚔️ BARRIER SHATTER +180','#38d9ff');}}
+    if (bladeRushActive && fpSlashT>0.08 && pwr.jetpack<=0 && player.y<0.55) {
+      for(let oi=obstacles.length-1;oi>=0;oi--){const ob=obstacles[oi];if(ob.mesh&&ob.breakable&&['low','overhead','solid'].includes(ob.kind)&&Math.abs(ob.mesh.position.z)<17.5&&Math.abs(ob.mesh.position.x-player.x)<2.35){const x=ob.mesh.position.x,z=ob.mesh.position.z;scene.remove(ob.mesh);obstacles.splice(oi,1);bladeRushCombo++;spawnBurst(x,.75,z,0x38d9ff,30,2.15);spawnBurst(x,1.55,z,0xffd426,22,1.8);spawnBurst(x,2.15,z,0xff2e88,12,1.3);score+=180;addFever(8);sfx.combo(2);floatText('⚔️ BARRIER SHATTER +180','#38d9ff');}}
     }
     const slashColors = [0xff2e88, 0x18d2ff, 0xffd426];
     const sCol = slashColors[fpSlashCombo % slashColors.length];
@@ -4404,7 +4403,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       runner.active = true;
       // These encounters are deliberately uncommon; most fleeing NPCs run alone.
       runner.chased = Math.random() < 0.42;
-      runner.chaseDelay = 1.35 + Math.random() * 0.55;
+      runner.chaseDelay = 2.0 + Math.random() * 0.45;
       runner.chaseAge = 0;
       runner.chaserActive = false;
       runner.chaserT = 0;
@@ -4489,14 +4488,14 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
           runner.chaserActive = true;
           runner.chaserT = 0;
           // Kong begins behind the runner and uses almost exactly the same pace.
-          runner.chaserZ = runner.root.position.z + 66.0;
+          runner.chaserZ = runner.root.position.z + 38.0;
           runnerKongChaseState.active = true;
           runnerKongChaseState.x = runner.root.position.x;
           runnerKongChaseState.z = runner.chaserZ;
           runnerKongChaseState.side = runner.side;
           runnerKongChaseState.speed = runner.runSpeed + 2.8;
           runnerKongChaseState.age = 0;
-          runnerKongChaseState.targetZ = runner.root.position.z + 24.0;
+          runnerKongChaseState.targetZ = runner.root.position.z + 25.0;
           runnerKongChaser.scale.setScalar(0.12);
         }
       }
@@ -4515,14 +4514,14 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       const state = runnerKongChaseState;
       const chasedRunner=fleeingRunners.find(r=>r.chaserActive&&r.active);
       if(chasedRunner)state.targetZ=chasedRunner.root.position.z+24.0;
-      state.z += (state.targetZ-state.z)*Math.min(1,dt*1.65);
+      state.z += (state.targetZ-state.z)*Math.min(1,dt*0.55);
       if (state.z < -160 || state.age > 8.0) {
         state.active = false;
         runnerKongChaser.visible = false;
       } else {
         const gait = Math.sin(now * 0.035 + state.age * 1.2);
-        runnerKongChaser.scale.setScalar(1.12*Math.min(1,state.age/1.35));
-        runnerKongChaser.visible = state.age>0.08;
+        runnerKongChaser.scale.setScalar(1.0*Math.pow(Math.min(1,Math.max(0,(state.age-0.18)/1.9)),1.7));
+        runnerKongChaser.visible = state.age>0.28;
         runnerKongChaser.position.set(state.x, 0.03 + Math.abs(gait) * 0.12, state.z);
         runnerKongChaser.rotation.set(0.035 * gait, 0, state.side * 0.025);
         if (runnerKongLeftArm) runnerKongLeftArm.rotation.x = -1.10 + gait * 0.60;
@@ -5094,7 +5093,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     zigzagModeActive = (routeMode === 'zigzag' || routeMode === 'rift_fusion');
     bladeRushActive = routeMode === 'blade_rush';
     timeAttackActive = routeMode === 'time_attack'; timeAttackDuration = 90;
-    const taHud=document.getElementById('time-attack-hud');if(taHud){taHud.classList.toggle('hidden',!timeAttackActive);taHud.classList.remove('urgent');}
+    const taHud=document.getElementById('time-attack-hud');if(taHud){taHud.style.display=timeAttackActive?'block':'none';taHud.classList.remove('urgent');const clock=document.getElementById('time-attack-clock'),fill=document.getElementById('time-attack-fill');if(clock)clock.textContent='01:30';if(fill)fill.style.transform='scaleX(1)';}
     clearBladeRushGates();
     if (bladeRushActive) {
       firstPersonMode = true;
@@ -5102,7 +5101,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       syncFpButton();
       callout(save.lang==='tr'?'⚔️ BIÇAK KIRICI • BARİYERLERİ PARÇALA!':'⚔️ BLADE BREAKER • SHATTER BARRIERS!');
     }
-    worldTourActive=(routeMode==='world_tour'); worldTourTrophies=0; worldTourBottles=0; worldPortalCD=12.0; worldTourSpawnCD=3.8; wtTrophies.forEach(x=>scene.remove(x.mesh)); wtTrophies.length=0; wtBottles.forEach(x=>scene.remove(x.mesh)); wtBottles.length=0; WT_WORLD_GROUP.visible=worldTourActive; if(worldTourActive)buildWorldMapBase(); const startIdx=(routeMode==='random')?Math.floor(Math.random()*COUNTRIES.length):(['auto','fever','mirror','zigzag','world_tour','biome_rush','rift_fusion','zero_g','blade_rush','time_attack'].includes(routeMode)?0:Number(routeMode));
+    worldTourActive=(routeMode==='world_tour'); worldTourTrophies=0; worldTourBottles=0; worldPortalCD=12.0; worldTourSpawnCD=3.8; wtTrophies.forEach(x=>scene.remove(x.mesh)); wtTrophies.length=0; wtBottles.forEach(x=>scene.remove(x.mesh)); wtBottles.length=0; WT_WORLD_GROUP.visible=worldTourActive; if(worldTourActive)buildWorldMapBase(); const startIdx=(routeMode==='random')?0:(['auto','fever','mirror','zigzag','world_tour','biome_rush','rift_fusion','zero_g','blade_rush','time_attack'].includes(routeMode)?0:Number(routeMode));
     if(feverModeSelected){feverActive=999999;fever=100;const _fv=document.getElementById('fever-vignette');if(_fv)_fv.classList.add('on');}
     buildCountry(startIdx,true);
     if (biomeRushActive) applyBiomeRushOverlay();
@@ -5173,6 +5172,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   }
   let runReviveUsed = false;
   function finishGame(){
+    const taEndHud=document.getElementById('time-attack-hud');if(taEndHud)taEndHud.style.display='none';
     mode='gameover';capture=false;syncFpButton();sfx.stopMusic();
     if (player && player.group) player.group.visible = true;
     if (fpWeaponRig) fpWeaponRig.visible = false;
@@ -6991,22 +6991,6 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         fpWeaponRig.rotation.set(0.14 + env * 0.24, -0.24 + env * Math.sin(p * Math.PI * 2) * -0.5, 0.1 + env * 0.65);
       }
     }
-    if (bladeRushActive && mode === 'playing' && !capture) {
-      bladeRushSpawnCD -= dt;
-      if (bladeRushSpawnCD <= 0) {
-        bladeRushSpawnCD = 1.65;
-        spawnBladeGate();
-      }
-      for (let bi = bladeRushGates.length - 1; bi >= 0; bi--) {
-        const bg = bladeRushGates[bi];
-        bg.mesh.position.z += (speed * 1.15) * dt;
-        if (bg.core) bg.core.rotation.y += dt * 4.5;
-        if (bg.mesh.position.z > 6.5) {
-          scene.remove(bg.mesh);
-          bladeRushGates.splice(bi, 1);
-        }
-      }
-    }
     renderer.render(scene,camera);return;
     }
     if(capture){
@@ -7093,7 +7077,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       }
     }
     elapsed+=dt;countryTimer+=dt;
-    if(timeAttackActive){const left=Math.max(0,timeAttackDuration-elapsed);const clock=document.getElementById('time-attack-clock'),fill=document.getElementById('time-attack-fill'),panel=document.getElementById('time-attack-hud');if(clock)clock.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(Math.ceil(left%60)).padStart(2,'0');if(fill)fill.style.transform='scaleX('+Math.max(0,left/timeAttackDuration)+')';if(panel)panel.classList.toggle('urgent',left<=10);if(left<=0){finishGame();return;}}
+    if(timeAttackActive){const left=Math.max(0,timeAttackDuration-elapsed);const clock=document.getElementById('time-attack-clock'),fill=document.getElementById('time-attack-fill'),panel=document.getElementById('time-attack-hud');if(clock)clock.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(Math.ceil(left%60)).padStart(2,'0');if(fill)fill.style.transform='scaleX('+Math.max(0,left/timeAttackDuration)+')';if(panel)panel.classList.toggle('urgent',left<=10);if(left<=0){if(panel)panel.style.display='none';finishGame();return;}}
     huntSpawnCD-=dt;if(huntSpawnCD<=0&&huntTokens.length<2&&mode==='playing'&&!capture){spawnHuntToken();huntSpawnCD=19+Math.random()*5;}
     if(invulnT>0)invulnT=Math.max(0,invulnT-dt);
     if(mistakes>0&&stumble<=0&&dist>0&&Math.floor(dist)%450===0){mistakes=Math.max(0,mistakes-1);}
@@ -7569,23 +7553,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       }
     }
 
-    if (bladeRushActive && mode === 'playing' && !capture) {
-      bladeRushSpawnCD -= dt;
-      if (bladeRushSpawnCD <= 0) { spawnBladeGate(); bladeRushSpawnCD = Math.max(0.85, 1.85 - (speed - 29) * 0.015); }
-      for (let bi = bladeRushGates.length - 1; bi >= 0; bi--) {
-        const bg = bladeRushGates[bi];
-        bg.mesh.position.z += (speed + 12) * dt;
-        if (bg.core) bg.core.rotation.y += dt * 4.5;
-        if (!bg.hit && !bg.missed && bg.mesh.position.z > 4.2) {
-          bg.missed = true;
-          bladeRushCombo = 0;
-          gorilla.tz = Math.max(4.2, gorilla.tz - 3.6);
-          sfx.hit();
-          floatText('❌ GATE MISSED! COMBO RESET', '#ff2e88');
-        }
-        if (bg.mesh.position.z > 22) { scene.remove(bg.mesh); bladeRushGates.splice(bi, 1); }
-      }
-    }
+
     spawnCD-=dt;if(spawnCD<=0){spawnPattern(-155);spawnCD=isItalyFinal?Math.max(.44,.95-(speed-35)*.012):Math.max(.65,1.35-(speed-29)*.013);}
     if (zigzagModeActive) {
       zigzagBarrierCD -= dt;
