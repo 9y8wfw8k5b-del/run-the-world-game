@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./gorilla-icon-192.png?v=27.14">
 <link rel="icon" type="image/png" sizes="32x32" href="./gorilla-icon-home-v2714.png">
 <meta name="theme-color" content="#070b14">
-<title>RUN THE WORLD — v27.21 TIME ATTACK & BLADE FIX</title>
+<title>RUN THE WORLD — v27.22 PORTAL & CONTROLS POLISH</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -675,9 +675,9 @@
 #rtw-mode-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
 #rtw-mode-grid .route-btn{grid-column:span 1!important;min-width:0!important;min-height:54px!important;padding:8px 5px!important}
 #rtw-mode-grid .route-btn[data-route="world_tour"]{grid-column:span 3!important}
-#time-attack-hud{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:140;width:min(158px,42vw);padding:8px 12px;border:2px solid #fbbf24;border-radius:14px;background:rgba(8,13,27,.94);box-shadow:0 4px 0 #030712,0 0 22px rgba(251,191,36,.30);text-align:center;color:#fff;pointer-events:none}
+#time-attack-hud{position:fixed;top:calc(72px + env(safe-area-inset-top));left:calc(9px + env(safe-area-inset-left));transform:none;z-index:140;width:104px;padding:6px 8px;border:2px solid #fbbf24;border-radius:14px;background:rgba(8,13,27,.94);box-shadow:0 4px 0 #030712,0 0 22px rgba(251,191,36,.30);text-align:center;color:#fff;pointer-events:none}
 #time-attack-hud .ta-label{font-size:8px;font-weight:1000;letter-spacing:.16em;color:#fde68a}
-#time-attack-clock{font-size:25px;line-height:1.12;font-weight:1000;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 12px rgba(251,191,36,.4)}
+#time-attack-clock{font-size:20px;line-height:1.12;font-weight:1000;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 12px rgba(251,191,36,.4)}
 #time-attack-hud .ta-track{height:5px;margin-top:5px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden}
 #time-attack-fill{height:100%;width:100%;border-radius:9px;background:linear-gradient(90deg,#f59e0b,#fde047);transform-origin:left center}
 #time-attack-hud.urgent #time-attack-clock{color:#fb7185;animation:ta-pulse .55s infinite alternate}
@@ -956,7 +956,7 @@ window.addEventListener('error', function(e) {
 <button class="route-btn" data-route="blade_rush" style="background:linear-gradient(135deg,rgba(244,63,94,.28),rgba(245,158,11,.28));border-color:#fb7185"><span>⚔️</span><span>BLADE BREAKER</span></button>
 <button class="route-btn" data-route="biome_rush" style="background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(14,165,233,.3));border-color:#a78bfa"><span>🌀</span><span>BIOME RUSH</span></button>
 <button class="route-btn" data-route="time_attack" style="background:linear-gradient(135deg,rgba(234,179,8,.28),rgba(249,115,22,.28));border-color:#fbbf24"><span>⏱️</span><span>TIME ATTACK</span></button>
-<button class="route-btn" data-route="rift_fusion" style="background:linear-gradient(120deg,rgba(255,46,136,.30),rgba(124,58,237,.35),rgba(24,210,255,.30));border-color:#f0abfc"><span>🪐</span><span>RIFT FUSION</span></button>
+<button class="route-btn" data-route="rift_fusion" style="background:linear-gradient(120deg,rgba(255,46,136,.30),rgba(124,58,237,.35),rgba(24,210,255,.30));border-color:#f0abfc"><span>🧿</span><span>RIFT FUSION</span></button>
 <button class="route-btn" data-route="world_tour" id="btn-route-world-tour" style="grid-column:span 5;background:linear-gradient(90deg,rgba(255,212,38,.25),rgba(255,46,136,.28),rgba(56,189,248,.25));border-color:#ffd426"><span>🌐 WORLD TOUR</span><span id="wt-trophy-badge" style="font-size:9px;color:#ffd426">🏆 0 • 🥤 0</span></button></div></div>
       </div>
       <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px">
@@ -1142,7 +1142,7 @@ window.addEventListener('error', function(e) {
     <div style="height:1px;background:rgba(255,255,255,.16)"></div>
     <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.72;color:#cbd5e1;white-space:pre-line">World Tour • Free Mode • Biome Rush • Rift Fusion • Zero-G Flip • Blade Breaker • Time Attack • Fever • Mirror • Zigzag</div>
     <div id="info-extra" class="hidden">Game tips and mode guide.</div>
-    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.21 TIME ATTACK & BLADE FIX</div>
+    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.22 PORTAL & CONTROLS POLISH</div>
     <div style="font-size:10px;color:#94a3b8;font-weight:800;text-align:center">Made by Metho</div>
   </div>
 </div>
@@ -1383,8 +1383,8 @@ window.addEventListener('error', function(e) {
 
   const CREW = [
     { id:'kai', rarity:'common', name:'Kai', price:0, hoodie:0x2563eb, pants:0x1e293b, skin:0xf1c27d, accent:0xffd426, altH:0x06b6d4, altA:0xff2e88, gear:'cap', desc:'Street runner' },
-    { id:'deniz', rarity:'rare', name:'Deniz', price:12000, hoodie:0x0ea5e9, pants:0x062038, skin:0xf1c27d, accent:0x38bdf8, altH:0x0284c7, altA:0x67e8f9, gear:'visor', desc:'Crystal Tide Runner (Sea/Wave VFX)' },
-    { id:'nova', rarity:'epic', name:'Nova', price:28000, hoodie:0xff3b12, pants:0x1a0000, skin:0xf0a06a, accent:0xff6b1a, altH:0xb91c1c, altA:0xffd166, gear:'crown', desc:'Solar Ember Runner (living fire aura)' },
+    { id:'deniz', rarity:'rare', name:'Deniz', price:12000, hoodie:0x0ea5e9, pants:0x062038, skin:0xf1c27d, accent:0x38bdf8, altH:0x0284c7, altA:0x67e8f9, gear:'visor', desc:'' },
+    { id:'nova', rarity:'epic', name:'Nova', price:28000, hoodie:0xff3b12, pants:0x1a0000, skin:0xf0a06a, accent:0xff6b1a, altH:0xb91c1c, altA:0xffd166, gear:'crown', desc:'' },
     { id:'rainbow', rarity:'legendary', name:'Rainbow VIP', price:120000, rainbow:true, hoodie:0xff0055, pants:0x0f172a, skin:0xf8fafc, accent:0xffd426, altH:0x00e5ff, altA:0xffd426, gear:'crown', desc:'True Rainbow VIP' }
   ];
   const BOARDS = [
@@ -3645,9 +3645,12 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     const tideMat2 = new THREE.MeshBasicMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.48, side: THREE.DoubleSide });
     const tideRing1 = new THREE.Mesh(new THREE.RingGeometry(0.95, 1.38, 36), tideMat1);
     tideRing1.rotation.x = Math.PI / 2; tideRing1.position.y = 0.12;
-    const tideRing2 = new THREE.Mesh(new THREE.RingGeometry(1.48, 1.78, 36), tideMat2);
+    const tideRing2 = new THREE.Mesh(new THREE.RingGeometry(1.48, 1.78, 48), tideMat2);
     tideRing2.rotation.x = Math.PI / 2; tideRing2.position.y = 0.08;
-    denizGroup.add(tideRing1, tideRing2);
+    const tideMat3 = new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.28, side: THREE.DoubleSide });
+    const tideRing3 = new THREE.Mesh(new THREE.RingGeometry(2.02, 2.22, 48), tideMat3);
+    tideRing3.rotation.x = Math.PI / 2; tideRing3.position.y = 0.045;
+    denizGroup.add(tideRing1, tideRing2, tideRing3);
     denizGroup.visible = (ch.id === 'deniz');
     root.add(denizGroup);
     const novaGroup = new THREE.Group();
@@ -3660,7 +3663,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     }
     novaGroup.visible=(ch.id==='nova');root.add(novaGroup);
     const rainbowMats = (ch.rainbow ? [hoodM, accM, pantM, shoeM] : []).concat(gearRainbowMats); const boardRainbowMats = (activeBoardId==='rainbow_board'||boardMat.userData?.isRainbow)?[boardMat]:[];
-    root.userData={pivot,la,ra,ll,rl,board,boardMat,gearAnchor,shield,hoodMat:hoodM,rainbowMats,boardRainbowMats,rainbowAura,denizGroup,tideRing1,tideRing2,novaGroup,novaRing,novaFlames};
+    root.userData={pivot,la,ra,ll,rl,board,boardMat,gearAnchor,shield,hoodMat:hoodM,rainbowMats,boardRainbowMats,rainbowAura,denizGroup,tideRing1,tideRing2,tideRing3,novaGroup,novaRing,novaFlames};
     return root;
   }
 
@@ -4488,15 +4491,15 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
           runner.chaserActive = true;
           runner.chaserT = 0;
           // Kong begins behind the runner and uses almost exactly the same pace.
-          runner.chaserZ = runner.root.position.z + 38.0;
+          runner.chaserZ = runner.root.position.z + 72.0;
           runnerKongChaseState.active = true;
           runnerKongChaseState.x = runner.root.position.x;
           runnerKongChaseState.z = runner.chaserZ;
           runnerKongChaseState.side = runner.side;
           runnerKongChaseState.speed = runner.runSpeed + 2.8;
           runnerKongChaseState.age = 0;
-          runnerKongChaseState.targetZ = runner.root.position.z + 25.0;
-          runnerKongChaser.scale.setScalar(0.12);
+          runnerKongChaseState.targetZ = runner.root.position.z + 48.0;
+          runnerKongChaser.scale.setScalar(1.50); runnerKongChaser.visible = true;
         }
       }
 
@@ -4520,8 +4523,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         runnerKongChaser.visible = false;
       } else {
         const gait = Math.sin(now * 0.035 + state.age * 1.2);
-        runnerKongChaser.scale.setScalar(1.0*Math.pow(Math.min(1,Math.max(0,(state.age-0.18)/1.9)),1.7));
-        runnerKongChaser.visible = state.age>0.28;
+        runnerKongChaser.scale.setScalar(1.50);
+        runnerKongChaser.visible = true;
         runnerKongChaser.position.set(state.x, 0.03 + Math.abs(gait) * 0.12, state.z);
         runnerKongChaser.rotation.set(0.035 * gait, 0, state.side * 0.025);
         if (runnerKongLeftArm) runnerKongLeftArm.rotation.x = -1.10 + gait * 0.60;
@@ -4824,16 +4827,16 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   let turnJunction = { active: false, timer: 0, dur: 2.2, targetCountry: 0, turned: false, dir: 1, signEl: null };
   const warpPortal = new THREE.Group();
   const wpRingOuter = new THREE.Mesh(
-    new THREE.TorusGeometry(6.8, 0.55, 16, 48),
+    new THREE.TorusGeometry(3.7, 0.34, 14, 40),
     new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
   );
   const wpRingInner = new THREE.Mesh(
-    new THREE.TorusGeometry(5.5, 0.25, 12, 48),
+    new THREE.TorusGeometry(2.95, 0.18, 10, 40),
     new THREE.MeshBasicMaterial({ color: 0xffd426 })
   );
   const wpVortex = new THREE.Mesh(
-    new THREE.CircleGeometry(5.3, 36),
-    new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
+    new THREE.CircleGeometry(2.72, 32),
+    new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.16, side: THREE.DoubleSide })
   );
   warpPortal.add(wpRingOuter, wpRingInner, wpVortex);
   warpPortal.position.set(0, 4.6, -120);
@@ -5455,8 +5458,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   bindSpin(pCanvas,()=>prevMesh,v=>pDrag=v,()=>pDrag,v=>pLastX=v,()=>pLastX);
   bindSpin(spCanvas,()=>spMesh,v=>spDrag=v,()=>spDrag,v=>spLastX=v,()=>spLastX);
   let tx=0,ty=0,lastTap=0;
-  canvas.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;const n=Date.now();if(n-lastTap<280)triggerBoard();lastTap=n;},{passive:true});
-  canvas.addEventListener('touchend',e=>{if(mode!=='playing')return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>24)laneMove(dx>0?1:-1);else if(Math.abs(dy)>24)dy<0?doJump():doSlide();},{passive:true});
+  canvas.addEventListener('touchstart',e=>{if(!e.touches.length)return;tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+  canvas.addEventListener('touchend',e=>{if(mode!=='playing'||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;const tap=Math.abs(dx)<18&&Math.abs(dy)<18; if(tap){const n=Date.now();if(n-lastTap<330){triggerBoard();lastTap=0;}else lastTap=n;}else if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>24)laneMove(dx>0?1:-1);else if(Math.abs(dy)>24)dy<0?doJump():doSlide();},{passive:true});
 
   document.getElementById('btn-play').onclick=startRun;
   document.getElementById('btn-retry').onclick=startRun;
@@ -6826,12 +6829,12 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       const p = Math.max(0, Math.min(1, 1 - (turnJunction.timer / turnJunction.dur)));
       warpPortal.visible = true;
       junctionCurve = 0;
-      warpPortal.position.z = -95 + p * 112;
+      warpPortal.position.z = -150 + p * 110;
       warpPortal.position.x = (turnJunction.dir || 1) * 2.2;
-      warpPortal.position.y = 4.4;
+      warpPortal.position.y = 3.4;
       wpRingOuter.rotation.z += dt * 4.5;
       wpRingInner.rotation.z -= dt * 6.8;
-      const pulse = 1 + Math.sin(p * Math.PI) * 0.24;
+      const pulse = 0.82 + Math.sin(p * Math.PI) * 0.10;
       warpPortal.scale.setScalar(pulse);
       camera.rotation.z = 0;
       if (p >= 0.82) { const _upNext=document.getElementById('country-turn-sign'); if(_upNext)_upNext.classList.add('hidden'); }
@@ -6852,7 +6855,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     } else {
       warpPortal.visible = false;
     }
-    const zigzagWave = (save.zigzagMode || zigzagModeActive) ? ((Math.abs(((elapsed * 0.55) % 2) - 1) * 2 - 1) * 2.45) : 0;
+    const _riftZigzag = routeMode === 'rift_fusion';
+    const zigzagWave = (save.zigzagMode || zigzagModeActive) ? ((Math.abs(((elapsed * (_riftZigzag ? 0.22 : 0.55)) % 2) - 1) * 2 - 1) * (_riftZigzag ? 1.55 : 2.45)) : 0;
 
     if (typeof zigzagWhiteoutT !== 'undefined' && zigzagWhiteoutT > 0) {
       zigzagWhiteoutT = Math.max(0, zigzagWhiteoutT - dt);
@@ -7333,10 +7337,13 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     }
     if(u.denizGroup && u.denizGroup.visible){
       const pulseA=.88+Math.sin(now*.0042)*.16, pulseB=.92+Math.sin(now*.0042+Math.PI)*.15;
-      u.tideRing1.scale.setScalar(pulseA);u.tideRing2.scale.setScalar(pulseB);
-      u.tideRing1.material.opacity=.58+(.20*Math.sin(now*.0042+1));
-      u.tideRing2.material.opacity=.34+(.16*Math.sin(now*.0042+2));
-      u.denizGroup.rotation.y=now*.00022;
+      u.tideRing1.scale.setScalar(0.94+Math.sin(now*.0032)*.14);
+      u.tideRing2.scale.setScalar(0.96+Math.sin(now*.0032+1.8)*.16);
+      u.tideRing3.scale.setScalar(0.92+Math.sin(now*.0032+3.2)*.18);
+      u.tideRing1.material.opacity=.66+(.18*Math.sin(now*.0032+1));
+      u.tideRing2.material.opacity=.40+(.15*Math.sin(now*.0032+2));
+      u.tideRing3.material.opacity=.24+(.12*Math.sin(now*.0032+3));
+      u.denizGroup.rotation.y=now*.00034;
     }
     if(u.novaGroup && u.novaGroup.visible){
       u.novaRing.rotation.z=now*.0018;u.novaRing.scale.setScalar(1+.10*Math.sin(now*.009));
@@ -9128,9 +9135,9 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
 #route-grid #rtw-country-grid .route-country-btn > .route-country-name{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:19px!important;max-height:21px!important;flex:1 1 auto!important;padding:0 1px!important;font-size:clamp(6px,1.85vw,8.5px)!important;line-height:1.02!important;white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;text-align:center!important;letter-spacing:0!important;font-weight:950!important}
 #rtw-country-grid .route-country-btn.active{outline:2px solid #ffd426!important;outline-offset:-2px!important}
 #rtw-country-grid .route-country-spacer{width:100%;height:50px;pointer-events:none}
-#rtw-mode-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:42px!important;align-items:stretch!important;gap:5px!important;width:100%!important}
+#rtw-mode-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:42px!important;align-items:stretch!important;gap:5px!important;width:100%!important}
 #rtw-mode-grid .route-btn{appearance:none!important;-webkit-appearance:none!important;grid-column:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:100%!important;min-width:0!important;max-width:100%!important;height:42px!important;min-height:42px!important;max-height:42px!important;margin:0!important;padding:3px!important;box-sizing:border-box!important;overflow:hidden!important;border-radius:10px!important;transform:none!important;font-size:9px!important;line-height:1!important}
-#rtw-mode-grid .route-btn[data-route="world_tour"]{grid-column:span 5!important} #rtw-mode-grid .route-btn[data-route="biome_rush"]{grid-column:span 2!important}
+#rtw-mode-grid .route-btn[data-route="world_tour"],#rtw-mode-grid .route-btn[data-route="biome_rush"]{grid-column:span 1!important}
 #rtw-mode-grid .route-btn>span:first-child{display:inline-block!important;width:auto!important;height:auto!important;flex:0 0 auto!important;font-size:14px!important;line-height:1!important}
 #rtw-mode-grid .route-btn>span:nth-child(2){display:inline-block!important;width:auto!important;height:auto!important;flex:0 1 auto!important;min-width:0!important;font-size:8px!important;line-height:1.05!important;white-space:normal!important;text-align:center!important}
 #rtw-mode-grid .route-btn.active{outline:2px solid #ffd426!important;outline-offset:-2px!important}
@@ -9157,6 +9164,15 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
 #hud-top-actions #btn-board-trigger{min-width:48px!important;height:31px!important;padding:0 4px!important;font-size:9px!important}
 #modal-settings .comic-card{max-height:calc(100dvh - 20px)!important;overflow-y:auto!important}
 .rtw-direction-btn{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:5px!important}}
+
+/* v27.22 final mobile mode-grid and compact timer overrides */
+#rtw-mode-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:42px!important;gap:5px!important;align-items:stretch!important;width:100%!important}
+#rtw-mode-grid .route-btn,#rtw-mode-grid .route-btn[data-route="world_tour"],#rtw-mode-grid .route-btn[data-route="biome_rush"]{grid-column:span 1!important;width:100%!important;min-width:0!important;max-width:100%!important;height:42px!important;min-height:42px!important;max-height:42px!important;margin:0!important;padding:3px 2px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;overflow:hidden!important}
+#rtw-mode-grid .route-btn>span:first-child{font-size:13px!important;line-height:14px!important;height:14px!important;flex:0 0 14px!important}
+#rtw-mode-grid .route-btn>span:nth-child(2){font-size:7.5px!important;line-height:9px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;max-width:100%!important}
+#rtw-mode-grid #btn-route-world-tour #wt-trophy-badge{display:none!important}
+#time-attack-hud{top:calc(72px + env(safe-area-inset-top))!important;left:calc(9px + env(safe-area-inset-left))!important;right:auto!important;transform:none!important;width:104px!important;padding:6px 8px!important}
+#time-attack-clock{font-size:20px!important}
 </style>
 
 <script id="rtw-pwa-register">
@@ -9175,88 +9191,45 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
 (function(){
   'use strict';
   var ids=['pad-left','pad-right','pad-jump','pad-slide','fp-inspect-btn','fp-slash-btn','fm-up','fm-down','fm-left','fm-right','fm-jump','fm-slash','fm-drive','fm-blade-pit'];
-  var active=false, drag=null, savedKey='rtw_touch_positions_v1';
+  var active=false,drag=null,savedKey='rtw_touch_positions_v1',launch,panel,done,reset;
   function nodes(){return ids.map(function(id){return document.getElementById(id)}).filter(Boolean);}
-  function restore(){
-    try {
-      var data=JSON.parse(localStorage.getItem(savedKey)||'{}');
-      nodes().forEach(function(el){
-        var p=data[el.id]; if(p && Number.isFinite(p.x) && Number.isFinite(p.y)){
-          el.style.transform='translate('+p.x+'px,'+p.y+'px)';
-        }
-      });
-    } catch(e){ console.warn('[RTW controls] restore failed',e); }
-  }
-  function save(){
-    var data={};
-    nodes().forEach(function(el){
-      var m=(el.style.transform||'').match(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/);
-      if(m) data[el.id]={x:Number(m[1]),y:Number(m[2])};
-    });
-    try{localStorage.setItem(savedKey,JSON.stringify(data));}catch(e){}
-  }
+  function restore(){try{var data=JSON.parse(localStorage.getItem(savedKey)||'{}');nodes().forEach(function(el){var p=data[el.id];if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))el.style.transform='translate('+p.x+'px,'+p.y+'px)';});}catch(e){}}
+  function save(){var data={};nodes().forEach(function(el){var m=(el.style.transform||'').match(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/);if(m)data[el.id]={x:Number(m[1]),y:Number(m[2])};});try{localStorage.setItem(savedKey,JSON.stringify(data));}catch(e){}}
   function setEditing(on){
-    active=on;
-    var settingsModal=document.getElementById('modal-settings');
-    var settingsCard=settingsModal&&settingsModal.querySelector('.comic-card');
-    var editPanel=document.getElementById('rtw-touch-edit-panel');
-    if(settingsModal){
-      settingsModal.style.zIndex=on?'20':'';
-      settingsModal.style.pointerEvents=on?'none':'';
-      if(settingsCard)settingsCard.style.pointerEvents=on?'none':'';
-      if(editPanel)editPanel.style.pointerEvents='auto';
-    }
-    nodes().forEach(function(el){
-      el.classList.toggle('rtw-control-editing',on);
-      el.style.touchAction=on?'none':'';
-      el.style.pointerEvents=on?'auto':'';
-      el.style.zIndex=on?'999':'';
-      /* Preserve the controls' fixed positioning; only their transform should move. */
-      el.style.willChange=on?'transform':'';
-      if(on){el.style.outline='2px dashed #ffd426';el.style.outlineOffset='3px';}else{el.style.removeProperty('outline');el.style.removeProperty('outline-offset');}
-    });
-    var b=document.getElementById('rtw-touch-edit-toggle');
-    if(b){b.dataset.editing=on?'1':'';b.textContent=window.rtwTranslate?(on?window.rtwTranslate('done')+' — '+window.rtwTranslate('resetControls'):window.rtwTranslate('moveControls')):(on?'DONE — SAVE POSITIONS':'MOVE TOUCH CONTROLS');}
+    active=!!on;
+    if(panel)panel.style.display=active?'flex':'none';
+    if(launch){launch.textContent=active?'DONE ✓':'MOVE CONTROLS';launch.style.background=active?'#15803d':'#075985';}
+    nodes().forEach(function(el){el.classList.toggle('rtw-control-editing',active);el.style.touchAction=active?'none':'';el.style.pointerEvents=active?'auto':'';el.style.zIndex=active?'999':'';el.style.willChange=active?'transform':'';if(active){el.style.outline='2px dashed #ffd426';el.style.outlineOffset='3px';}else{el.style.removeProperty('outline');el.style.removeProperty('outline-offset');}});
+    if(!active)save();
   }
   function installDrag(el){
-    if(el.dataset.rtwDragReady) return; el.dataset.rtwDragReady='1';
-    el.addEventListener('pointerdown',function(e){
-      if(!active) return;
-      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-      var m=(el.style.transform||'').match(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/);
-      drag={el:el,id:e.pointerId,startX:e.clientX,startY:e.clientY,x:m?Number(m[1]):0,y:m?Number(m[2]):0};
-      try{el.setPointerCapture(e.pointerId);}catch(_){}
-    },{passive:false,capture:true});
-    el.addEventListener('pointermove',function(e){
-      if(!drag||drag.el!==el||drag.id!==e.pointerId) return;
-      e.preventDefault();
-      var x=Math.max(-window.innerWidth*.42,Math.min(window.innerWidth*.42,drag.x+e.clientX-drag.startX));
-      var y=Math.max(-window.innerHeight*.36,Math.min(window.innerHeight*.36,drag.y+e.clientY-drag.startY));
-      el.style.transform='translate('+x+'px,'+y+'px)';
-    },{passive:false,capture:true});
+    if(el.dataset.rtwDragReady)return;el.dataset.rtwDragReady='1';
+    el.addEventListener('pointerdown',function(e){if(!active)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var m=(el.style.transform||'').match(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/);drag={el:el,id:e.pointerId,sx:e.clientX,sy:e.clientY,x:m?Number(m[1]):0,y:m?Number(m[2]):0};try{el.setPointerCapture(e.pointerId);}catch(_){}},{passive:false,capture:true});
+    el.addEventListener('pointermove',function(e){if(!drag||drag.el!==el||drag.id!==e.pointerId)return;e.preventDefault();var x=Math.max(-innerWidth*.42,Math.min(innerWidth*.42,drag.x+e.clientX-drag.sx));var y=Math.max(-innerHeight*.36,Math.min(innerHeight*.36,drag.y+e.clientY-drag.sy));el.style.transform='translate('+x+'px,'+y+'px)';},{passive:false,capture:true});
     function end(e){if(drag&&drag.el===el&&drag.id===e.pointerId){drag=null;save();}}
     el.addEventListener('pointerup',end,true);el.addEventListener('pointercancel',end,true);el.addEventListener('lostpointercapture',end,true);
   }
-  function addPanel(){
-    var modal=document.getElementById('modal-settings');
-    if(!modal||document.getElementById('rtw-touch-edit-panel')) return;
-    var host=modal.querySelector('.comic-card')||modal;
-    var panel=document.createElement('div'); panel.id='rtw-touch-edit-panel';
-    var toggle=document.createElement('button'); toggle.id='rtw-touch-edit-toggle'; toggle.type='button'; toggle.textContent=window.rtwTranslate?window.rtwTranslate('moveControls'):'MOVE TOUCH CONTROLS';
-    toggle.addEventListener('click',function(){setEditing(!active);if(!active)save();});
-    var reset=document.createElement('button'); reset.type='button'; reset.textContent=window.rtwTranslate?window.rtwTranslate('resetControls'):'RESET CONTROL POSITIONS';
-    reset.addEventListener('click',function(){
-      try{localStorage.removeItem(savedKey);}catch(e){}
-      nodes().forEach(function(el){el.style.removeProperty('transform');el.style.removeProperty('z-index');el.style.removeProperty('will-change');});
-      setEditing(false);
-    });
-    panel.style.position='relative';panel.style.zIndex='1002';panel.style.pointerEvents='auto';
-    var hint=document.createElement('div'); hint.textContent='Tap MOVE TOUCH CONTROLS, then drag a button to reposition it. Tap DONE to save. Use RESET to restore defaults.'; hint.style.cssText='flex-basis:100%;font-size:11px;line-height:1.4;color:#cbd5e1;padding:6px 2px;'; panel.appendChild(hint); panel.appendChild(toggle); panel.appendChild(reset); host.insertBefore(panel,host.firstChild);
+  function addUI(){
+    if(document.getElementById('rtw-touch-edit-launch'))return;
+    launch=document.createElement('button');launch.id='rtw-touch-edit-launch';launch.type='button';launch.textContent='MOVE CONTROLS';
+    launch.style.cssText='display:none;position:fixed;left:50%;bottom:calc(118px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1006;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:8px 13px;background:#075985;color:white;font-size:10px;font-weight:1000;box-shadow:0 3px 0 #020617;touch-action:manipulation';
+    panel=document.createElement('div');panel.id='rtw-touch-edit-panel';panel.style.cssText='display:none;position:fixed;left:50%;bottom:calc(158px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1005;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;width:min(92vw,360px);padding:9px;border:1px solid rgba(56,189,248,.65);border-radius:13px;background:rgba(2,6,23,.94);box-shadow:0 5px 18px rgba(0,0,0,.45);pointer-events:auto';
+    var hint=document.createElement('div');hint.textContent='Drag the outlined buttons to move them. Tap DONE when finished.';hint.style.cssText='flex-basis:100%;font-size:10px;line-height:1.35;text-align:center;color:#e2e8f0';
+    done=document.createElement('button');done.type='button';done.textContent='DONE — SAVE';done.style.cssText='border:1px solid #86efac;border-radius:9px;padding:8px 12px;background:#15803d;color:white;font-size:11px;font-weight:900';
+    reset=document.createElement('button');reset.type='button';reset.textContent='RESET POSITIONS';reset.style.cssText='border:1px solid #fca5a5;border-radius:9px;padding:8px 12px;background:#991b1b;color:white;font-size:11px;font-weight:900';
+    panel.appendChild(hint);panel.appendChild(done);panel.appendChild(reset);document.body.appendChild(panel);document.body.appendChild(launch);
+    launch.addEventListener('click',function(){setEditing(!active);});
+    done.addEventListener('click',function(){setEditing(false);});
+    reset.addEventListener('click',function(){try{localStorage.removeItem(savedKey);}catch(e){}nodes().forEach(function(el){el.style.removeProperty('transform');el.style.removeProperty('z-index');el.style.removeProperty('will-change');});setEditing(false);});
   }
-  function init(){addPanel();nodes().forEach(installDrag);restore();}
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-  var observer=new MutationObserver(function(){addPanel();nodes().forEach(installDrag);});
-  observer.observe(document.documentElement,{childList:true,subtree:true});
+  function updateVisibility(){
+    var hud=document.getElementById('hud'),gameover=document.getElementById('menu-gameover');
+    var playing=!!(hud&&!hud.classList.contains('hidden')&&(!gameover||gameover.classList.contains('hidden')));
+    if(launch)launch.style.display=playing?'block':'none';
+    if(!playing&&active)setEditing(false);
+  }
+  function init(){addUI();nodes().forEach(installDrag);restore();updateVisibility();var obs=new MutationObserver(function(){addUI();nodes().forEach(installDrag);updateVisibility();});obs.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
   window.addEventListener('storage',restore);
 })();
 </script>
