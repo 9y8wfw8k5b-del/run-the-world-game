@@ -1,8 +1,8 @@
 {
-  "name": "RUN THE WORLD — GOLD v27.24 PORTALS, CITY & TOUCH FIX",
+  "name": "RUN THE WORLD — GOLD v27.25 PORTALS, CITY & TOUCH FIX",
   "short_name": "RUN THE WORLD",
   "id": "./",
-  "description": "RUN THE WORLD Gold v27.24 pause-screen touch editor, smooth country warp transition, animated Deniz wave ribbons, expanded Free Mode city hub and saved All-route starting country",
+  "description": "RUN THE WORLD Gold v27.25 compact five-column mode grid, movable HUD editor, precise portal crossings, clearer Vietnam skyline and pedestrian-free Free Mode city streets",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
