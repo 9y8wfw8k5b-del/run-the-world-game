@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./gorilla-icon-192.png?v=27.14">
 <link rel="icon" type="image/png" sizes="32x32" href="./gorilla-icon-home-v2714.png">
 <meta name="theme-color" content="#070b14">
-<title>RUN THE WORLD — v27.22 PORTAL & CONTROLS POLISH</title>
+<title>RUN THE WORLD — v27.23 SETTINGS, FIRE & VIETNAM FIX</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -956,7 +956,7 @@ window.addEventListener('error', function(e) {
 <button class="route-btn" data-route="blade_rush" style="background:linear-gradient(135deg,rgba(244,63,94,.28),rgba(245,158,11,.28));border-color:#fb7185"><span>⚔️</span><span>BLADE BREAKER</span></button>
 <button class="route-btn" data-route="biome_rush" style="background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(14,165,233,.3));border-color:#a78bfa"><span>🌀</span><span>BIOME RUSH</span></button>
 <button class="route-btn" data-route="time_attack" style="background:linear-gradient(135deg,rgba(234,179,8,.28),rgba(249,115,22,.28));border-color:#fbbf24"><span>⏱️</span><span>TIME ATTACK</span></button>
-<button class="route-btn" data-route="rift_fusion" style="background:linear-gradient(120deg,rgba(255,46,136,.30),rgba(124,58,237,.35),rgba(24,210,255,.30));border-color:#f0abfc"><span>🧿</span><span>RIFT FUSION</span></button>
+<button class="route-btn" data-route="rift_fusion" style="background:linear-gradient(120deg,rgba(255,46,136,.30),rgba(124,58,237,.35),rgba(24,210,255,.30));border-color:#f0abfc"><span>🌀</span><span>RIFT FUSION</span></button>
 <button class="route-btn" data-route="world_tour" id="btn-route-world-tour" style="grid-column:span 5;background:linear-gradient(90deg,rgba(255,212,38,.25),rgba(255,46,136,.28),rgba(56,189,248,.25));border-color:#ffd426"><span>🌐 WORLD TOUR</span><span id="wt-trophy-badge" style="font-size:9px;color:#ffd426">🏆 0 • 🥤 0</span></button></div></div>
       </div>
       <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px">
@@ -1142,7 +1142,7 @@ window.addEventListener('error', function(e) {
     <div style="height:1px;background:rgba(255,255,255,.16)"></div>
     <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.72;color:#cbd5e1;white-space:pre-line">World Tour • Free Mode • Biome Rush • Rift Fusion • Zero-G Flip • Blade Breaker • Time Attack • Fever • Mirror • Zigzag</div>
     <div id="info-extra" class="hidden">Game tips and mode guide.</div>
-    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.22 PORTAL & CONTROLS POLISH</div>
+    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.23 SETTINGS, FIRE & VIETNAM FIX</div>
     <div style="font-size:10px;color:#94a3b8;font-weight:800;text-align:center">Made by Metho</div>
   </div>
 </div>
@@ -1166,6 +1166,8 @@ window.addEventListener('error', function(e) {
         <input id="soldier-file-input" type="file" accept=".glb,model/gltf-binary" style="display:none">
       </div>
     </div>
+    <button id="rtw-open-touch-editor" class="btn-comic" style="background:linear-gradient(135deg,#075985,#4338ca);padding:11px;font-size:12px">🎮 MOVE TOUCH CONTROLS</button>
+    <div style="font-size:10px;color:#94a3b8;line-height:1.35;text-align:center">Open this while playing to reposition your on-screen controls.</div>
     <button id="btn-reset-save" class="btn-comic" style="background:#7f1d1d;padding:10px;font-size:12px" data-i18n="resetSave">RESET SAVE</button>
     <div style="font-size:10px;color:#94a3b8;line-height:1.45" data-i18n="saved">Settings are saved automatically on this device.</div>
   </div>
@@ -2807,18 +2809,18 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         const side = i % 2 === 0 ? -1 : 1;
         const mountain = new THREE.Group();
         const base = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), karstMat);
-        base.scale.set(10.5 + (i % 3) * 1.6, 12 + (i % 2) * 3, 7.4);
+        base.scale.set((10.5 + (i % 3) * 1.6) * 0.68, (12 + (i % 2) * 3) * 0.68, 7.4 * 0.68);
         base.position.y = 8.0;
         const shoulder = new THREE.Mesh(new THREE.SphereGeometry(1, 22, 15), karstMat);
-        shoulder.scale.set(6.8 + (i % 2), 16 + (i % 3) * 2, 5.9);
+        shoulder.scale.set((6.8 + (i % 2)) * 0.68, (16 + (i % 3) * 2) * 0.68, 5.9 * 0.68);
         shoulder.position.set(side * 4.5, 17, -0.8);
         const crown = new THREE.Mesh(new THREE.SphereGeometry(1, 22, 15), karstLightMat);
-        crown.scale.set(4.8, 13.5 + (i % 2) * 2, 4.6);
+        crown.scale.set(4.8 * 0.68, (13.5 + (i % 2) * 2) * 0.68, 4.6 * 0.68);
         crown.position.set(-side * 2.8, 22, 0.7);
         mountain.add(base, shoulder, crown);
-        mountain.position.set(side * (62 + (i % 3) * 12), -13.5, -i * 34 - 118);
+        mountain.position.set(side * (92 + (i % 3) * 14), -15.5, -i * 42 - 190);
         envGroup.add(mountain);
-        biomeProps.push({ mesh: mountain, sp: 0.20, wrapZ: 470 });
+        biomeProps.push({ mesh: mountain, sp: 0.12, wrapZ: 540 });
       }
       // A few warm street lanterns remain as small, near-city accents rather than a continuous row.
       for (let i = 0; i < 4; i++) {
@@ -3657,13 +3659,33 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     const novaRing = new THREE.Mesh(new THREE.TorusGeometry(.78,.075,8,32),new THREE.MeshBasicMaterial({color:0xff6b1a,transparent:true,opacity:.9}));
     novaRing.rotation.x=Math.PI/2;novaRing.position.y=.18;novaGroup.add(novaRing);
     const novaFlames=[];
-    for(let fi=0;fi<7;fi++){
-      const flame=new THREE.Mesh(new THREE.ConeGeometry(.13+((fi%3)*.035),.72+(fi%2)*.28,7),new THREE.MeshStandardMaterial({color:fi%2?0xff3b12:0xffc247,emissive:fi%2?0xea3b08:0xff6b1a,emissiveIntensity:1.1,transparent:true,opacity:.92}));
-      const a=fi/7*Math.PI*2;flame.position.set(Math.cos(a)*.82,.48,Math.sin(a)*.82);flame.rotation.z=Math.cos(a)*-.28;novaGroup.add(flame);novaFlames.push(flame);
+    const fireOuterMat=new THREE.MeshBasicMaterial({color:0xff3b12,transparent:true,opacity:.82,side:THREE.DoubleSide,depthWrite:false});
+    const fireMidMat=new THREE.MeshBasicMaterial({color:0xff8a18,transparent:true,opacity:.88,side:THREE.DoubleSide,depthWrite:false});
+    const fireCoreMat=new THREE.MeshBasicMaterial({color:0xffed9a,transparent:true,opacity:.96,side:THREE.DoubleSide,depthWrite:false});
+    for(let fi=0;fi<9;fi++){
+      const flameGroup=new THREE.Group();
+      const a=fi/9*Math.PI*2, radius=.82+(fi%3)*.07, height=.72+(fi%4)*.17, width=.15+(fi%3)*.025;
+      const outer=new THREE.Mesh(new THREE.ConeGeometry(width*1.38,height,9),fireOuterMat);
+      outer.position.y=height*.48; outer.rotation.z=(fi%2?-.16:.16);
+      const mid=new THREE.Mesh(new THREE.ConeGeometry(width*.88,height*.76,9),fireMidMat);
+      mid.position.set(0,height*.38,.025);
+      const core=new THREE.Mesh(new THREE.ConeGeometry(width*.42,height*.48,8),fireCoreMat);
+      core.position.set(0,height*.24,.045);
+      flameGroup.add(outer,mid,core);
+      flameGroup.position.set(Math.cos(a)*radius,.05,Math.sin(a)*radius);
+      flameGroup.rotation.z=Math.cos(a)*.20;
+      novaGroup.add(flameGroup);novaFlames.push(flameGroup);
+    }
+    const emberMat=new THREE.MeshBasicMaterial({color:0xffc247,transparent:true,opacity:.95});
+    const novaEmbers=[];
+    for(let ei=0;ei<12;ei++){
+      const ember=new THREE.Mesh(new THREE.SphereGeometry(.035+(ei%3)*.012,6,5),emberMat);
+      const ea=ei/12*Math.PI*2;ember.position.set(Math.cos(ea)*(.9+(ei%2)*.18),.35+(ei%4)*.16,Math.sin(ea)*(.9+(ei%2)*.18));
+      novaGroup.add(ember);novaEmbers.push(ember);
     }
     novaGroup.visible=(ch.id==='nova');root.add(novaGroup);
     const rainbowMats = (ch.rainbow ? [hoodM, accM, pantM, shoeM] : []).concat(gearRainbowMats); const boardRainbowMats = (activeBoardId==='rainbow_board'||boardMat.userData?.isRainbow)?[boardMat]:[];
-    root.userData={pivot,la,ra,ll,rl,board,boardMat,gearAnchor,shield,hoodMat:hoodM,rainbowMats,boardRainbowMats,rainbowAura,denizGroup,tideRing1,tideRing2,tideRing3,novaGroup,novaRing,novaFlames};
+    root.userData={pivot,la,ra,ll,rl,board,boardMat,gearAnchor,shield,hoodMat:hoodM,rainbowMats,boardRainbowMats,rainbowAura,denizGroup,tideRing1,tideRing2,tideRing3,novaGroup,novaRing,novaFlames,novaEmbers};
     return root;
   }
 
@@ -4827,16 +4849,16 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   let turnJunction = { active: false, timer: 0, dur: 2.2, targetCountry: 0, turned: false, dir: 1, signEl: null };
   const warpPortal = new THREE.Group();
   const wpRingOuter = new THREE.Mesh(
-    new THREE.TorusGeometry(3.7, 0.34, 14, 40),
+    new THREE.TorusGeometry(6.8, 0.55, 16, 48),
     new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
   );
   const wpRingInner = new THREE.Mesh(
-    new THREE.TorusGeometry(2.95, 0.18, 10, 40),
+    new THREE.TorusGeometry(5.5, 0.25, 12, 48),
     new THREE.MeshBasicMaterial({ color: 0xffd426 })
   );
   const wpVortex = new THREE.Mesh(
-    new THREE.CircleGeometry(2.72, 32),
-    new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.16, side: THREE.DoubleSide })
+    new THREE.CircleGeometry(5.3, 36),
+    new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
   );
   warpPortal.add(wpRingOuter, wpRingInner, wpVortex);
   warpPortal.position.set(0, 4.6, -120);
@@ -6834,8 +6856,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       warpPortal.position.y = 3.4;
       wpRingOuter.rotation.z += dt * 4.5;
       wpRingInner.rotation.z -= dt * 6.8;
-      const pulse = 0.82 + Math.sin(p * Math.PI) * 0.10;
-      warpPortal.scale.setScalar(pulse);
+      warpPortal.scale.setScalar(1.0);
       camera.rotation.z = 0;
       if (p >= 0.82) { const _upNext=document.getElementById('country-turn-sign'); if(_upNext)_upNext.classList.add('hidden'); }
       if (p >= 0.90 && !turnJunction.turned) {
@@ -7347,7 +7368,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     }
     if(u.novaGroup && u.novaGroup.visible){
       u.novaRing.rotation.z=now*.0018;u.novaRing.scale.setScalar(1+.10*Math.sin(now*.009));
-      u.novaFlames.forEach((fl,fi)=>{fl.scale.y=.82+Math.abs(Math.sin(now*.009+fi*1.7))*.58;fl.rotation.z=Math.sin(now*.006+fi)*.18;});
+      u.novaFlames.forEach((fl,fi)=>{const flicker=.78+Math.abs(Math.sin(now*.012+fi*1.71))*.62;fl.scale.set(0.88+Math.sin(now*.014+fi)*.10,flicker,0.88+Math.cos(now*.011+fi)*.10);fl.rotation.z=Math.sin(now*.009+fi*1.3)*.22;});
+      if(u.novaEmbers)u.novaEmbers.forEach((em,ei)=>{const a=ei/12*Math.PI*2+now*.0014;em.position.x=Math.cos(a)*(.88+(ei%3)*.12);em.position.z=Math.sin(a)*(.88+(ei%3)*.12);em.position.y=.28+(Math.sin(now*.008+ei*2.1)+1)*.30;em.scale.setScalar(.65+.45*Math.abs(Math.sin(now*.015+ei)));});
     }
     if (!u.gltfModel && u.la && u.ra) {
       u.la.rotation.z = Math.max(-0.28, Math.min(0.28, -normVx * 0.22));
@@ -9165,7 +9187,7 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
 #modal-settings .comic-card{max-height:calc(100dvh - 20px)!important;overflow-y:auto!important}
 .rtw-direction-btn{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:5px!important}}
 
-/* v27.22 final mobile mode-grid and compact timer overrides */
+/* v27.23 final mobile mode-grid and compact timer overrides */
 #rtw-mode-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:42px!important;gap:5px!important;align-items:stretch!important;width:100%!important}
 #rtw-mode-grid .route-btn,#rtw-mode-grid .route-btn[data-route="world_tour"],#rtw-mode-grid .route-btn[data-route="biome_rush"]{grid-column:span 1!important;width:100%!important;min-width:0!important;max-width:100%!important;height:42px!important;min-height:42px!important;max-height:42px!important;margin:0!important;padding:3px 2px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;overflow:hidden!important}
 #rtw-mode-grid .route-btn>span:first-child{font-size:13px!important;line-height:14px!important;height:14px!important;flex:0 0 14px!important}
