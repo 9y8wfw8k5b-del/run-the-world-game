@@ -5486,7 +5486,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   document.getElementById('pad-right').onclick=()=>laneMove(1);
   document.getElementById('btn-pause').onclick=()=>{if(mode!=='playing')return;const _taPause=document.getElementById('time-attack-hud');if(_taPause)_taPause.style.display='none';mode='paused';document.getElementById('menu-pause').classList.remove('hidden');};
   document.getElementById('btn-resume').onclick=()=>{mode='playing';const _taResume=document.getElementById('time-attack-hud');if(_taResume&&timeAttackActive)_taResume.style.display='block';document.getElementById('menu-pause').classList.add('hidden');};
-  document.getElementById('btn-home-p').onclick=()=>{mode='menu';const _ta=document.getElementById('time-attack-hud');if(_ta){_ta.style.display='none';_ta.classList.remove('urgent');}timeAttackActive=false;sfx.stopMusic();clearEntities();document.getElementById('menu-pause').classList.add('hidden');document.getElementById('hud').classList.add('hidden');
+  document.getElementById('btn-home-p').onclick=()=>{mode='menu';const _ta=document.getElementById('time-attack-hud');if(_ta){_ta.style.display='none';_ta.classList.remove('urgent');}timeAttackActive=false;routeMode='auto';document.querySelectorAll('.route-btn').forEach(x=>x.classList.toggle('active',x.dataset.route==='auto'));sfx.stopMusic();clearEntities();document.getElementById('menu-pause').classList.add('hidden');document.getElementById('hud').classList.add('hidden');
     const _fw2=document.getElementById('fever-wrap');if(_fw2)_fw2.classList.add('hidden');
     const _mq2=document.getElementById('mini-quest-pill');if(_mq2)_mq2.classList.add('hidden');
     const _fv2=document.getElementById('fever-vignette');if(_fv2)_fv2.classList.remove('on');document.getElementById('menu-main').classList.remove('hidden');};
@@ -6375,7 +6375,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     freeGroup.visible = false;
     freeBiomeGroup.visible = false;
     envGroup.visible = true;
-    mode = 'menu';
+    mode = 'menu';routeMode='auto';document.querySelectorAll('.route-btn').forEach(x=>x.classList.toggle('active',x.dataset.route==='auto'));
     mirrorModeSelected = false; mirrorActiveFlip = false; mirrorCycleT = 0;
     document.body.classList.remove('mirror-flipped');
     const _exitMirrorFx=document.getElementById('mirror-shatter-overlay');if(_exitMirrorFx)_exitMirrorFx.classList.remove('active');
