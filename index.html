@@ -2716,7 +2716,9 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       const rp = lp.clone(); rp.position.x = 5.15;
       const tb = new THREE.Mesh(new THREE.BoxGeometry(11.3,.92,1.1), archMat); tb.position.set(0,14.2,0);
       const gs = new THREE.Mesh(new THREE.BoxGeometry(9.8,.26,1.16), new THREE.MeshBasicMaterial({color:c.glow})); gs.position.set(0,13.72,0);
-      seg.add(deck,lp,rp,tb,gs);
+      seg.add(deck);
+      // Keep the route horizon open: one slim gateway every fourth segment instead of a tunnel of stacked arches.
+      if(i % 4 === 0){lp.scale.y=.82;rp.scale.y=.82;lp.position.y=5.8;rp.position.y=5.8;tb.position.y=11.9;gs.position.y=11.35;seg.add(lp,rp,tb,gs);}
 
       // Walkable maintenance shoulders on both sides of the active rails.
       [-1, 1].forEach(side => {
