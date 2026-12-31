@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./gorilla-icon-192.png?v=27.14">
 <link rel="icon" type="image/png" sizes="32x32" href="./gorilla-icon-home-v2714.png">
 <meta name="theme-color" content="#070b14">
-<title>RUN THE WORLD — v27.25 MENU, HUD & CITY POLISH</title>
+<title>RUN THE WORLD — v27.26 COMPACT MENU & TOUCH HUD</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -738,6 +738,32 @@ button, input, .route-btn { -webkit-tap-highlight-color:transparent; }
 #rtw-touch-edit-panel{background:rgba(2,6,23,.78);border:1px solid rgba(56,189,248,.38);border-radius:12px;padding:9px;margin-bottom:10px}
 #rtw-touch-edit-panel button{min-height:40px;border-radius:10px;padding:8px 12px;font-weight:900;border:1px solid rgba(255,255,255,.35);background:linear-gradient(135deg,#075985,#4338ca);color:#fff}
 #rtw-touch-edit-panel button:active{transform:scale(.97)}
+</style><style id="rtw-v27-26-menu-final">
+#menu-main{padding:8px!important}
+#menu-main .comic-card{max-height:calc(100dvh - 88px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;padding:8px 10px!important;gap:5px!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+#menu-main #rtw-country-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important}
+#menu-main #rtw-country-grid .route-country-btn{min-width:0!important;width:100%!important;height:31px!important;min-height:31px!important;max-height:31px!important;padding:2px 1px!important;gap:1px!important;border-radius:7px!important}
+#menu-main #rtw-country-grid .route-flag{font-size:12px!important;line-height:12px!important}
+#menu-main #rtw-country-grid .route-country-name{font-size:7px!important;line-height:8px!important;letter-spacing:0!important;white-space:nowrap!important;overflow:hidden!important}
+#menu-main #rtw-mode-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:4px!important}
+#menu-main #rtw-mode-grid .route-btn{grid-column:span 1!important;min-width:0!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;padding:3px 1px!important;border-radius:8px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:1px!important}
+#menu-main #rtw-mode-grid .route-btn>span:first-child{font-size:13px!important;line-height:13px!important}
+#menu-main #rtw-mode-grid .route-btn>span:last-child{font-size:6.5px!important;line-height:8px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#menu-main #rtw-mode-grid #btn-route-world-tour{grid-column:1/-1!important;height:42px!important;min-height:42px!important;max-height:42px!important;flex-direction:row!important;gap:8px!important}
+#menu-main #rtw-mode-grid #btn-route-world-tour>span:first-child{font-size:12px!important}
+#menu-main #rtw-mode-grid #btn-route-world-tour>span:last-child{font-size:8px!important}
+#menu-main .comic-card h1{font-size:clamp(21px,5vw,28px)!important}
+#menu-main #btn-play,#menu-main #btn-free-mode{padding:7px 5px!important;font-size:17px!important}
+#menu-main #btn-crew,#menu-main #btn-shop,#menu-main #btn-missions,#menu-main #btn-daily{padding:6px 2px!important;font-size:10px!important}
+#menu-main #btn-spin-wheel,#menu-main #btn-crates{padding:6px 3px!important;font-size:10px!important}
+#menu-main #btn-achievements,#menu-main #btn-share{transform:translateX(-9px)!important;padding:5px 8px!important;font-size:10px!important}
+#time-attack-hud{top:calc(100px + env(safe-area-inset-top))!important}
+#hud-combo-pill{position:fixed!important;left:calc(10px + env(safe-area-inset-left))!important;top:calc(158px + env(safe-area-inset-top))!important;right:auto!important;z-index:27!important;transform:none!important}
+#fever-wrap{top:calc(10px + env(safe-area-inset-top))!important}
+#rtw-touch-edit-panel{width:min(84vw,250px)!important;left:50%!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;padding:5px!important;gap:4px!important}
+#rtw-touch-edit-panel button{min-height:28px!important;padding:4px 8px!important;font-size:9px!important}
+#rtw-touch-edit-panel .rtw-edit-hint{font-size:8px!important}
+@media(max-height:760px){#menu-main .comic-card{max-height:calc(100dvh - 76px)!important;padding:6px 8px!important;gap:4px!important}#menu-main #rtw-country-grid .route-country-btn{height:28px!important;min-height:28px!important;max-height:28px!important}#menu-main #rtw-mode-grid .route-btn{height:33px!important;min-height:33px!important;max-height:33px!important}#menu-main #rtw-mode-grid #btn-route-world-tour{height:38px!important;min-height:38px!important;max-height:38px!important}}
 </style></head>
 <body>
 <script>
@@ -808,8 +834,8 @@ window.addEventListener('error', function(e) {
 <div id="record-toast" class="hidden">🏁 Close to your best!</div>
 <div id="time-attack-hud" aria-live="off" style="display:none;position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:140;width:min(158px,42vw);padding:8px 12px;border:2px solid #fbbf24;border-radius:14px;background:rgba(8,13,27,.94);box-shadow:0 4px 0 #030712,0 0 22px rgba(251,191,36,.30);text-align:center;color:#fff;pointer-events:none"><div class="ta-label">TIME ATTACK</div><div id="time-attack-clock">01:30</div><div class="ta-track"><div id="time-attack-fill"></div></div></div>
 <div id="hud" class="hidden" style="position:fixed;inset:0;z-index:25;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between">
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-    <div style="display:flex;flex-direction:column;gap:5px">
+  <div id="hud-top-row" style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+    <div id="hud-left-stack" style="display:flex;flex-direction:column;gap:5px">
       <div id="hud-score-box" class="hud-glass">
         <div id="hud-score" class="display">0</div>
         <div id="hud-mult" class="hidden" style="background:#ffd426;color:#090d16;border-radius:7px;padding:1px 6px;font-size:11px;font-weight:900">2X</div>
@@ -826,7 +852,7 @@ window.addEventListener('error', function(e) {
         </div>
       </div>
     </div>
-    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
+    <div id="hud-right-stack" style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
       <div id="hud-top-actions">
         <button id="btn-fp-toggle" class="btn-comic" style="background:linear-gradient(180deg,#0f172a,#334155);padding:0 10px;height:38px;font-size:11px;border-radius:12px;border-width:2px">👁️ 3P</button>
         <button id="btn-board-trigger" class="btn-comic" style="background:linear-gradient(180deg,#a855f7,#7e22ce)">🛹 <span id="hud-board-cd">READY</span></button>
@@ -836,7 +862,7 @@ window.addEventListener('error', function(e) {
       <button id="btn-dj-status" class="btn-comic" style="background:rgba(15,23,42,0.75);cursor:default;pointer-events:none">🦅 <span id="hud-dj-cd">2x JMP</span></button>
     </div>
   </div>
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px">
+  <div id="hud-bottom-stack" style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px">
     <div id="powerup-hud" style="display:flex;flex-direction:column;gap:4px;width:155px"></div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:auto">
       <div id="callout" class="hidden hud-glass" style="padding:4px 10px;border-color:#ffd426;color:#ffd426;font-size:11px;font-weight:900"></div>
@@ -1147,7 +1173,7 @@ window.addEventListener('error', function(e) {
     <div style="height:1px;background:rgba(255,255,255,.16)"></div>
     <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.72;color:#cbd5e1;white-space:pre-line">World Tour • Free Mode • Biome Rush • Rift Fusion • Zero-G Flip • Blade Breaker • Time Attack • Fever • Mirror • Zigzag</div>
     <div id="info-extra" class="hidden">Game tips and mode guide.</div>
-    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.25 MENU, HUD & CITY POLISH</div>
+    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.26 COMPACT MENU & TOUCH HUD</div>
     <div style="font-size:10px;color:#94a3b8;font-weight:800;text-align:center">Made by Metho</div>
   </div>
 </div>
@@ -2810,7 +2836,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         envGroup.add(building);
         biomeProps.push({ mesh: building, sp: 0.66, wrapZ: 306 });
       }
-      // v27.25: removed oversized karst silhouettes that blocked the Vietnam portal sightline.
+      // v27.26: removed oversized karst silhouettes that blocked the Vietnam portal sightline.
       // A few warm street lanterns remain as small, near-city accents rather than a continuous row.
       for (let i = 0; i < 4; i++) {
         const side = i % 2 === 0 ? -1 : 1;
@@ -5899,7 +5925,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     centerRing.position.y = 0.04;
     freeGroup.add(centerRing);
 
-    // v27.25 CITY DISTRICT: drivable cross streets, marked lanes and city blocks.
+    // v27.26 CITY DISTRICT: drivable cross streets, marked lanes and city blocks.
     const cityRoadMat=new THREE.MeshStandardMaterial({color:0x202b3a,roughness:.88});const laneMat=new THREE.MeshBasicMaterial({color:0xfacc15});function addCityRoad(x,z,w,d){const road=new THREE.Mesh(new THREE.BoxGeometry(w,.12,d),cityRoadMat);road.position.set(x,.035,z);freeGroup.add(road);if(w>d){for(let off of [-2.8,2.8]){const line=new THREE.Mesh(new THREE.BoxGeometry(w*.88,.025,.12),laneMat);line.position.set(x,.105,z+off);freeGroup.add(line);}}else{for(let off of [-2.8,2.8]){const line=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,d*.88),laneMat);line.position.set(x+off,.105,z);freeGroup.add(line);}}}addCityRoad(0,-48,250,14);addCityRoad(0,48,250,14);addCityRoad(-48,0,14,250);addCityRoad(48,0,14,250);const cityPal=[0x475569,0x64748b,0x7c5b4a,0x334155,0x6b7280];for(let side of [-1,1])for(let row=0;row<3;row++)for(let col=0;col<3;col++){const x=side*(68+col*28),z=(row-1)*42,h=12+((row*3+col)%4)*5,bld=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(17,h,18),new THREE.MeshStandardMaterial({color:cityPal[(row+col)%cityPal.length],roughness:.82}));body.position.y=h/2;bld.add(body);const roof=new THREE.Mesh(new THREE.BoxGeometry(17.4,.35,18.4),new THREE.MeshStandardMaterial({color:0x1e293b,metalness:.2}));roof.position.y=h+.18;bld.add(roof);for(let fy=2;fy<h-1;fy+=3)for(let fx=-5.5;fx<=5.5;fx+=5.5){const win=new THREE.Mesh(new THREE.BoxGeometry(2.1,1.35,.08),new THREE.MeshBasicMaterial({color:0x9bdcf2,transparent:true,opacity:.62}));win.position.set(fx,fy,9.06);bld.add(win);}bld.position.set(x,0,z);freeGroup.add(bld);}
 
     // Caged Gorilla Exhibit at (0, 0, -14)
@@ -5930,7 +5956,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     signNeon.position.set(0, 7.5, 4.6);
     cageGroup.add(cageFloor, cageRoof, signNeon);
     freeGroup.add(cageGroup);
-    // v27.25: no pedestrian NPCs in the driving hub.
+    // v27.26: no pedestrian NPCs in the driving hub.
 
     // Interactive Country Portals in a wide ring outside the Kong cage (no portals near/inside cage)
     const portalIndices = COUNTRIES.map((_, idx) => idx); // Every destination has a portal.
@@ -7119,7 +7145,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       }
     }
     elapsed+=dt;countryTimer+=dt;
-    if(timeAttackActive){const left=Math.max(0,timeAttackDuration-elapsed);const clock=document.getElementById('time-attack-clock'),fill=document.getElementById('time-attack-fill'),panel=document.getElementById('time-attack-hud');if(clock)clock.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(Math.ceil(left%60)).padStart(2,'0');if(fill)fill.style.transform='scaleX('+Math.max(0,left/timeAttackDuration)+')';if(panel)panel.classList.toggle('urgent',left<=10);if(left<=0){if(panel)panel.style.display='none';finishGame();return;}}
+    if(timeAttackActive){const left=Math.max(0,timeAttackDuration-elapsed);const clock=document.getElementById('time-attack-clock'),fill=document.getElementById('time-attack-fill'),panel=document.getElementById('time-attack-hud');if(panel)panel.style.display=mode==='playing'?'block':'none';if(clock)clock.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(Math.ceil(left%60)).padStart(2,'0');if(fill)fill.style.transform='scaleX('+Math.max(0,left/timeAttackDuration)+')';if(panel)panel.classList.toggle('urgent',left<=10);if(left<=0){if(panel)panel.style.display='none';finishGame();return;}}
     huntSpawnCD-=dt;if(huntSpawnCD<=0&&huntTokens.length<2&&mode==='playing'&&!capture){spawnHuntToken();huntSpawnCD=19+Math.random()*5;}
     if(invulnT>0)invulnT=Math.max(0,invulnT-dt);
     if(mistakes>0&&stumble<=0&&dist>0&&Math.floor(dist)%450===0){mistakes=Math.max(0,mistakes-1);}
@@ -9206,7 +9232,7 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
 #rtw-mode-grid #btn-route-world-tour #wt-trophy-badge{display:none!important}
 #time-attack-hud{top:calc(72px + env(safe-area-inset-top))!important;left:calc(9px + env(safe-area-inset-left))!important;right:auto!important;transform:none!important;width:104px!important;padding:6px 8px!important}
 #time-attack-clock{font-size:20px!important}
-/* v27.25 layout: compact modes above, World Tour full-width at the bottom. */
+/* v27.26 layout: compact modes above, World Tour full-width at the bottom. */
 #rtw-mode-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(42px,auto)!important;gap:7px!important}
 #rtw-mode-grid .route-btn,#rtw-mode-grid .route-btn[data-route="rift_fusion"],#rtw-mode-grid .route-btn[data-route="biome_rush"]{grid-column:span 1!important;height:auto!important;min-height:48px!important;max-height:none!important;padding:7px 4px!important}
 #rtw-mode-grid .route-btn[data-route="world_tour"]{grid-column:1/-1!important;height:60px!important;min-height:60px!important;max-height:60px!important;padding:10px!important}
@@ -9230,7 +9256,7 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
 <script id="rtw-touch-layout-editor">
 (function(){
   'use strict';
-  var ids=['pad-left','pad-right','pad-jump','pad-slide','fp-inspect-btn','fp-slash-btn','fm-up','fm-down','fm-left','fm-right','fm-jump','fm-slash','fm-drive','fm-blade-pit','hud-score-box','hud-stats-row','hud-combo-pill','hud-top-actions','btn-fp-toggle','btn-board-trigger','btn-dj-status','btn-mute','btn-pause','powerup-hud','callout','fever-wrap','mini-quest-pill','mirror-hud-badge','time-attack-hud'];
+  var ids=['pad-left','pad-right','pad-jump','pad-slide','fp-inspect-btn','fp-slash-btn','fm-up','fm-down','fm-left','fm-right','fm-jump','fm-slash','fm-drive','fm-blade-pit','hud-top-row','hud-left-stack','hud-right-stack','hud-bottom-stack','hud-score-box','hud-stats-row','hud-gorilla','hud-combo-pill','hud-top-actions','btn-fp-toggle','btn-board-trigger','btn-dj-status','btn-mute','btn-pause','powerup-hud','callout','fever-wrap','mini-quest-pill','mirror-hud-badge','time-attack-hud'];
   var active=false,drag=null,savedKey='rtw_touch_positions_v1',panel,done,reset,settingsButton,pauseButton,freeButton,wasPaused=false;
   function nodes(){return ids.map(function(id){return document.getElementById(id)}).filter(Boolean);}
   function restore(){try{var data=JSON.parse(localStorage.getItem(savedKey)||'{}');nodes().forEach(function(el){var p=data[el.id];if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))el.style.transform='translate('+p.x+'px,'+p.y+'px)';});}catch(e){}}
