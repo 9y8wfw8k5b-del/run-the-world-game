@@ -6927,14 +6927,13 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       if (turnJunction.timer <= 0) {
         turnJunction.active = false;
         warpPortal.visible = false;
-        const warpFxEnd=document.getElementById('rtw-warp-flash');if(warpFxEnd)warpFxEnd.classList.remove('active');
+        const warpFxEnd=document.getElementById('rtw-warp-flash');if(warpFxEnd){clearTimeout(window._rtwWarpFlashStop);window._rtwWarpFlashStop=setTimeout(()=>warpFxEnd.classList.remove('active'),1120);}
         camera.rotation.z = 0;
         const sign = document.getElementById('country-turn-sign');
         if (sign) sign.classList.add('hidden');
       }
     } else {
       warpPortal.visible = false;
-      const warpFxEnd=document.getElementById('rtw-warp-flash');if(warpFxEnd)warpFxEnd.classList.remove('active');
     }
     const _riftZigzag = routeMode === 'rift_fusion';
     const zigzagWave = (save.zigzagMode || zigzagModeActive) ? ((Math.abs(((elapsed * (_riftZigzag ? 0.22 : 0.55)) % 2) - 1) * 2 - 1) * (_riftZigzag ? 1.55 : 2.45)) : 0;
