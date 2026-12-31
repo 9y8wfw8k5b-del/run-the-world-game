@@ -2092,7 +2092,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     skyRig.moon = moonMesh;
 
     const cloudTint = isNight ? 0xc4b5fd : (c.theme === 'cappadocia' ? 0xffedd5 : 0xffffff);
-    for (let i = 0; i < 14; i++) {
+    const cloudCount = c.theme === 'south_africa' ? 0 : 14; // Keep the Cape Town Free Mode skyline clear of floating white puff-balls.
+    for (let i = 0; i < cloudCount; i++) {
       const sc = 1.15 + (i % 4) * 0.42;
       const cl = makeGraphicCloud(sc, cloudTint);
       const side = (i % 2 === 0 ? -1 : 1);
