@@ -1,4 +1,4 @@
-const CACHE_NAME = 'run-the-world-gold-v27-24-portals-city-touch';
+const CACHE_NAME = 'run-the-world-gold-v27-25-menu-hud-city';
 const CORE_ASSETS = [
   './',
   './index.html',
