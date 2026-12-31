@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./gorilla-icon-192.png?v=27.14">
 <link rel="icon" type="image/png" sizes="32x32" href="./gorilla-icon-home-v2714.png">
 <meta name="theme-color" content="#070b14">
-<title>RUN THE WORLD — v27.30 TURKEY HORIZON CLEAR</title>
+<title>RUN THE WORLD — v27.31 FLIPS MIX & KONG CHASE</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4443,7 +4443,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       runner.active = true;
       // These encounters are deliberately uncommon; most fleeing NPCs run alone.
       runner.chased = Math.random() < 0.42;
-      runner.chaseDelay = 2.0 + Math.random() * 0.45;
+      runner.chaseDelay = 2.8 + Math.random() * 0.7;
       runner.chaseAge = 0;
       runner.chaserActive = false;
       runner.chaserT = 0;
@@ -4528,15 +4528,15 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
           runner.chaserActive = true;
           runner.chaserT = 0;
           // Kong begins behind the runner and uses almost exactly the same pace.
-          runner.chaserZ = runner.root.position.z + 52.0;
+          runner.chaserZ = runner.root.position.z + 72.0;
           runnerKongChaseState.active = true;
           runnerKongChaseState.x = runner.root.position.x;
           runnerKongChaseState.z = runner.chaserZ;
           runnerKongChaseState.side = runner.side;
           runnerKongChaseState.speed = runner.runSpeed + 4.5;
           runnerKongChaseState.age = 0;
-          runnerKongChaseState.targetZ = runner.root.position.z + 26.0;
-          runnerKongChaser.scale.setScalar(1.50); runnerKongChaser.visible = true;
+          runnerKongChaseState.targetZ = runner.root.position.z + 42.0;
+          runnerKongChaser.scale.setScalar(0.12); runnerKongChaser.visible = false;
         }
       }
 
@@ -4553,15 +4553,16 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       runnerKongChaseState.z -= runnerKongChaseState.speed * dt;
       const state = runnerKongChaseState;
       const chasedRunner=fleeingRunners.find(r=>r.chaserActive&&r.active);
-      if(chasedRunner)state.targetZ=chasedRunner.root.position.z+24.0;
-      if(chasedRunner){state.z=chasedRunner.root.position.z+26;state.x=chasedRunner.root.position.x;}else{state.z-=state.speed*dt;}
-      if (state.z < -190 || state.age > 10.0) {
+      if(chasedRunner){state.targetZ=chasedRunner.root.position.z+42.0;state.x+=(chasedRunner.root.position.x-state.x)*Math.min(1,dt*3.5);state.z-=state.speed*dt;if(state.z<state.targetZ)state.z=state.targetZ;}else{state.z-=state.speed*dt;}
+      const chaseGap=chasedRunner?state.z-chasedRunner.root.position.z:Infinity;
+      const reveal=chasedRunner?THREE.MathUtils.clamp((78-chaseGap)/28,0,1):1;
+      if (state.z < -190 || state.age > 12.0) {
         state.active = false;
         runnerKongChaser.visible = false;
       } else {
         const gait = Math.sin(now * 0.035 + state.age * 1.2);
-        runnerKongChaser.scale.setScalar(1.50);
-        runnerKongChaser.visible = true;
+        runnerKongChaser.visible = !chasedRunner || reveal > 0.02;
+        runnerKongChaser.scale.setScalar(1.50 * (chasedRunner ? Math.max(0.08,reveal) : 1));
         runnerKongChaser.position.set(state.x, 0.03 + Math.abs(gait) * 0.12, state.z);
         runnerKongChaser.rotation.set(0.035 * gait, 0, state.side * 0.025);
         if (runnerKongLeftArm) runnerKongLeftArm.rotation.x = -1.10 + gait * 0.60;
@@ -5142,7 +5143,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       syncFpButton();
       callout(save.lang==='tr'?'⚔️ BIÇAK KIRICI • BARİYERLERİ PARÇALA!':'⚔️ BLADE BREAKER • SHATTER BARRIERS!');
     }
-    worldTourActive=(routeMode==='world_tour'); worldTourTrophies=0; worldTourBottles=0; worldPortalCD=12.0; worldTourSpawnCD=3.8; wtTrophies.forEach(x=>scene.remove(x.mesh)); wtTrophies.length=0; wtBottles.forEach(x=>scene.remove(x.mesh)); wtBottles.length=0; WT_WORLD_GROUP.visible=worldTourActive; if(worldTourActive)buildWorldMapBase(); const startIdx=(routeMode==='random')?0:(routeMode==='auto'?Math.max(0,Math.min(COUNTRIES.length-1,Number.isFinite(Number(save.lastCountryIdx))?Number(save.lastCountryIdx):0)):(['fever','mirror','zigzag','world_tour','biome_rush','rift_fusion','zero_g','blade_rush','time_attack'].includes(routeMode)?0:Number(routeMode)));
+    worldTourActive=(routeMode==='world_tour'); worldTourTrophies=0; worldTourBottles=0; worldPortalCD=12.0; worldTourSpawnCD=3.8; wtTrophies.forEach(x=>scene.remove(x.mesh)); wtTrophies.length=0; wtBottles.forEach(x=>scene.remove(x.mesh)); wtBottles.length=0; WT_WORLD_GROUP.visible=worldTourActive; if(worldTourActive)buildWorldMapBase(); const _mixUnlocked=Array.isArray(save.unlockedCountries)?[...new Set(save.unlockedCountries.map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<COUNTRIES.length))]:[];const _mixPool=_mixUnlocked.length?_mixUnlocked:[0];const startIdx=(routeMode==='random')?_mixPool[Math.floor(Math.random()*_mixPool.length)]:(routeMode==='auto'?Math.max(0,Math.min(COUNTRIES.length-1,Number.isFinite(Number(save.lastCountryIdx))?Number(save.lastCountryIdx):0)):(['fever','mirror','zigzag','world_tour','biome_rush','rift_fusion','zero_g','blade_rush','time_attack'].includes(routeMode)?0:Number(routeMode)));
     if(feverModeSelected){feverActive=999999;fever=100;const _fv=document.getElementById('fever-vignette');if(_fv)_fv.classList.add('on');}
     buildCountry(startIdx,true);
     if (biomeRushActive) applyBiomeRushOverlay();
@@ -7351,7 +7352,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       u.pivot.rotation.x = -flipAngle + bodyPitch;
       if(u.gltfModel){
         u.gltfModel.rotation.x = -flipAngle + bodyPitch * 0.82;
-        u.gltfModel.position.y = 0.05 + jumpHeightBlend * (player.jumpFlip ? 0.15 : 0.18);
+        u.gltfModel.position.y = 0.05 + jumpHeightBlend * (player.jumpFlip ? 0.38 : 0.18);
         u.gltfModel.scale.y += (1.0 - u.gltfModel.scale.y) * Math.min(1, dt * 10);
         applyHeroJumpBonePose(u.gltfModel, jumpProgress, player.jumpFlip, player.jumpFlipDir || 1, apexBlend, takeoffBlend, landingPrep);
       }
