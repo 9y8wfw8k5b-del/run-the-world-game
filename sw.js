@@ -1,4 +1,4 @@
-const CACHE_NAME = 'run-the-world-gold-v27-23-settings-fire-vietnam';
+const CACHE_NAME = 'run-the-world-gold-v27-24-portals-city-touch';
 const CORE_ASSETS = [
   './',
   './index.html',
