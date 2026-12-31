@@ -4555,7 +4555,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       const chasedRunner=fleeingRunners.find(r=>r.chaserActive&&r.active);
       if(chasedRunner){state.targetZ=chasedRunner.root.position.z+42.0;state.x+=(chasedRunner.root.position.x-state.x)*Math.min(1,dt*3.5);state.z-=state.speed*dt;if(state.z<state.targetZ)state.z=state.targetZ;}else{state.z-=state.speed*dt;}
       const chaseGap=chasedRunner?state.z-chasedRunner.root.position.z:Infinity;
-      const reveal=chasedRunner?THREE.MathUtils.clamp((78-chaseGap)/28,0,1):1;
+      const reveal=chasedRunner?THREE.MathUtils.clamp((62-chaseGap)/20,0,1):1;
       if (state.z < -190 || state.age > 12.0) {
         state.active = false;
         runnerKongChaser.visible = false;
