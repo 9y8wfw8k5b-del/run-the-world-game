@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./gorilla-icon-192.png?v=27.14">
 <link rel="icon" type="image/png" sizes="32x32" href="./gorilla-icon-home-v2714.png">
 <meta name="theme-color" content="#070b14">
-<title>RUN THE WORLD — v27.28 SOUTH AFRICA FREE CITY & PORTAL FX</title>
+<title>RUN THE WORLD — v27.29 ORIGINAL GRAPHICS & FEVER RESTORED</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1174,7 +1174,7 @@ window.addEventListener('error', function(e) {
     <div style="height:1px;background:rgba(255,255,255,.16)"></div>
     <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.72;color:#cbd5e1;white-space:pre-line">World Tour • Free Mode • Biome Rush • Rift Fusion • Zero-G Flip • Blade Breaker • Time Attack • Fever • Mirror • Zigzag</div>
     <div id="info-extra" class="hidden">Game tips and mode guide.</div>
-    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.28 SOUTH AFRICA FREE CITY & PORTAL FX</div>
+    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.29 ORIGINAL GRAPHICS & FEVER RESTORED</div>
     <div style="font-size:10px;color:#94a3b8;font-weight:800;text-align:center">Made by Metho</div>
   </div>
 </div>
@@ -1693,7 +1693,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   // THREE.JS
   const LANE_W = 2.65, LANES = [-LANE_W, 0, LANE_W], SEG_LEN = 26, SEG_N = 9;
   const canvas = document.getElementById('game-canvas');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias:!(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)), powerPreference:'high-performance' }); window.__RTW_RENDERER__ = renderer;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, powerPreference:'high-performance' }); window.__RTW_RENDERER__ = renderer;
   const isMobileUA = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, isMobileUA ? 1.25 : 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
@@ -1724,11 +1724,11 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   function applyGraphicsQuality(level) {
     const q=['high','medium','low'].includes(level)?level:'medium';
     const mobile=isMobileUA;
-    const ratio=q==='high'?(mobile?1.12:1.65):q==='medium'?(mobile?.94:1.25):(mobile?.68:.9);
+    const ratio=q==='high'?(mobile?1.30:1.65):q==='medium'?(mobile?1.08:1.25):(mobile?.72:.9);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,ratio));
     renderer.shadowMap.enabled=q!=='low';renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     sun.castShadow=q!=='low';
-    const size=q==='high'?(mobile?1024:2048):q==='medium'?(mobile?768:1280):512;
+    const size=q==='high'?(mobile?1536:2048):q==='medium'?(mobile?1024:1280):512;
     sun.shadow.mapSize.set(q==='high'?(mobile?1280:2048):size,q==='high'?(mobile?1280:2048):size);sun.shadow.bias=-0.00012;sun.shadow.normalBias=0.035;sun.shadow.camera.updateProjectionMatrix();sun.shadow.needsUpdate=true;
     renderer.setSize(window.innerWidth,window.innerHeight,false);
     save.graphicsQuality=q;return q;
@@ -6886,13 +6886,13 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       }
       hemi.color.copy(rCol);
       fill.color.copy(rCol2);
-      if(now-(window._rtwFeverPaletteTick||0)>140){window._rtwFeverPaletteTick=now;segments.forEach((seg, si) => {
+      segments.forEach((seg, si) => {
         seg.traverse(ch => {
           if (ch.isMesh && ch.material && ch.material.color && ch.geometry && ch.geometry.parameters && ch.geometry.parameters.height > 10) {
             ch.material.color.setHSL(((now * 0.00045) + si * 0.12) % 1, 1.0, 0.55);
           }
         });
-      });}
+      });
     } else if (COUNTRIES[countryIdx]) {
       const baseC = COUNTRIES[countryIdx];
       scene.background.lerp(new THREE.Color(baseC.sky), Math.min(1, dt * 3));
@@ -8342,10 +8342,9 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
         fpsEl.textContent = `FPS ${fps}`;
         fpsEl.style.borderColor = fps >= 50 ? 'rgba(74,222,128,0.65)' : (fps >= 30 ? 'rgba(255,212,38,0.65)' : 'rgba(248,113,113,0.75)');
       }
-      if (fps < 32 && typeof renderer !== 'undefined' && renderer && renderer.getPixelRatio() > 0.78) {
-        renderer.setPixelRatio(Math.max(0.78,renderer.getPixelRatio()*.88));
+      if (fps < 24 && typeof renderer !== 'undefined' && renderer && renderer.getPixelRatio() > 1.0) {
+        renderer.setPixelRatio(1.0);
       }
-      if(fps<28&&renderer&&renderer.shadowMap.enabled){renderer.shadowMap.enabled=false;sun.castShadow=false;}
     }
 
     const playing = (typeof mode !== 'undefined' && mode === 'playing');
