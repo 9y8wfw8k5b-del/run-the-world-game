@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./gorilla-icon-192.png?v=27.14">
 <link rel="icon" type="image/png" sizes="32x32" href="./gorilla-icon-home-v2714.png">
 <meta name="theme-color" content="#070b14">
-<title>RUN THE WORLD — v27.24 PORTALS, CITY & TOUCH FIX</title>
+<title>RUN THE WORLD — v27.25 MENU, HUD & CITY POLISH</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -738,6 +738,28 @@ button, input, .route-btn { -webkit-tap-highlight-color:transparent; }
 #rtw-touch-edit-panel{background:rgba(2,6,23,.78);border:1px solid rgba(56,189,248,.38);border-radius:12px;padding:9px;margin-bottom:10px}
 #rtw-touch-edit-panel button{min-height:40px;border-radius:10px;padding:8px 12px;font-weight:900;border:1px solid rgba(255,255,255,.35);background:linear-gradient(135deg,#075985,#4338ca);color:#fff}
 #rtw-touch-edit-panel button:active{transform:scale(.97)}
+</style><style id="rtw-v27-25-menu-hud">
+#rtw-mode-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:minmax(38px,auto)!important;gap:5px!important}
+#rtw-mode-grid .route-btn,#rtw-mode-grid .route-btn[data-route="rift_fusion"],#rtw-mode-grid .route-btn[data-route="biome_rush"]{grid-column:span 1!important;min-width:0!important;min-height:38px!important;height:40px!important;max-height:42px!important;padding:4px 1px!important;font-size:8px!important;gap:1px!important;line-height:1.05!important}
+#rtw-mode-grid .route-btn>span:first-child{font-size:14px!important;line-height:15px!important}
+#rtw-mode-grid .route-btn>span:last-child{font-size:7px!important;line-height:1.05!important;white-space:normal!important}
+#rtw-mode-grid .route-btn[data-route="world_tour"]{grid-column:1/-1!important;height:50px!important;min-height:50px!important;max-height:50px!important;padding:7px!important}
+#menu-main .comic-card{max-height:calc(100dvh - 10px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:8px 9px!important;gap:6px!important}
+#menu-main #route-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important}
+#menu-main #route-grid .route-btn{height:32px!important;min-height:32px!important;padding:2px!important;font-size:7px!important;gap:0!important}
+#menu-main #route-grid .route-flag{font-size:12px!important;line-height:12px!important}
+#menu-main .route-country-name{font-size:7px!important;line-height:8px!important}
+#menu-main #btn-play,#menu-main #btn-free-mode{padding:7px 4px!important}
+#menu-main #btn-crew,#menu-main #btn-shop,#menu-main #btn-settings,#menu-main #btn-info{padding:6px 2px!important}
+#btn-achievements,#btn-share{transform:translateX(-12px)!important}
+#time-attack-hud{top:calc(100px + env(safe-area-inset-top))!important}
+#hud-combo-pill{position:fixed!important;left:calc(10px + env(safe-area-inset-left))!important;top:calc(158px + env(safe-area-inset-top))!important;z-index:27!important;transform:none!important;padding:3px 7px!important;font-size:10px!important}
+#hud-combo-bar{width:54px!important;height:6px!important}
+#rtw-touch-edit-panel{width:min(88vw,270px)!important;left:50%!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;padding:6px!important;gap:5px!important;border-radius:10px!important}
+#rtw-touch-edit-panel button{min-height:30px!important;padding:5px 9px!important;font-size:10px!important}
+#rtw-touch-edit-panel .rtw-edit-hint{font-size:9px!important}
+#free-hud #btn-free-touch-editor{padding:6px 8px!important;font-size:9px!important}
+@media(max-width:430px){#menu-main .comic-card{width:calc(100vw - 10px)!important;max-height:calc(100dvh - 10px)!important;padding:7px!important}#rtw-mode-grid .route-btn{height:37px!important;min-height:37px!important;max-height:39px!important}#rtw-mode-grid .route-btn>span:first-child{font-size:12px!important}#rtw-mode-grid .route-btn>span:last-child{font-size:6.5px!important}}
 </style></head>
 <body>
 <script>
@@ -865,6 +887,7 @@ window.addEventListener('error', function(e) {
       </div>
     </div>
     <div style="display:flex;gap:6px">
+      <button id="btn-free-touch-editor" class="btn-comic" style="background:linear-gradient(135deg,#075985,#4338ca);padding:7px 9px;font-size:9px">🎮 MOVE</button>
       <button id="btn-free-fp" class="btn-comic" style="background:#be185d;padding:8px 12px;font-size:11px;cursor:default">🔒 FP ONLY</button>
       <button id="btn-free-exit" class="btn-comic" style="background:#ef4444;padding:8px 14px;font-size:11px">← MENU</button>
     </div>
@@ -1146,7 +1169,7 @@ window.addEventListener('error', function(e) {
     <div style="height:1px;background:rgba(255,255,255,.16)"></div>
     <div id="info-modes" style="font-size:12px;font-weight:700;line-height:1.72;color:#cbd5e1;white-space:pre-line">World Tour • Free Mode • Biome Rush • Rift Fusion • Zero-G Flip • Blade Breaker • Time Attack • Fever • Mirror • Zigzag</div>
     <div id="info-extra" class="hidden">Game tips and mode guide.</div>
-    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.24 PORTALS, CITY & TOUCH FIX</div>
+    <div id="info-version" style="font-size:15px;color:#ffd426;font-weight:900;text-align:center;line-height:1.65">v27.25 MENU, HUD & CITY POLISH</div>
     <div style="font-size:10px;color:#94a3b8;font-weight:800;text-align:center">Made by Metho</div>
   </div>
 </div>
@@ -2679,7 +2702,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     scene.background = new THREE.Color(c.sky);
     scene.fog.color.setHex(c.fog);
     if (scene.fog && 'density' in scene.fog) {
-      scene.fog.density = c.theme === 'vietnam' ? 0.00325 : (c.theme === 'sydney' ? 0.0028 : (c.theme === 'swiss' ? 0.0025 : (c.theme === 'dubai' ? 0.0029 : 0.0038)));
+      scene.fog.density = c.theme === 'vietnam' ? 0.00055 : (c.theme === 'sydney' ? 0.0028 : (c.theme === 'swiss' ? 0.0025 : (c.theme === 'dubai' ? 0.0029 : 0.0038)));
     }
     if (typeof skyDome !== 'undefined' && skyDome.material && skyDome.material.uniforms) {
       skyDome.material.uniforms.uTop.value.setHex(c.sky);
@@ -2809,26 +2832,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         envGroup.add(building);
         biomeProps.push({ mesh: building, sp: 0.66, wrapZ: 306 });
       }
-      // Distant limestone karsts: separated in both depth and lateral position.
-      const karstMat = new THREE.MeshStandardMaterial({ color: 0x315d4f, roughness: 0.96, flatShading: false });
-      const karstLightMat = new THREE.MeshStandardMaterial({ color: 0x477b62, roughness: 0.94, flatShading: false });
-      for (let i = 0; i < 10; i++) {
-        const side = i % 2 === 0 ? -1 : 1;
-        const mountain = new THREE.Group();
-        const base = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), karstMat);
-        base.scale.set((10.5 + (i % 3) * 1.6) * 0.68, (12 + (i % 2) * 3) * 0.68, 7.4 * 0.68);
-        base.position.y = 8.0;
-        const shoulder = new THREE.Mesh(new THREE.SphereGeometry(1, 22, 15), karstMat);
-        shoulder.scale.set((6.8 + (i % 2)) * 0.68, (16 + (i % 3) * 2) * 0.68, 5.9 * 0.68);
-        shoulder.position.set(side * 4.5, 17, -0.8);
-        const crown = new THREE.Mesh(new THREE.SphereGeometry(1, 22, 15), karstLightMat);
-        crown.scale.set(4.8 * 0.68, (13.5 + (i % 2) * 2) * 0.68, 4.6 * 0.68);
-        crown.position.set(-side * 2.8, 22, 0.7);
-        mountain.add(base, shoulder, crown);
-        mountain.position.set(side * (92 + (i % 3) * 14), -15.5, -i * 42 - 190);
-        envGroup.add(mountain);
-        biomeProps.push({ mesh: mountain, sp: 0.12, wrapZ: 540 });
-      }
+      // v27.25: removed oversized karst silhouettes that blocked the Vietnam portal sightline.
       // A few warm street lanterns remain as small, near-city accents rather than a continuous row.
       for (let i = 0; i < 4; i++) {
         const side = i % 2 === 0 ? -1 : 1;
@@ -4870,7 +4874,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     new THREE.CircleGeometry(5.3, 36),
     new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
   );
-  warpPortal.add(wpRingOuter, wpRingInner, wpVortex);
+  const wpRingHalo=new THREE.Mesh(new THREE.TorusGeometry(7.55,.16,10,56),new THREE.MeshBasicMaterial({color:0x67e8f9,transparent:true,opacity:.78}));const wpRingCore=new THREE.Mesh(new THREE.TorusGeometry(4.55,.12,8,48),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.7}));wpRingHalo.position.z=-.12;wpRingCore.position.z=.10;const wpPortalSparks=[];for(let si=0;si<16;si++){const orb=new THREE.Mesh(new THREE.SphereGeometry(.12+(si%3)*.035,8,6),new THREE.MeshBasicMaterial({color:si%2?0x67e8f9:0xffd426,transparent:true,opacity:.9}));const a=si/16*Math.PI*2;orb.position.set(Math.cos(a)*6.95,Math.sin(a)*6.95,.16);warpPortal.add(orb);wpPortalSparks.push(orb);}warpPortal.add(wpRingOuter,wpRingInner,wpVortex,wpRingHalo,wpRingCore);
   warpPortal.position.set(0, 4.6, -120);
   warpPortal.visible = false;
   scene.add(warpPortal);
@@ -5188,7 +5192,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     }
     if(feverActive>0){score+=120;shake=0.25;spawnBurst(player.x,1.3,0,0xffd426,14,1.3);floatText('SMASH +120!','#ffd426');sfx.near();return;}
     if(player.boardActive>0){player.boardActive=0;pwr.shield=0;stumble=1.15;mistakes++;shake=.38;hitStop=0.035;spawnBurst(player.x,0.45,0,0xa855f7,22,1.65);floatText('BOARD BREAK!','#e879f9');sfx.shieldBreak();callout(save.lang==='tr'?'🛹 BOARD KIRILDI!':'🛹 BOARD BROKE!');return;}
-    if(pwr.shield>0){pwr.shield=0;stumble=3;mistakes++;queueKongReaction();shake=.55;hitStop=0.055;spawnBurst(player.x,1.4,0,0x38bdf8,14,1.25);floatText('SHIELD BREAK!','#38bdf8');sfx.shieldBreak();callout('🛡️ SHIELD!');return;}
+    if(pwr.shield>0){pwr.shield=0;stumble=0;shake=.12;hitStop=.018;spawnBurst(player.x,1.4,0,0x38bdf8,22,1.45);floatText('SHIELD BREAK!','#38bdf8');sfx.shieldBreak();callout('🛡️ SHIELD BROKE!');return;}
     if(invulnT>0)return;
     if(mistakes===0&&!capture){mistakes=1;stumble=3.6;invulnT=1.15;queueKongReaction();shake=.65;hitStop=0.07;comboMult=1;comboTimer=0;streak=0;spawnBurst(player.x,1.2,0,0xff2e88,12,1.1);floatText('STUMBLE!','#fb7185');sfx.hit();callout('🦍 STUMBLED!');return;}
     if(capture)return;
@@ -5209,7 +5213,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   let runReviveUsed = false;
   function finishGame(){
     const taEndHud=document.getElementById('time-attack-hud');if(taEndHud)taEndHud.style.display='none';
-    mode='gameover';capture=false;syncFpButton();sfx.stopMusic();
+    mode='gameover';const _taGo=document.getElementById('time-attack-hud');if(_taGo)_taGo.style.display='none';capture=false;syncFpButton();sfx.stopMusic();
     if (player && player.group) player.group.visible = true;
     if (fpWeaponRig) fpWeaponRig.visible = false;
     const revBtn = document.getElementById('btn-revive');
@@ -5502,9 +5506,9 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   document.getElementById('pad-slide').onclick=doSlide;
   document.getElementById('pad-left').onclick=()=>laneMove(-1);
   document.getElementById('pad-right').onclick=()=>laneMove(1);
-  document.getElementById('btn-pause').onclick=()=>{if(mode!=='playing')return;mode='paused';document.getElementById('menu-pause').classList.remove('hidden');};
-  document.getElementById('btn-resume').onclick=()=>{mode='playing';document.getElementById('menu-pause').classList.add('hidden');};
-  document.getElementById('btn-home-p').onclick=()=>{mode='menu';sfx.stopMusic();clearEntities();document.getElementById('menu-pause').classList.add('hidden');document.getElementById('hud').classList.add('hidden');
+  document.getElementById('btn-pause').onclick=()=>{if(mode!=='playing')return;const _taPause=document.getElementById('time-attack-hud');if(_taPause)_taPause.style.display='none';mode='paused';document.getElementById('menu-pause').classList.remove('hidden');};
+  document.getElementById('btn-resume').onclick=()=>{mode='playing';const _taResume=document.getElementById('time-attack-hud');if(_taResume&&timeAttackActive)_taResume.style.display='block';document.getElementById('menu-pause').classList.add('hidden');};
+  document.getElementById('btn-home-p').onclick=()=>{mode='menu';const _ta=document.getElementById('time-attack-hud');if(_ta){_ta.style.display='none';_ta.classList.remove('urgent');}timeAttackActive=false;sfx.stopMusic();clearEntities();document.getElementById('menu-pause').classList.add('hidden');document.getElementById('hud').classList.add('hidden');
     const _fw2=document.getElementById('fever-wrap');if(_fw2)_fw2.classList.add('hidden');
     const _mq2=document.getElementById('mini-quest-pill');if(_mq2)_mq2.classList.add('hidden');
     const _fv2=document.getElementById('fever-vignette');if(_fv2)_fv2.classList.remove('on');document.getElementById('menu-main').classList.remove('hidden');};
@@ -5917,6 +5921,9 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     centerRing.position.y = 0.04;
     freeGroup.add(centerRing);
 
+    // v27.25 CITY DISTRICT: drivable cross streets, marked lanes and city blocks.
+    const cityRoadMat=new THREE.MeshStandardMaterial({color:0x202b3a,roughness:.88});const laneMat=new THREE.MeshBasicMaterial({color:0xfacc15});function addCityRoad(x,z,w,d){const road=new THREE.Mesh(new THREE.BoxGeometry(w,.12,d),cityRoadMat);road.position.set(x,.035,z);freeGroup.add(road);if(w>d){for(let off of [-2.8,2.8]){const line=new THREE.Mesh(new THREE.BoxGeometry(w*.88,.025,.12),laneMat);line.position.set(x,.105,z+off);freeGroup.add(line);}}else{for(let off of [-2.8,2.8]){const line=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,d*.88),laneMat);line.position.set(x+off,.105,z);freeGroup.add(line);}}}addCityRoad(0,-48,250,14);addCityRoad(0,48,250,14);addCityRoad(-48,0,14,250);addCityRoad(48,0,14,250);const cityPal=[0x475569,0x64748b,0x7c5b4a,0x334155,0x6b7280];for(let side of [-1,1])for(let row=0;row<3;row++)for(let col=0;col<3;col++){const x=side*(68+col*28),z=(row-1)*42,h=12+((row*3+col)%4)*5,bld=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(17,h,18),new THREE.MeshStandardMaterial({color:cityPal[(row+col)%cityPal.length],roughness:.82}));body.position.y=h/2;bld.add(body);const roof=new THREE.Mesh(new THREE.BoxGeometry(17.4,.35,18.4),new THREE.MeshStandardMaterial({color:0x1e293b,metalness:.2}));roof.position.y=h+.18;bld.add(roof);for(let fy=2;fy<h-1;fy+=3)for(let fx=-5.5;fx<=5.5;fx+=5.5){const win=new THREE.Mesh(new THREE.BoxGeometry(2.1,1.35,.08),new THREE.MeshBasicMaterial({color:0x9bdcf2,transparent:true,opacity:.62}));win.position.set(fx,fy,9.06);bld.add(win);}bld.position.set(x,0,z);freeGroup.add(bld);}
+
     // Caged Gorilla Exhibit at (0, 0, -14)
     const cageGroup = new THREE.Group();
     cageGroup.position.set(0, 0, -14);
@@ -5945,9 +5952,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     signNeon.position.set(0, 7.5, 4.6);
     cageGroup.add(cageFloor, cageRoof, signNeon);
     freeGroup.add(cageGroup);
-    // Small living hub population: pedestrians stroll around the plaza.
-    const npcClothes=[0xf97316,0x22c55e,0x3b82f6,0xe879f9,0xfacc15,0xffffff];
-    for(let ni=0;ni<8;ni++){const npc=new THREE.Group(),skin=new THREE.MeshStandardMaterial({color:[0xd6a078,0x9b6b4d,0xf0c49a,0xb87955][ni%4],roughness:.8}),shirt=new THREE.MeshStandardMaterial({color:npcClothes[ni%npcClothes.length],roughness:.72}),pants=new THREE.MeshStandardMaterial({color:0x1e293b,roughness:.9});const body=new THREE.Mesh(new THREE.CylinderGeometry(.28,.34,.9,8),shirt);body.position.y=1.05;npc.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.23,10,8),skin);head.position.y=1.68;npc.add(head);const legs=[];for(const side of [-1,1]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.62,7),pants);leg.position.set(side*.13,.43,0);npc.add(leg);legs.push(leg);}for(const side of [-1,1]){const arm=new THREE.Mesh(new THREE.CylinderGeometry(.085,.10,.58,7),shirt);arm.position.set(side*.36,1.06,0);arm.rotation.z=side*.16;npc.add(arm);}const a=ni/8*Math.PI*2,r=27+(ni%3)*5;npc.position.set(Math.cos(a)*r,0,Math.sin(a)*r);freeGroup.add(npc);freeCityNPCs.push({group:npc,legs,baseX:npc.position.x,baseZ:npc.position.z,phase:ni*1.4,speed:.55+(ni%3)*.12,angle:a});}
+    // v27.25: no pedestrian NPCs in the driving hub.
 
     // Interactive Country Portals in a wide ring outside the Kong cage (no portals near/inside cage)
     const portalIndices = COUNTRIES.map((_, idx) => idx); // Every destination has a portal.
@@ -6385,6 +6390,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   }
 
   function exitFreeMode() {
+    const _taExit=document.getElementById('time-attack-hud');if(_taExit)_taExit.style.display='none';timeAttackActive=false;
     freeModeActive = false;
     freeDriving = false; freePitActive = false;
     if (freeCar) freeCar.visible = false;
@@ -6704,7 +6710,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
         }
       });
       freeBarriers.forEach(b=>{if(b.broken&&performance.now()>=b.respawnAt){b.broken=false;b.mesh.visible=true;spawnBurst(b.mesh.position.x,1.2,b.mesh.position.z,0x38bdf8,8,.75);}});
-      freeCityNPCs.forEach(n=>{n.phase+=dt*n.speed;n.angle+=dt*.10;n.group.position.x=n.baseX+Math.cos(n.angle)*2.6;n.group.position.z=n.baseZ+Math.sin(n.angle)*2.6;n.group.rotation.y=-n.angle+Math.PI/2;n.legs[0].rotation.x=Math.sin(n.phase)*.55;n.legs[1].rotation.x=-Math.sin(n.phase)*.55;});
+      // Pedestrians disabled in Free Mode.
       freePortals.forEach(fp => {
         fp.ring.rotation.z += dt * 2.2;
         if (fp.car1) { fp.car1.position.x = -1.6 + ((now * 0.0014 + fp.countryIdx) % 3.2); }
@@ -6882,15 +6888,15 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       warpPortal.visible = true;
       const warpFx=document.getElementById('rtw-warp-flash');if(p>=.72&&!turnJunction.fxOn){turnJunction.fxOn=true;if(warpFx){warpFx.classList.remove('active');void warpFx.offsetWidth;warpFx.classList.add('active');}}if(p>=.98&&warpFx)warpFx.classList.remove('active');
       junctionCurve = 0;
-      warpPortal.position.z = -150 + p * 110;
+      warpPortal.position.z = -112 + p * 114;
       warpPortal.position.x = (turnJunction.dir || 1) * 2.2;
       warpPortal.position.y = 3.4;
       wpRingOuter.rotation.z += dt * 4.5;
-      wpRingInner.rotation.z -= dt * 6.8;
-      warpPortal.scale.setScalar(1.0);
+      wpRingInner.rotation.z -= dt * 6.8;wpRingHalo.rotation.z+=dt*2.4;wpRingCore.rotation.z-=dt*3.5;wpPortalSparks.forEach((o,i)=>{const a=i/16*Math.PI*2+now*.0018;o.position.set(Math.cos(a)*(6.95+Math.sin(now*.006+i)*.18),Math.sin(a)*(6.95+Math.sin(now*.006+i)*.18),.16);});
+      warpPortal.scale.setScalar(0.92+Math.sin(now*.008)*.035+p*.10);
       camera.rotation.z = 0;
       if (p >= 0.82) { const _upNext=document.getElementById('country-turn-sign'); if(_upNext)_upNext.classList.add('hidden'); }
-      if (p >= 0.90 && !turnJunction.turned) {
+      if (p >= 0.985 && warpPortal.position.z >= -1.8 && !turnJunction.turned) {
         turnJunction.turned = true;
         buildCountry(turnJunction.targetCountry, true);
         if (biomeRushActive) applyBiomeRushOverlay();
@@ -9222,7 +9228,7 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
 #rtw-mode-grid #btn-route-world-tour #wt-trophy-badge{display:none!important}
 #time-attack-hud{top:calc(72px + env(safe-area-inset-top))!important;left:calc(9px + env(safe-area-inset-left))!important;right:auto!important;transform:none!important;width:104px!important;padding:6px 8px!important}
 #time-attack-clock{font-size:20px!important}
-/* v27.24 layout: compact modes above, World Tour full-width at the bottom. */
+/* v27.25 layout: compact modes above, World Tour full-width at the bottom. */
 #rtw-mode-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(42px,auto)!important;gap:7px!important}
 #rtw-mode-grid .route-btn,#rtw-mode-grid .route-btn[data-route="rift_fusion"],#rtw-mode-grid .route-btn[data-route="biome_rush"]{grid-column:span 1!important;height:auto!important;min-height:48px!important;max-height:none!important;padding:7px 4px!important}
 #rtw-mode-grid .route-btn[data-route="world_tour"]{grid-column:1/-1!important;height:60px!important;min-height:60px!important;max-height:60px!important;padding:10px!important}
@@ -9246,8 +9252,8 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
 <script id="rtw-touch-layout-editor">
 (function(){
   'use strict';
-  var ids=['pad-left','pad-right','pad-jump','pad-slide','fp-inspect-btn','fp-slash-btn','fm-up','fm-down','fm-left','fm-right','fm-jump','fm-slash','fm-drive','fm-blade-pit'];
-  var active=false,drag=null,savedKey='rtw_touch_positions_v1',panel,done,reset,settingsButton,pauseButton,wasPaused=false;
+  var ids=['pad-left','pad-right','pad-jump','pad-slide','fp-inspect-btn','fp-slash-btn','fm-up','fm-down','fm-left','fm-right','fm-jump','fm-slash','fm-drive','fm-blade-pit','hud-score-box','hud-stats-row','hud-combo-pill','hud-top-actions','btn-fp-toggle','btn-board-trigger','btn-dj-status','btn-mute','btn-pause','powerup-hud','callout','fever-wrap','mini-quest-pill','mirror-hud-badge','time-attack-hud'];
+  var active=false,drag=null,savedKey='rtw_touch_positions_v1',panel,done,reset,settingsButton,pauseButton,freeButton,wasPaused=false;
   function nodes(){return ids.map(function(id){return document.getElementById(id)}).filter(Boolean);}
   function restore(){try{var data=JSON.parse(localStorage.getItem(savedKey)||'{}');nodes().forEach(function(el){var p=data[el.id];if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))el.style.transform='translate('+p.x+'px,'+p.y+'px)';});}catch(e){}}
   function save(){var data={};nodes().forEach(function(el){var m=(el.style.transform||'').match(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/);if(m)data[el.id]={x:Number(m[1]),y:Number(m[2])};});try{localStorage.setItem(savedKey,JSON.stringify(data));}catch(e){}}
@@ -9266,15 +9272,15 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
   }
   function playing(){
     var hud=document.getElementById('hud'),over=document.getElementById('menu-gameover');
-    return !!(hud&&!hud.classList.contains('hidden')&&(!over||over.classList.contains('hidden')));
+    var free=document.getElementById('free-hud');return !!((hud&&!hud.classList.contains('hidden')||free&&!free.classList.contains('hidden'))&&(!over||over.classList.contains('hidden')));
   }
   function addUI(){
     if(!panel){
       panel=document.createElement('div');panel.id='rtw-touch-edit-panel';
-      panel.style.cssText='display:none;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1005;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;width:min(94vw,360px);padding:9px;border:1px solid rgba(56,189,248,.75);border-radius:13px;background:rgba(2,6,23,.96);box-shadow:0 5px 18px rgba(0,0,0,.5);pointer-events:auto';
-      var hint=document.createElement('div');hint.textContent='Drag the outlined controls to reposition them.';hint.style.cssText='flex-basis:100%;font-size:10px;line-height:1.35;text-align:center;color:#e2e8f0';
-      done=document.createElement('button');done.type='button';done.textContent='DONE — SAVE';done.style.cssText='border:1px solid #86efac;border-radius:9px;padding:8px 12px;background:#15803d;color:white;font-size:11px;font-weight:900';
-      reset=document.createElement('button');reset.type='button';reset.textContent='RESET POSITIONS';reset.style.cssText='border:1px solid #fca5a5;border-radius:9px;padding:8px 12px;background:#991b1b;color:white;font-size:11px;font-weight:900';
+      panel.style.cssText='display:none;position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1005;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;width:min(88vw,270px);padding:6px;border:1px solid rgba(56,189,248,.75);border-radius:10px;background:rgba(2,6,23,.96);box-shadow:0 5px 18px rgba(0,0,0,.5);pointer-events:auto';
+      var hint=document.createElement('div');hint.className='rtw-edit-hint';hint.textContent='DRAG HUD + BUTTONS TO MOVE';hint.style.cssText='flex-basis:100%;font-size:9px;line-height:1.2;text-align:center;color:#e2e8f0';
+      done=document.createElement('button');done.type='button';done.textContent='DONE — SAVE';done.style.cssText='border:1px solid #86efac;border-radius:8px;padding:5px 9px;min-height:30px;background:#15803d;color:white;font-size:10px;font-weight:900';
+      reset=document.createElement('button');reset.type='button';reset.textContent='RESET POSITIONS';reset.style.cssText='border:1px solid #fca5a5;border-radius:8px;padding:5px 9px;min-height:30px;background:#991b1b;color:white;font-size:10px;font-weight:900';
       panel.appendChild(hint);panel.appendChild(done);panel.appendChild(reset);document.body.appendChild(panel);
       done.addEventListener('click',function(){setEditing(false);if(wasPaused){var pm=document.getElementById('menu-pause');if(pm)pm.classList.remove('hidden');wasPaused=false;}});
       reset.addEventListener('click',function(){try{localStorage.removeItem(savedKey);}catch(e){}nodes().forEach(function(el){el.style.removeProperty('transform');el.style.removeProperty('z-index');el.style.removeProperty('will-change');});setEditing(false);if(wasPaused){var pm=document.getElementById('menu-pause');if(pm)pm.classList.remove('hidden');wasPaused=false;}});
@@ -9285,6 +9291,7 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
     pauseButton=document.getElementById('btn-pause-touch-editor');
     if(pauseButton&&!pauseButton.dataset.rtwBound){pauseButton.dataset.rtwBound='1';pauseButton.addEventListener('click',openEditor);}
     if(settingsButton)settingsButton.style.display=playing()?'block':'none';
+    freeButton=document.getElementById('btn-free-touch-editor');if(freeButton&&!freeButton.dataset.rtwBound){freeButton.dataset.rtwBound='1';freeButton.addEventListener('click',openEditor);}
   }
   function init(){addUI();nodes().forEach(installDrag);restore();var obs=new MutationObserver(function(){addUI();nodes().forEach(installDrag);});obs.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
