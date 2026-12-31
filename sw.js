@@ -1,4 +1,4 @@
-const CACHE_NAME = 'run-the-world-gold-v27-26-compact-menu-touch-hud';
+const CACHE_NAME = 'run-the-world-gold-v27-33-new-gorilla-icon';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,7 @@ const CORE_ASSETS = [
   './sw.js',
   './gorilla-icon.svg',
   './gorilla-icon-180.png',
-  './gorilla-icon-home-v2714.png',
+  './gorilla-icon-180.png',
   './gorilla-icon-192.png',
   './gorilla-icon-512.png'
 ];
