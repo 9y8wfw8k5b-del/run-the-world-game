@@ -760,7 +760,7 @@ button, input, .route-btn { -webkit-tap-highlight-color:transparent; }
 #time-attack-hud{top:calc(100px + env(safe-area-inset-top))!important}
 #hud-combo-pill{position:fixed!important;left:calc(10px + env(safe-area-inset-left))!important;top:calc(158px + env(safe-area-inset-top))!important;right:auto!important;z-index:27!important;transform:none!important}
 #fever-wrap{top:calc(10px + env(safe-area-inset-top))!important}
-#rtw-touch-edit-panel{width:min(84vw,250px)!important;left:50%!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;padding:5px!important;gap:4px!important}
+#rtw-touch-edit-panel{width:min(88vw,300px)!important;left:50%!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;padding:10px!important;gap:7px!important}
 #rtw-touch-edit-panel button{min-height:28px!important;padding:4px 8px!important;font-size:9px!important}
 #rtw-touch-edit-panel .rtw-edit-hint{font-size:8px!important}
 @media(max-height:760px){#menu-main .comic-card{max-height:calc(100dvh - 76px)!important;padding:6px 8px!important;gap:4px!important}#menu-main #rtw-country-grid .route-country-btn{height:28px!important;min-height:28px!important;max-height:28px!important}#menu-main #rtw-mode-grid .route-btn{height:33px!important;min-height:33px!important;max-height:33px!important}#menu-main #rtw-mode-grid #btn-route-world-tour{height:38px!important;min-height:38px!important;max-height:38px!important}}
@@ -1026,6 +1026,7 @@ window.addEventListener('error', function(e) {
       <div class="display" style="font-size:21px;color:#ffd426">🎡 SPIN WHEEL</div>
       <button data-close="modal-spin" class="btn-comic" style="background:#ef4444;width:34px;height:34px;font-size:14px">✕</button>
     </div>
+    <div id="spin-balance" class="comic-pill" style="padding:7px 12px;font-size:14px;font-weight:900;color:#ffd426;border:2px solid rgba(255,212,38,.7)">🪙 BALANCE: <span id="spin-balance-value">0</span></div>
     <div style="font-size:12px;color:#cbd5e1;font-weight:800">1 Free Spin Daily • Extra Spin: <b style="color:#ffd426">🪙 300</b></div>
     <div style="position:relative;width:240px;height:240px;margin:0 auto">
       <div id="wheel-pointer"></div>
@@ -1692,7 +1693,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   // THREE.JS
   const LANE_W = 2.65, LANES = [-LANE_W, 0, LANE_W], SEG_LEN = 26, SEG_N = 9;
   const canvas = document.getElementById('game-canvas');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, powerPreference:'high-performance' }); window.__RTW_RENDERER__ = renderer;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:!(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)), powerPreference:'high-performance' }); window.__RTW_RENDERER__ = renderer;
   const isMobileUA = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, isMobileUA ? 1.25 : 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
@@ -1723,11 +1724,11 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   function applyGraphicsQuality(level) {
     const q=['high','medium','low'].includes(level)?level:'medium';
     const mobile=isMobileUA;
-    const ratio=q==='high'?(mobile?1.30:1.65):q==='medium'?(mobile?1.08:1.25):(mobile?.72:.9);
+    const ratio=q==='high'?(mobile?1.12:1.65):q==='medium'?(mobile?.94:1.25):(mobile?.68:.9);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,ratio));
     renderer.shadowMap.enabled=q!=='low';renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     sun.castShadow=q!=='low';
-    const size=q==='high'?(mobile?1536:2048):q==='medium'?(mobile?1024:1280):512;
+    const size=q==='high'?(mobile?1024:2048):q==='medium'?(mobile?768:1280):512;
     sun.shadow.mapSize.set(q==='high'?(mobile?1280:2048):size,q==='high'?(mobile?1280:2048):size);sun.shadow.bias=-0.00012;sun.shadow.normalBias=0.035;sun.shadow.camera.updateProjectionMatrix();sun.shadow.needsUpdate=true;
     renderer.setSize(window.innerWidth,window.innerHeight,false);
     save.graphicsQuality=q;return q;
@@ -3662,13 +3663,14 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     const denizGroup = new THREE.Group();
     const tideWaves=[];
     for(let wi=0;wi<3;wi++){
-      const seg=56,across=8,positions=[],base=[];
-      for(let ix=0;ix<=seg;ix++)for(let iz=0;iz<=across;iz++){const x=-2.85+ix/seg*5.7,z=-.52+iz/across*1.04;positions.push(x,.08+wi*.035,z);base.push(x,.08+wi*.035,z);}
+      const seg=44,across=7,positions=[],base=[];
+      for(let ix=0;ix<=seg;ix++)for(let iz=0;iz<=across;iz++){const x=-2.05+ix/seg*4.1,z=-.38+iz/across*.76;positions.push(x,.08+wi*.035,z);base.push(x,.08+wi*.035,z);}
       const indices=[];for(let ix=0;ix<seg;ix++)for(let iz=0;iz<across;iz++){const a=ix*(across+1)+iz,b=a+across+1;indices.push(a,b,a+1,b,b+1,a+1);}
       const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setIndex(indices);geo.computeVertexNormals();
-      const mat=new THREE.MeshStandardMaterial({color:[0x22d3ee,0x0ea5e9,0x67e8f9][wi],emissive:[0x0891b2,0x0369a1,0x22d3ee][wi],emissiveIntensity:.42,transparent:true,opacity:[.72,.56,.42][wi],side:THREE.DoubleSide,roughness:.22,metalness:.08});
-      const wave=new THREE.Mesh(geo,mat);wave.position.z=(wi-1)*.56;denizGroup.add(wave);tideWaves.push({mesh:wave,base,phase:wi*1.7});
+      const mat=new THREE.MeshStandardMaterial({color:[0x22d3ee,0x0ea5e9,0x67e8f9][wi],emissive:[0x0891b2,0x0369a1,0x22d3ee][wi],emissiveIntensity:.32,transparent:true,opacity:[.64,.48,.34][wi],side:THREE.DoubleSide,roughness:.22,metalness:.08});
+      const wave=new THREE.Mesh(geo,mat);wave.position.z=(wi-1)*.38;denizGroup.add(wave);tideWaves.push({mesh:wave,base,phase:wi*1.7});
     }
+    denizGroup.scale.setScalar(.74);
     denizGroup.visible = (ch.id === 'deniz');
     root.add(denizGroup);
     denizGroup.visible = (ch.id === 'deniz');
@@ -4531,14 +4533,14 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
           runner.chaserActive = true;
           runner.chaserT = 0;
           // Kong begins behind the runner and uses almost exactly the same pace.
-          runner.chaserZ = runner.root.position.z + 72.0;
+          runner.chaserZ = runner.root.position.z + 52.0;
           runnerKongChaseState.active = true;
           runnerKongChaseState.x = runner.root.position.x;
           runnerKongChaseState.z = runner.chaserZ;
           runnerKongChaseState.side = runner.side;
-          runnerKongChaseState.speed = runner.runSpeed + 2.8;
+          runnerKongChaseState.speed = runner.runSpeed + 4.5;
           runnerKongChaseState.age = 0;
-          runnerKongChaseState.targetZ = runner.root.position.z + 48.0;
+          runnerKongChaseState.targetZ = runner.root.position.z + 26.0;
           runnerKongChaser.scale.setScalar(1.50); runnerKongChaser.visible = true;
         }
       }
@@ -4557,8 +4559,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       const state = runnerKongChaseState;
       const chasedRunner=fleeingRunners.find(r=>r.chaserActive&&r.active);
       if(chasedRunner)state.targetZ=chasedRunner.root.position.z+24.0;
-      state.z += (state.targetZ-state.z)*Math.min(1,dt*0.55);
-      if (state.z < -160 || state.age > 8.0) {
+      if(chasedRunner){state.z=chasedRunner.root.position.z+26;state.x=chasedRunner.root.position.x;}else{state.z-=state.speed*dt;}
+      if (state.z < -190 || state.age > 10.0) {
         state.active = false;
         runnerKongChaser.visible = false;
       } else {
@@ -4867,18 +4869,18 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   let turnJunction = { active: false, timer: 0, dur: 2.2, targetCountry: 0, turned: false, dir: 1, signEl: null };
   const warpPortal = new THREE.Group();
   const wpRingOuter = new THREE.Mesh(
-    new THREE.TorusGeometry(2.82, 0.24, 12, 40),
+    new THREE.TorusGeometry(2.18, 0.18, 10, 36),
     new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
   );
   const wpRingInner = new THREE.Mesh(
-    new THREE.TorusGeometry(2.18, 0.13, 10, 36),
+    new THREE.TorusGeometry(1.58, 0.10, 8, 32),
     new THREE.MeshBasicMaterial({ color: 0xffd426 })
   );
   const wpVortex = new THREE.Mesh(
-    new THREE.CircleGeometry(2.02, 32),
-    new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.48, side: THREE.DoubleSide })
+    new THREE.RingGeometry(0.42, 1.42, 40),
+    new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite:false })
   );
-  const wpRingHalo=new THREE.Mesh(new THREE.TorusGeometry(3.08,.075,8,40),new THREE.MeshBasicMaterial({color:0x67e8f9,transparent:true,opacity:.78}));const wpRingCore=new THREE.Mesh(new THREE.TorusGeometry(1.72,.075,8,36),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.7}));wpRingHalo.position.z=-.12;wpRingCore.position.z=.10;const wpPortalSparks=[];for(let si=0;si<16;si++){const orb=new THREE.Mesh(new THREE.SphereGeometry(.12+(si%3)*.035,8,6),new THREE.MeshBasicMaterial({color:si%2?0x67e8f9:0xffd426,transparent:true,opacity:.9}));const a=si/16*Math.PI*2;orb.position.set(Math.cos(a)*2.92,Math.sin(a)*2.92,.16);warpPortal.add(orb);wpPortalSparks.push(orb);}warpPortal.add(wpRingOuter,wpRingInner,wpVortex,wpRingHalo,wpRingCore);
+  const wpRingHalo=new THREE.Mesh(new THREE.TorusGeometry(2.36,.055,7,36),new THREE.MeshBasicMaterial({color:0x67e8f9,transparent:true,opacity:.78}));const wpRingCore=new THREE.Mesh(new THREE.TorusGeometry(1.22,.055,7,32),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.7}));wpRingHalo.position.z=-.12;wpRingCore.position.z=.10;const wpPortalSparks=[];for(let si=0;si<16;si++){const orb=new THREE.Mesh(new THREE.SphereGeometry(.12+(si%3)*.035,8,6),new THREE.MeshBasicMaterial({color:si%2?0x67e8f9:0xffd426,transparent:true,opacity:.9}));const a=si/16*Math.PI*2;orb.position.set(Math.cos(a)*2.22,Math.sin(a)*2.22,.16);warpPortal.add(orb);wpPortalSparks.push(orb);}warpPortal.add(wpRingOuter,wpRingInner,wpVortex,wpRingHalo,wpRingCore);
   warpPortal.position.set(0, 3.08, -120);
   warpPortal.visible = false;
   scene.add(warpPortal);
@@ -5732,7 +5734,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     { label:'+120 🪙', color:'#0d9488', weight:18, fn:()=>{ save.coins+=120; } },
     { label:'+250 🪙', color:'#d97706', weight:12, fn:()=>{ save.coins+=250; } },
     { label:'+500 🪙', color:'#be123c', weight:7,  fn:()=>{ save.coins+=500; } },
-    { label:'RARE!',   color:'#9333ea', weight:3,  fn:()=>{ const lb=BOARDS.filter(b=>!save.ownedBoards.includes(b.id)&&!b.rainbow); if(lb.length){const b=lb[0];save.ownedBoards.push(b.id);equipBoard(b.id,{applyRainbow:false});toast('🎡 BOARD: '+b.name);}else{save.coins+=180;} } }
+    { label:'RARE!',   color:'#9333ea', weight:3,  fn:()=>{ const lb=BOARDS.filter(b=>!save.ownedBoards.includes(b.id)&&!b.rainbow); if(lb.length){const b=lb[Math.floor(Math.random()*lb.length)];save.ownedBoards.push(b.id);equipBoard(b.id,{applyRainbow:false});toast('🎡 BOARD: '+b.name);return 'RARE BOARD: '+b.name;}else{save.coins+=180;return '+180 COINS (ALL RARE BOARDS OWNED)';} } }
   ];
   let wheelAngle = 0, wheelSpinning = false;
   function drawWheel() {
@@ -5759,6 +5761,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     const isFree = save.lastSpin !== today;
     document.getElementById('btn-do-spin').textContent = isFree ? 'FREE SPIN!' : 'SPIN (🪙 300)';
     document.getElementById('spin-result').textContent = '';
+    const balanceEl=document.getElementById('spin-balance-value');if(balanceEl)balanceEl.textContent=String(save.coins||0);
     drawWheel();
   };
   const btnDoSpin = document.getElementById('btn-do-spin');
@@ -5782,8 +5785,10 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       if (p < 1) { requestAnimationFrame(tick); return; }
       wheelSpinning = false;
       const prize = WHEEL_PRIZES[winIdx];
-      prize.fn(); sfx.buy(); persist(); syncUI();
-      document.getElementById('spin-result').textContent = '🎉 WON: ' + prize.label;
+      window._rtwWheelRareDetail='';
+      const prizeDetail=prize.fn(); sfx.buy(); persist(); syncUI();
+      const balanceEl=document.getElementById('spin-balance-value');if(balanceEl)balanceEl.textContent=String(save.coins||0);
+      document.getElementById('spin-result').textContent = '🎉 WON: ' + prize.label + (prizeDetail ? ' • ' + prizeDetail : '');
       document.getElementById('btn-do-spin').textContent = 'SPIN (🪙 300)';
       toast('Wheel: ' + prize.label);
     };
@@ -6080,6 +6085,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     setAtmosphereWeather(c.theme);
     scene.background = new THREE.Color(c.sky);
     scene.fog.color.setHex(c.fog);
+    if(scene.fog&&'density' in scene.fog)scene.fog.density=c.theme==='vietnam'?0.00022:(c.theme==='south_africa'?0.0024:(c.theme==='sydney'?0.0028:(c.theme==='swiss'?0.0025:0.0035)));
     if (skyDome && skyDome.material && skyDome.material.uniforms) {
       skyDome.material.uniforms.uTop.value.setHex(c.sky);
       skyDome.material.uniforms.uHorizon.value.setHex(c.fog);
@@ -6348,7 +6354,8 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
     for(let k=-5;k<=5;k++){if(k===0)continue;const dash1=new THREE.Mesh(new THREE.BoxGeometry(.16,.025,3.8),lanePaint);dash1.position.set(k*2.6,.10,0);cityRoads.add(dash1);const dash2=new THREE.Mesh(new THREE.BoxGeometry(3.8,.025,.16),lanePaint);dash2.position.set(0,.10,k*2.6);cityRoads.add(dash2);}
     for(const side of [-1,1]){const walkA=new THREE.Mesh(new THREE.BoxGeometry(3,.24,270),sidewalk);walkA.position.set(side*11,.08,0);cityRoads.add(walkA);const walkB=new THREE.Mesh(new THREE.BoxGeometry(270,.24,3),sidewalk);walkB.position.set(0,.08,side*11);cityRoads.add(walkB);}
     freeBiomeGroup.add(cityRoads);
-    const cityBodyMats=[0x475569,0x64748b,0x78716c,0x334155,0x57534e].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.82}));
+    const cityPalette=c.theme==='south_africa'?[0x8c8067,0x58685e,0xb18a5c,0x4b6352,0x7c7463]:c.theme==='vietnam'?[0xc47a3a,0x8f2d24,0x596b78,0x334e68,0x9a6544]:[c.arch||0x475569,c.body||0x64748b,0x78716c,0x334155,c.deck||0x57534e];
+    const cityBodyMats=cityPalette.map(color=>new THREE.MeshStandardMaterial({color,roughness:.82}));
     const cityGlass=new THREE.MeshStandardMaterial({color:0x8bd5e8,emissive:0x164e63,emissiveIntensity:.22,metalness:.28,roughness:.24}),cityRoof=new THREE.MeshStandardMaterial({color:0x1e293b,metalness:.3,roughness:.65});
     for(let bi=0;bi<12;bi++){const a=bi/12*Math.PI*2+.18,r=126+(bi%3)*10,bw=10+(bi%3)*2,depth=9+(bi%2)*3,floors=2+(bi%4),bh=floors*4.2,building=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,depth),cityBodyMats[bi%cityBodyMats.length]);body.position.y=bh/2;building.add(body);const roof=new THREE.Mesh(new THREE.BoxGeometry(bw+.5,.48,depth+.5),cityRoof);roof.position.y=bh+.24;building.add(roof);for(let fy=0;fy<floors;fy++)for(let wx=-1;wx<=1;wx++){const win=new THREE.Mesh(new THREE.BoxGeometry(1.35,1.55,.09),cityGlass);win.position.set(wx*bw*.29,1.25+fy*4.15,depth/2+.055);building.add(win);}const sign=new THREE.Mesh(new THREE.BoxGeometry(bw*.72,.72,.16),new THREE.MeshBasicMaterial({color:[0x22d3ee,0xf97316,0xf472b6,0xfacc15][bi%4]}));sign.position.set(0,2.25,depth/2+.14);building.add(sign);building.position.set(Math.cos(a)*r,0,Math.sin(a)*r);building.rotation.y=-a+Math.PI/2;freeBiomeGroup.add(building);}
     freeSolidBoxes.length = 0;
@@ -6869,13 +6876,13 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       }
       hemi.color.copy(rCol);
       fill.color.copy(rCol2);
-      segments.forEach((seg, si) => {
+      if(now-(window._rtwFeverPaletteTick||0)>140){window._rtwFeverPaletteTick=now;segments.forEach((seg, si) => {
         seg.traverse(ch => {
           if (ch.isMesh && ch.material && ch.material.color && ch.geometry && ch.geometry.parameters && ch.geometry.parameters.height > 10) {
             ch.material.color.setHSL(((now * 0.00045) + si * 0.12) % 1, 1.0, 0.55);
           }
         });
-      });
+      });}
     } else if (COUNTRIES[countryIdx]) {
       const baseC = COUNTRIES[countryIdx];
       scene.background.lerp(new THREE.Color(baseC.sky), Math.min(1, dt * 3));
@@ -6890,14 +6897,14 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       turnJunction.timer -= dt;
       const p = Math.max(0, Math.min(1, 1 - (turnJunction.timer / turnJunction.dur)));
       warpPortal.visible = true;
-      const warpFx=document.getElementById('rtw-warp-flash');if(p>=.72&&!turnJunction.fxOn){turnJunction.fxOn=true;if(warpFx){warpFx.classList.remove('active');void warpFx.offsetWidth;warpFx.classList.add('active');}}if(p>=.98&&warpFx)warpFx.classList.remove('active');
+      const warpFx=document.getElementById('rtw-warp-flash');
       junctionCurve = 0;
       warpPortal.position.z = -112 + p * 114;
       warpPortal.position.x = 0;
       warpPortal.position.y = 3.08;
       wpRingOuter.rotation.z += dt * 4.5;
       wpRingInner.rotation.z -= dt * 6.8;wpRingHalo.rotation.z+=dt*2.4;wpRingCore.rotation.z-=dt*3.5;wpPortalSparks.forEach((o,i)=>{const a=i/16*Math.PI*2+now*.0018;o.position.set(Math.cos(a)*(2.92+Math.sin(now*.006+i)*.08),Math.sin(a)*(2.92+Math.sin(now*.006+i)*.08),.16);});
-      warpPortal.scale.setScalar(0.98+Math.sin(now*.008)*.025+p*.035);
+      warpPortal.scale.setScalar(0.88+Math.sin(now*.008)*.018+p*.025);
       camera.rotation.z = 0;
       if (p >= 0.82) { const _upNext=document.getElementById('country-turn-sign'); if(_upNext)_upNext.classList.add('hidden'); }
       if (p >= 0.979 && warpPortal.position.z >= -0.35 && !turnJunction.turned) {
@@ -7400,7 +7407,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       u.board.rotation.x = Math.max(-0.18, Math.min(0.18, player.vy * 0.014));
     }
     if(u.denizGroup && u.denizGroup.visible){
-      u.tideWaves.forEach((w,wi)=>{const a=w.mesh.geometry.attributes.position;for(let vi=0;vi<a.count;vi++){const x=w.base[vi*3],z=w.base[vi*3+2];a.setY(vi,w.base[vi*3+1]+Math.sin(x*2.15+now*.0048+w.phase+z*1.7)*(.12+wi*.025)+Math.sin(x*4.1-now*.003+w.phase)*.035);}a.needsUpdate=true;w.mesh.geometry.computeVertexNormals();w.mesh.material.opacity=.52+Math.sin(now*.003+w.phase)*.10;});
+      u.tideWaves.forEach((w,wi)=>{const a=w.mesh.geometry.attributes.position;for(let vi=0;vi<a.count;vi++){const x=w.base[vi*3],z=w.base[vi*3+2];a.setY(vi,w.base[vi*3+1]+Math.sin(x*2.15+now*.0048+w.phase+z*1.7)*(.17+wi*.025)+Math.sin(x*4.1-now*.003+w.phase)*.045);}a.needsUpdate=true;w.mesh.geometry.computeVertexNormals();w.mesh.material.opacity=.52+Math.sin(now*.003+w.phase)*.10;});
       u.denizGroup.rotation.y=Math.sin(now*.0007)*.08;
     }
     if(u.novaGroup && u.novaGroup.visible){
@@ -8326,8 +8333,8 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
         fpsEl.textContent = `FPS ${fps}`;
         fpsEl.style.borderColor = fps >= 50 ? 'rgba(74,222,128,0.65)' : (fps >= 30 ? 'rgba(255,212,38,0.65)' : 'rgba(248,113,113,0.75)');
       }
-      if (fps < 24 && typeof renderer !== 'undefined' && renderer && renderer.getPixelRatio() > 1.0) {
-        renderer.setPixelRatio(1.0);
+      if (fps < 32 && typeof renderer !== 'undefined' && renderer && renderer.getPixelRatio() > 0.78) {
+        renderer.setPixelRatio(Math.max(0.78,renderer.getPixelRatio()*.88));
       }
     }
 
@@ -9243,7 +9250,8 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
 #rtw-touch-edit-panel button{min-height:28px!important;padding:4px 8px!important;font-size:9px!important}
 #rtw-touch-edit-panel .rtw-edit-hint{font-size:8px!important}
 #time-attack-hud{top:calc(88px + env(safe-area-inset-top))!important}
-#rtw-warp-flash{background:radial-gradient(ellipse at center,rgba(8,20,45,0) 18%,rgba(56,189,248,.22) 52%,rgba(3,7,18,.72) 100%),linear-gradient(110deg,transparent 30%,rgba(255,255,255,.32) 50%,transparent 70%)!important}
+#rtw-warp-flash{background:radial-gradient(ellipse at center,rgba(8,20,45,0) 12%,rgba(56,189,248,.34) 48%,rgba(3,7,18,.82) 100%),linear-gradient(110deg,transparent 26%,rgba(255,255,255,.52) 50%,transparent 74%)!important}
+#rtw-warp-flash.active{animation:rtw-warp-pass 1.05s cubic-bezier(.18,.72,.22,1) both!important}
 </style>
 
 <script id="rtw-pwa-register">
@@ -9287,7 +9295,7 @@ body.fp-active-play.mirror-flipped #game-canvas{transform:rotate(180deg)!importa
   function addUI(){
     if(!panel){
       panel=document.createElement('div');panel.id='rtw-touch-edit-panel';
-      panel.style.cssText='display:none;position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1005;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;width:min(88vw,270px);padding:6px;border:1px solid rgba(56,189,248,.75);border-radius:10px;background:rgba(2,6,23,.96);box-shadow:0 5px 18px rgba(0,0,0,.5);pointer-events:auto';
+      panel.style.cssText='display:none;position:fixed;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);z-index:1005;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;width:min(88vw,300px);padding:10px;border:1px solid rgba(56,189,248,.75);border-radius:10px;background:rgba(2,6,23,.96);box-shadow:0 5px 18px rgba(0,0,0,.5);pointer-events:auto';
       var hint=document.createElement('div');hint.className='rtw-edit-hint';hint.textContent='DRAG ANY HUD BAR OR BUTTON TO MOVE';hint.style.cssText='flex-basis:100%;font-size:9px;line-height:1.2;text-align:center;color:#e2e8f0';
       done=document.createElement('button');done.type='button';done.textContent='DONE — SAVE';done.style.cssText='border:1px solid #86efac;border-radius:8px;padding:5px 9px;min-height:30px;background:#15803d;color:white;font-size:10px;font-weight:900';
       reset=document.createElement('button');reset.type='button';reset.textContent='RESET POSITIONS';reset.style.cssText='border:1px solid #fca5a5;border-radius:8px;padding:5px 9px;min-height:30px;background:#991b1b;color:white;font-size:10px;font-weight:900';
