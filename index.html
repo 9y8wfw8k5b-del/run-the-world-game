@@ -6310,7 +6310,16 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       } else if (c.theme === 'argentina') {
         const obelisk=new THREE.Group(),stone=new THREE.MeshStandardMaterial({color:0xe9e0ce});const shaft=new THREE.Mesh(new THREE.BoxGeometry(4,18,4),stone);shaft.position.y=9;obelisk.add(shaft);const tip=new THREE.Mesh(new THREE.ConeGeometry(2.8,4.5,4),stone);tip.position.y=20.2;obelisk.add(tip);for(let side of [-1,1]){const block=new THREE.Mesh(new THREE.BoxGeometry(8,10,7),new THREE.MeshStandardMaterial({color:side>0?0xd7ad80:0x9c786b}));block.position.set(side*8,5,5);obelisk.add(block);}prop=obelisk;
       } else if (c.theme === 'south_africa') {
-        const cape=new THREE.Group(),rock=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshStandardMaterial({color:0x58685e}));rock.scale.set(13,8,8);rock.position.y=6;cape.add(rock);for(let side of [-1,1]){const tree=makeAcaciaTree(.55);tree.position.set(side*11,0,4);cape.add(tree);}prop=cape;
+        // Cape Town-inspired angular Table Mountain: deliberately no smooth sphere props.
+        const cape=new THREE.Group();
+        const rockMat=new THREE.MeshStandardMaterial({color:0x647267,roughness:.98,flatShading:true});
+        const upperMat=new THREE.MeshStandardMaterial({color:0x9aa18f,roughness:.97,flatShading:true});
+        const scrubMat=new THREE.MeshStandardMaterial({color:0x526d42,roughness:.98,flatShading:true});
+        const west=new THREE.Mesh(new THREE.DodecahedronGeometry(1,1),rockMat);west.scale.set(8.8,4.6,5.4);west.position.set(-3.6,4.0,-1.4);cape.add(west);
+        const east=new THREE.Mesh(new THREE.DodecahedronGeometry(1,1),rockMat);east.scale.set(7.2,4.1,5.1);east.position.set(4.9,3.5,1.5);cape.add(east);
+        const plateau=new THREE.Mesh(new THREE.BoxGeometry(14.5,1.0,6.8),upperMat);plateau.position.set(.5,7.6,-1.0);cape.add(plateau);
+        for(let side of [-1,1]){const tree=makeAcaciaTree(.62);tree.position.set(side*10.5,0,4);cape.add(tree);const bush=new THREE.Mesh(new THREE.ConeGeometry(1.15,2.1,7),scrubMat);bush.position.set(side*7.4,1.0,-5);cape.add(bush);}
+        prop=cape;
       } else if (c.theme === 'germany') {
       const gate=new THREE.Group(),stone=new THREE.MeshStandardMaterial({color:0xc8b995,roughness:.88}),roof=new THREE.MeshStandardMaterial({color:0x56616d,metalness:.3,roughness:.62});
       const lintel=new THREE.Mesh(new THREE.BoxGeometry(15,2.2,3),stone);lintel.position.y=12;gate.add(lintel);
@@ -8336,6 +8345,7 @@ const hgEl=document.getElementById('hud-gear-name');if(hgEl)hgEl.textContent=grO
       if (fps < 32 && typeof renderer !== 'undefined' && renderer && renderer.getPixelRatio() > 0.78) {
         renderer.setPixelRatio(Math.max(0.78,renderer.getPixelRatio()*.88));
       }
+      if(fps<28&&renderer&&renderer.shadowMap.enabled){renderer.shadowMap.enabled=false;sun.castShadow=false;}
     }
 
     const playing = (typeof mode !== 'undefined' && mode === 'playing');
