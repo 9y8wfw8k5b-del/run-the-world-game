@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./gorilla-icon-192.png?v=27.14">
 <link rel="icon" type="image/png" sizes="32x32" href="./gorilla-icon-home-v2714.png">
 <meta name="theme-color" content="#070b14">
-<title>RUN THE WORLD — v27.31 FLIPS MIX & KONG CHASE</title>
+<title>RUN THE WORLD — v27.32 FLIP HEIGHT & FREE INSPECT</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +41,7 @@
   #shop-list { touch-action:pan-y !important; overscroll-behavior-y:contain; padding-bottom:18px !important; }
   #shop-list > * { touch-action:pan-y !important; }
   @media (max-width:700px) {
-    #free-hud #fm-wave, #free-hud #fm-roar, #free-hud #fm-inspect { display:none !important; }
+    #free-hud #fm-wave, #free-hud #fm-roar { display:none !important; }
     #free-hud #fm-slash, #free-hud #fm-jump, #free-hud #fm-drive, #free-hud #fm-blade-pit { min-width:36px; min-height:34px; padding:5px 6px !important; font-size:9px !important; }
     #free-hud .dpad-btn { width:36px !important; height:36px !important; }
     #free-hud > div:last-child > div:last-child { gap:4px !important; }
@@ -6446,10 +6446,12 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
   if (_fmJump) _fmJump.onclick = () => { if (!player.jump) { player.jump = true; player.vy = 13.5; sfx.jump(); } };
   const _fmInsp = document.getElementById('fm-inspect');
   if (_fmInsp) _fmInsp.onclick = () => {
+    if (mode !== 'freemode') return;
     firstPersonMode = true;
-    if (_btnFMFp) _btnFMFp.textContent = '👁️ FP';
-    fpInspectDur = 4.2; fpInspectT = fpInspectDur;
-    sfx.tone(520, 980, 0.09, 'triangle', 0.12);
+    if (fpWeaponRig) fpWeaponRig.visible = true;
+    if (_btnFMFp) _btnFMFp.textContent = '🔒 FP ONLY';
+    sfx.init();
+    triggerFpInspect();
   };
   const _fmSlash = document.getElementById('fm-slash');
   if (_fmSlash) _fmSlash.onclick = () => {
@@ -7352,7 +7354,7 @@ if (typeof sfx !== 'undefined' && sfx && typeof sfx.step !== 'function') {
       u.pivot.rotation.x = -flipAngle + bodyPitch;
       if(u.gltfModel){
         u.gltfModel.rotation.x = -flipAngle + bodyPitch * 0.82;
-        u.gltfModel.position.y = 0.05 + jumpHeightBlend * (player.jumpFlip ? 0.38 : 0.18);
+        u.gltfModel.position.y = 0.05 + jumpHeightBlend * (player.jumpFlip ? 0.82 : 0.18);
         u.gltfModel.scale.y += (1.0 - u.gltfModel.scale.y) * Math.min(1, dt * 10);
         applyHeroJumpBonePose(u.gltfModel, jumpProgress, player.jumpFlip, player.jumpFlipDir || 1, apexBlend, takeoffBlend, landingPrep);
       }
